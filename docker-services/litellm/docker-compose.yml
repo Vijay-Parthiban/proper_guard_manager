@@ -1,0 +1,22 @@
+# LiteLLM proxy (OpenAI-compatible API on host port 4000).
+# Requires: Postgres stack running first; external network llm-network.
+# Copy .env.example to .env and set secrets. See docker-services/README.md
+
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm-database:main-latest
+    container_name: litellm
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    command: ["--config", "/app/config.yaml", "--port", "4000", "--host", "0.0.0.0"]
+    env_file:
+      - .env
+    volumes:
+      - ./guardrails_specific.yaml:/app/config.yaml:ro
+    networks:
+      - llm-network
+
+networks:
+  llm-network:
+    external: true

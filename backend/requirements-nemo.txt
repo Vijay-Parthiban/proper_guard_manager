@@ -1,0 +1,17 @@
+# Peer dependencies for nemoguardrails==0.21.0 (install before/after nemoguardrails with --no-deps on Windows).
+# Linux/macOS typical one-liner after this file:
+#   pip install -r requirements-nemo.txt && pip install "nemoguardrails==0.21.0"
+# Windows Python 3.12 (no MSVC): preinstall binary shim, then SDK without deps:
+#   pip install "annoy-mm>=1.17.3"
+#   pip install "nemoguardrails==0.21.0" --no-deps
+#   pip install -r requirements-nemo.txt
+aiohttp-retry>=2.9.0
+nest-asyncio>=1.5.6
+simpleeval>=0.9.13
+watchdog>=3.0.0
+pandas>=1.4.0,<3
+onnxruntime>=1.17.0
+fastembed>=0.2.2
+langchain>=0.2.14,<2.0.0
+langchain-community>=0.2.5,<2.0.0
+prompt-toolkit>=3.0

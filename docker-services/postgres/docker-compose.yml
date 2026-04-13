@@ -1,0 +1,26 @@
+# Postgres for LiteLLM proxy metadata (and a second DB for Guardrails Manager on the same instance).
+# Requires external network: docker network create llm-network
+# See: docker-services/README.md
+
+services:
+  db:
+    image: postgres:16
+    container_name: litellm_db
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: litellm
+      POSTGRES_USER: llmproxy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-guardrails_local_dev_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - llm-network
+
+volumes:
+  postgres_data:
+
+networks:
+  llm-network:
+    external: true

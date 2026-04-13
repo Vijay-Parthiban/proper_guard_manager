@@ -1,0 +1,20 @@
+colang_version: "2.x"
+
+models:
+  - type: main
+    engine: properly_litellm
+    model: profile-resolved
+    mode: chat
+
+rails:
+  input:
+    flows:
+      - proper pg input rail
+  output:
+    flows:
+      - proper pg output rail
+
+instructions:
+  - type: general
+    content: |
+      Proper Guardrails Manager — validation-only Colang flows (no dialog).

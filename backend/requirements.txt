@@ -1,0 +1,25 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+sqlalchemy[asyncio]>=2.0.36
+asyncpg>=0.30.0
+alembic>=1.14.0
+pydantic-settings>=2.6.0
+httpx>=0.28.0
+python-multipart>=0.0.9
+# After install, add hub validators with: guardrails hub install hub://<org>/<validator>
+# so `import guardrails.hub` exposes e.g. ToxicLanguage, DetectPII (see https://hub.guardrailsai.com/).
+guardrails-ai>=0.5.0
+openai>=1.40.0
+# LLM Guard scanners: HF/tiktoken locally; ONNX path needs optimum + onnxruntime (extra).
+# Install: pip install -r requirements.txt  (includes llm-guard[onnxruntime])
+llm-guard[onnxruntime]>=0.3.14
+litellm>=1.55.0
+datasets>=3.0.0
+numpy>=2.0.0
+pytest>=8.0.0
+pytest-asyncio>=0.24.0
+aiosqlite>=0.20.0
+fuzzysearch>=0.7.3
+
+# Optional NeMo Guardrails SDK: install peer deps from requirements-nemo.txt, then nemoguardrails
+# (see docs/superpowers/specs/2026-04-06-nemo-sdk-composition-design.md for Windows annoy-mm steps).

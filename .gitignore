@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.db
+.env
+docker-services/litellm/.env
+frontend/node_modules/
+frontend/dist/
+backend/test_guardrails.db
+.pytest_cache/
+.tmp_nemo/
+_tmp_llmguard_check/
