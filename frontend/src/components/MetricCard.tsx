@@ -5,9 +5,9 @@ type MetricCardProps = {
 
 export const MetricCard = ({ title, value }: MetricCardProps) => {
   return (
-    <div className="rounded-lg border border-slate-700 bg-slate-900/60 p-4">
-      <div className="text-xs uppercase tracking-wide text-slate-500">{title}</div>
-      <div className="mt-1 text-2xl font-semibold text-emerald-300">{value ?? "—"}</div>
+    <div className="pg-card px-4 py-4 transition-transform duration-300 hover:-translate-y-0.5">
+      <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-muted">{title}</div>
+      <div className="mt-2 font-display text-2xl font-bold tabular-nums text-aegean">{value ?? "—"}</div>
     </div>
   )
 }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react"
 import { apiGet } from "../api/client"
+import { PageHeader } from "../components/PageHeader"
 import type { LiteLLMModel, ModelsResponse } from "../types"
 
 export const ModelBrowser = () => {
@@ -28,49 +29,66 @@ export const ModelBrowser = () => {
   }, [models, q])
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Model browser</h1>
-      <p className="text-slate-400 text-sm max-w-2xl">
-        Models are loaded from your LiteLLM proxy (<code className="text-emerald-400">GET /v1/models</code>), filtered to{" "}
-        <strong className="text-slate-200">Groq</strong> and <strong className="text-slate-200">NVIDIA NIM</strong> only.
-      </p>
-      <label className="block text-sm text-slate-400">
+    <div className="space-y-8">
+      <PageHeader
+        eyebrow="Infrastructure"
+        title="Model browser"
+        subtitle={
+          <>
+            Models load from your LiteLLM proxy (<code className="font-mono text-aegean/90">GET /v1/models</code>),
+            filtered to <strong className="text-ink">Groq</strong> and <strong className="text-ink">NVIDIA NIM</strong>{" "}
+            only.
+          </>
+        }
+      />
+
+      <label className="block max-w-md text-sm font-medium text-ink-muted">
         Search
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          className="mt-1 w-full max-w-md rounded border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          className="pg-input mt-1.5"
           placeholder="Filter by model id…"
           aria-label="Filter models"
         />
       </label>
-      {error && <p className="text-red-400 text-sm">{error}</p>}
-      <div className="overflow-x-auto rounded-lg border border-slate-800">
+
+      {error ? (
+        <div className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger" role="alert">
+          {error}
+        </div>
+      ) : null}
+
+      <div className="overflow-x-auto rounded-xl border border-line bg-surface-1/80 pg-scroll">
         <table className="min-w-full text-sm">
-          <thead className="bg-slate-900/80 text-left text-slate-400">
+          <thead className="border-b border-line bg-surface-2/80 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted">
             <tr>
-              <th className="px-3 py-2">Provider</th>
-              <th className="px-3 py-2">Model id</th>
+              <th className="px-4 py-3">Provider</th>
+              <th className="px-4 py-3">Model id</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-line/80">
             {filtered.map((m) => (
-              <tr key={m.id} className="border-t border-slate-800">
-                <td className="px-3 py-2">
+              <tr key={m.id} className="hover:bg-surface-0/50 transition-colors">
+                <td className="px-4 py-3">
                   <span
-                    className={`text-xs px-2 py-0.5 rounded ${
-                      m.provider === "groq" ? "bg-violet-900/50 text-violet-200" : "bg-cyan-900/50 text-cyan-200"
+                    className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                      m.provider === "groq"
+                        ? "bg-[#6d28d9]/25 text-violet-200"
+                        : "bg-aegean/15 text-aegean"
                     }`}
                   >
                     {m.provider}
                   </span>
                 </td>
-                <td className="px-3 py-2 font-mono text-xs">{m.id}</td>
+                <td className="px-4 py-3 font-mono text-xs text-ink">{m.id}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        {filtered.length === 0 && !error && <p className="p-4 text-slate-500">No models returned. Is LiteLLM running?</p>}
+        {filtered.length === 0 && !error ? (
+          <p className="p-6 text-center text-sm text-ink-muted">No models returned. Is LiteLLM running?</p>
+        ) : null}
       </div>
     </div>
   )

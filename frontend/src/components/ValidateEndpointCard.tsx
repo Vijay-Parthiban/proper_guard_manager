@@ -38,63 +38,59 @@ export const ValidateEndpointCard = ({
   }
 
   return (
-    <section className="rounded-lg border border-slate-700 bg-slate-950/50 p-4 space-y-4" aria-labelledby={anchorId}>
+    <section className="pg-card pg-card-interactive p-5 space-y-5 animate-[var(--animate-pg-in-fast)]" aria-labelledby={anchorId}>
       <div>
-        <h2 id={anchorId} className="text-base font-semibold text-slate-100">
+        <h2 id={anchorId} className="font-display text-lg font-semibold text-ink">
           {title}
         </h2>
-        <p className="text-sm text-slate-400 mt-1">{purpose}</p>
+        <p className="text-sm text-ink-muted mt-2 leading-relaxed">{purpose}</p>
       </div>
 
       <div>
-        <div className="text-xs font-medium uppercase tracking-wide text-slate-500 mb-1">Method &amp; path</div>
-        <code className="text-sm text-emerald-300">{methodAndPath}</code>
+        <div className="text-[10px] font-mono font-medium uppercase tracking-[0.2em] text-ink-muted mb-1.5">Method &amp; path</div>
+        <code className="text-sm text-aegean font-mono">{methodAndPath}</code>
       </div>
 
       <div>
-        <div className="flex justify-between items-center gap-2 mb-1">
-          <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Full URL</div>
-          <button
-            type="button"
-            onClick={() => void handleCopyUrl()}
-            className="text-xs px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
-          >
+        <div className="flex justify-between items-center gap-2 mb-1.5">
+          <div className="text-[10px] font-mono font-medium uppercase tracking-[0.2em] text-ink-muted">Full URL</div>
+          <button type="button" onClick={() => void handleCopyUrl()} className="pg-btn-secondary px-2.5 py-1 text-xs">
             Copy URL
           </button>
         </div>
-        <pre className="text-xs overflow-x-auto text-slate-300 whitespace-pre-wrap break-all bg-slate-900/80 rounded p-2 border border-slate-800">
+        <pre className="text-xs overflow-x-auto text-ink whitespace-pre-wrap break-all bg-surface-0 rounded-lg p-3 border border-line font-mono">
           {fullUrl}
         </pre>
       </div>
 
       <div>
-        <div className="text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">Headers (required)</div>
-        <ul className="text-sm text-slate-300 space-y-1 font-mono text-xs">
+        <div className="text-[10px] font-mono font-medium uppercase tracking-[0.2em] text-ink-muted mb-2">Headers (required)</div>
+        <ul className="text-sm text-ink space-y-1 font-mono text-xs">
           <li>
-            <span className="text-slate-500">Authorization:</span> Bearer &lt;your endpoint token&gt;
+            <span className="text-ink-muted">Authorization:</span> Bearer &lt;your endpoint token&gt;
           </li>
           <li>
-            <span className="text-slate-500">Content-Type:</span> application/json
+            <span className="text-ink-muted">Content-Type:</span> application/json
           </li>
         </ul>
       </div>
 
       <div>
-        <div className="text-xs font-medium uppercase tracking-wide text-slate-500 mb-2">JSON body fields</div>
-        <div className="overflow-x-auto rounded border border-slate-800">
+        <div className="text-[10px] font-mono font-medium uppercase tracking-[0.2em] text-ink-muted mb-2">JSON body fields</div>
+        <div className="overflow-x-auto rounded-lg border border-line">
           <table className="w-full text-xs text-left">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-900/60 text-slate-400">
-                <th className="px-3 py-2 font-medium">Field</th>
-                <th className="px-3 py-2 font-medium">Type</th>
-                <th className="px-3 py-2 font-medium">Description</th>
+              <tr className="border-b border-line bg-surface-2/80 text-ink-muted">
+                <th className="px-3 py-2 font-semibold">Field</th>
+                <th className="px-3 py-2 font-semibold">Type</th>
+                <th className="px-3 py-2 font-semibold">Description</th>
               </tr>
             </thead>
-            <tbody className="text-slate-300">
+            <tbody className="text-ink">
               {fieldRows.map((row) => (
-                <tr key={row.field} className="border-b border-slate-800/80 last:border-0">
-                  <td className="px-3 py-2 font-mono text-emerald-200/90">{row.field}</td>
-                  <td className="px-3 py-2 font-mono text-slate-400">{row.type}</td>
+                <tr key={row.field} className="border-b border-line/60 last:border-0">
+                  <td className="px-3 py-2 font-mono text-aegean/95">{row.field}</td>
+                  <td className="px-3 py-2 font-mono text-ink-muted">{row.type}</td>
                   <td className="px-3 py-2">{row.description}</td>
                 </tr>
               ))}
@@ -104,38 +100,32 @@ export const ValidateEndpointCard = ({
       </div>
 
       <div>
-        <div className="flex justify-between items-center gap-2 mb-1">
-          <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Example JSON body</div>
-          <button
-            type="button"
-            onClick={() => void handleCopyJson()}
-            className="text-xs px-2 py-1 rounded bg-emerald-600/80 hover:bg-emerald-500 text-white focus:outline-none focus:ring-2 focus:ring-emerald-400"
-          >
+        <div className="flex justify-between items-center gap-2 mb-1.5">
+          <div className="text-[10px] font-mono font-medium uppercase tracking-[0.2em] text-ink-muted">Example JSON body</div>
+          <button type="button" onClick={() => void handleCopyJson()} className="pg-btn-primary px-2.5 py-1 text-xs">
             Copy JSON
           </button>
         </div>
-        <pre className="text-xs overflow-x-auto text-slate-200 whitespace-pre-wrap bg-slate-900/80 rounded p-3 border border-slate-800 max-h-56 overflow-y-auto">
+        <pre className="text-xs overflow-x-auto text-ink whitespace-pre-wrap bg-surface-0 rounded-lg p-3 border border-line max-h-56 overflow-y-auto pg-scroll font-mono">
           {exampleJson}
         </pre>
       </div>
 
       <div>
-        <div className="flex justify-between items-center gap-2 mb-1">
-          <div className="text-xs font-medium uppercase tracking-wide text-slate-500">Ready-to-run curl (bash / Git Bash / WSL)</div>
-          <button
-            type="button"
-            onClick={() => void handleCopyCurl()}
-            className="text-xs px-2 py-1 rounded bg-emerald-600/80 hover:bg-emerald-500 text-white focus:outline-none focus:ring-2 focus:ring-emerald-400"
-          >
+        <div className="flex justify-between items-center gap-2 mb-1.5">
+          <div className="text-[10px] font-mono font-medium uppercase tracking-[0.2em] text-ink-muted">
+            Ready-to-run curl (bash / Git Bash / WSL)
+          </div>
+          <button type="button" onClick={() => void handleCopyCurl()} className="pg-btn-primary px-2.5 py-1 text-xs">
             Copy curl
           </button>
         </div>
-        <pre className="text-xs overflow-x-auto text-slate-200 whitespace-pre-wrap break-all bg-slate-900/80 rounded p-3 border border-slate-800">
+        <pre className="text-xs overflow-x-auto text-ink whitespace-pre-wrap break-all bg-surface-0 rounded-lg p-3 border border-line font-mono">
           {curlCommand}
         </pre>
-        <p className="text-xs text-slate-500 mt-2">
-          On Windows PowerShell, prefer <span className="font-mono text-slate-400">Copy JSON</span> and use{' '}
-          <span className="font-mono text-slate-400">Invoke-RestMethod</span>, or run the curl from Git Bash.
+        <p className="text-xs text-ink-muted mt-2 leading-relaxed">
+          On Windows PowerShell, prefer <span className="font-mono text-aegean/80">Copy JSON</span> and use{" "}
+          <span className="font-mono text-aegean/80">Invoke-RestMethod</span>, or run curl from Git Bash.
         </p>
       </div>
     </section>

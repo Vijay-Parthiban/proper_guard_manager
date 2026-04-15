@@ -17,11 +17,11 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
   if (v.name === "BanList") {
     const maxL = typeof v.params.max_l_dist === "number" ? v.params.max_l_dist : 1
     return (
-      <div className="space-y-2 pl-6 border-l border-slate-700">
-        <p className="text-xs text-slate-500">
-          Matches hub <code className="text-emerald-400/90">BanList</code>: banned terms plus optional fuzzy distance (
+      <div className="space-y-2 pl-6 border-l border-line">
+        <p className="text-xs text-ink-muted">
+          Matches hub <code className="text-aegean/90">BanList</code>: banned terms plus optional fuzzy distance (
           <a
-            className="text-emerald-500 hover:underline"
+            className="text-aegean hover:underline"
             href="https://hub.guardrailsai.com/validator/guardrails/ban_list"
             target="_blank"
             rel="noreferrer"
@@ -37,7 +37,7 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
           placeholder="Type a word or phrase, press Enter"
           hint="Enter adds a chip. × removes. Paste comma- or newline-separated text to add many at once. Backspace on an empty field removes the last chip."
         />
-        <label className="block text-xs text-slate-400">
+        <label className="block text-xs text-ink-muted">
           Max Levenshtein distance (fuzzy)
           <input
             type="number"
@@ -45,7 +45,7 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
             max={5}
             value={maxL}
             onChange={(e) => onParamsChange({ max_l_dist: Number(e.target.value) || 0 })}
-            className="mt-1 w-24 rounded border border-slate-700 bg-slate-950 px-2 py-1"
+            className="mt-1 w-24 rounded border border-line bg-surface-0 px-2 py-1"
           />
         </label>
       </div>
@@ -65,20 +65,20 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
             : "EMAIL_ADDRESS, PHONE_NUMBER"
         : ""
     return (
-      <div className="space-y-2 pl-6 border-l border-slate-700">
-        <p className="text-xs text-slate-500">
+      <div className="space-y-2 pl-6 border-l border-line">
+        <p className="text-xs text-ink-muted">
           LLM judge with Presidio-style categories (see{" "}
           <a
-            className="text-emerald-500 hover:underline"
+            className="text-aegean hover:underline"
             href="https://microsoft.github.io/presidio/supported_entities/"
             target="_blank"
             rel="noreferrer"
           >
             Presidio entities
           </a>
-          ). Use <code className="text-emerald-400/90">fix</code> on-fail to allow redacted output.
+          ). Use <code className="text-aegean/90">fix</code> on-fail to allow redacted output.
         </p>
-        <label className="block text-xs text-slate-400">
+        <label className="block text-xs text-ink-muted">
           Entity scope
           <select
             value={mode}
@@ -92,7 +92,7 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
                 onParamsChange({ pii_entities: ["EMAIL_ADDRESS", "PHONE_NUMBER"] })
               }
             }}
-            className="mt-1 w-full max-w-xs rounded border border-slate-700 bg-slate-950 px-2 py-1"
+            className="mt-1 w-full max-w-xs rounded border border-line bg-surface-0 px-2 py-1"
           >
             <option value="pii">Common PII (email, phone, person, URL, …)</option>
             <option value="spi">Sensitive SPI (SSN, cards, passport, …)</option>
@@ -100,12 +100,12 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
           </select>
         </label>
         {mode === "custom" && (
-          <label className="block text-xs text-slate-400">
+          <label className="block text-xs text-ink-muted">
             Presidio entity names (comma-separated)
             <input
               value={customText}
               onChange={(e) => onParamsChange({ pii_entities: parseList(e.target.value) })}
-              className="mt-1 w-full rounded border border-slate-700 bg-slate-950 px-2 py-1 font-mono text-xs"
+              className="mt-1 w-full rounded border border-line bg-surface-0 px-2 py-1 font-mono text-xs"
             />
           </label>
         )}
@@ -117,11 +117,11 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
     const thr = typeof v.params.threshold === "number" ? v.params.threshold : 0.5
     const method = typeof v.params.validation_method === "string" ? v.params.validation_method : "full_text"
     return (
-      <div className="space-y-2 pl-6 border-l border-slate-700">
-        <p className="text-xs text-slate-500">
+      <div className="space-y-2 pl-6 border-l border-line">
+        <p className="text-xs text-ink-muted">
           Uses your judge model; scores above the threshold fail (see hub{" "}
           <a
-            className="text-emerald-500 hover:underline"
+            className="text-aegean hover:underline"
             href="https://github.com/guardrails-ai/guardrails/blob/main/docs/src/examples/toxic_language.ipynb"
             target="_blank"
             rel="noreferrer"
@@ -130,7 +130,7 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
           </a>
           ).
         </p>
-        <label className="block text-xs text-slate-400">
+        <label className="block text-xs text-ink-muted">
           Toxicity threshold (0–1)
           <input
             type="number"
@@ -139,15 +139,15 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
             step={0.05}
             value={thr}
             onChange={(e) => onParamsChange({ threshold: Number(e.target.value) })}
-            className="mt-1 w-28 rounded border border-slate-700 bg-slate-950 px-2 py-1"
+            className="mt-1 w-28 rounded border border-line bg-surface-0 px-2 py-1"
           />
         </label>
-        <label className="block text-xs text-slate-400">
+        <label className="block text-xs text-ink-muted">
           Validation hint
           <select
             value={method}
             onChange={(e) => onParamsChange({ validation_method: e.target.value })}
-            className="mt-1 w-full max-w-xs rounded border border-slate-700 bg-slate-950 px-2 py-1"
+            className="mt-1 w-full max-w-xs rounded border border-line bg-surface-0 px-2 py-1"
           >
             <option value="full_text">full_text (single pass)</option>
             <option value="sentence">sentence (hint for judge)</option>
@@ -161,11 +161,11 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
     const subMatch = v.params.substring_match !== false
     const useLlm = v.params.use_llm_judge === true
     return (
-      <div className="space-y-2 pl-6 border-l border-slate-700">
-        <p className="text-xs text-slate-500">
+      <div className="space-y-2 pl-6 border-l border-line">
+        <p className="text-xs text-ink-muted">
           Flags mentions of competitor brands (hub{" "}
           <a
-            className="text-emerald-500 hover:underline"
+            className="text-aegean hover:underline"
             href="https://github.com/guardrails-ai/guardrails"
             target="_blank"
             rel="noreferrer"
@@ -181,7 +181,7 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
           placeholder="e.g. Contoso — press Enter"
           hint="Enter adds each competitor as a chip. × removes. Paste a comma-separated list to add several at once."
         />
-        <label className="flex items-center gap-2 text-xs text-slate-400">
+        <label className="flex items-center gap-2 text-xs text-ink-muted">
           <input
             type="checkbox"
             checked={subMatch}
@@ -189,7 +189,7 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
           />
           Case-insensitive substring match (recommended)
         </label>
-        <label className="flex items-center gap-2 text-xs text-slate-400">
+        <label className="flex items-center gap-2 text-xs text-ink-muted">
           <input
             type="checkbox"
             checked={useLlm}
@@ -203,7 +203,7 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
 
   if (v.name === "RestrictToTopic") {
     return (
-      <div className="space-y-2 pl-6 border-l border-slate-700">
+      <div className="space-y-2 pl-6 border-l border-line">
         <TagChipInput
           label="Permitted topics"
           items={normalizeToStringArray(v.params.topics)}
@@ -219,25 +219,25 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
     const mn = typeof v.params.min_chars === "number" ? v.params.min_chars : 1
     const mx = typeof v.params.max_chars === "number" ? v.params.max_chars : 32000
     return (
-      <div className="flex gap-3 pl-6 border-l border-slate-700">
-        <label className="text-xs text-slate-400">
+      <div className="flex gap-3 pl-6 border-l border-line">
+        <label className="text-xs text-ink-muted">
           Min chars
           <input
             type="number"
             min={0}
             value={mn}
             onChange={(e) => onParamsChange({ min_chars: Number(e.target.value) })}
-            className="mt-1 w-24 rounded border border-slate-700 bg-slate-950 px-2 py-1"
+            className="mt-1 w-24 rounded border border-line bg-surface-0 px-2 py-1"
           />
         </label>
-        <label className="text-xs text-slate-400">
+        <label className="text-xs text-ink-muted">
           Max chars
           <input
             type="number"
             min={1}
             value={mx}
             onChange={(e) => onParamsChange({ max_chars: Number(e.target.value) })}
-            className="mt-1 w-28 rounded border border-slate-700 bg-slate-950 px-2 py-1"
+            className="mt-1 w-28 rounded border border-line bg-surface-0 px-2 py-1"
           />
         </label>
       </div>

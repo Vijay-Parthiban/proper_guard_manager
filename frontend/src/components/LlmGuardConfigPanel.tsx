@@ -22,7 +22,7 @@ const metaFor = (name: string, stage: "input" | "output") => {
 }
 
 const fieldSelectClass =
-  "w-full rounded-lg border border-slate-600 bg-slate-900 py-2.5 px-3 text-sm text-slate-100 outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/40"
+  "w-full rounded-lg border border-line bg-surface-1 py-2.5 px-3 text-sm text-ink outline-none focus:border-brand focus:ring-1 focus:ring-brand/40"
 
 const PseudoSwitch = ({
   checked,
@@ -40,11 +40,11 @@ const PseudoSwitch = ({
     onClick={() => onChange(!checked)}
     className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
       checked
-        ? "border-emerald-700 bg-emerald-950/70 text-emerald-100"
-        : "border-slate-600 bg-slate-900 text-slate-400 hover:border-slate-500"
+        ? "border-brand/80 bg-brand/15 text-ink"
+        : "border-line bg-surface-1 text-ink-muted hover:border-line-bright"
     }`}
   >
-    <span className={`h-2 w-2 rounded-full ${checked ? "bg-emerald-400" : "bg-slate-600"}`} aria-hidden />
+    <span className={`h-2 w-2 rounded-full ${checked ? "bg-brand" : "bg-ink-muted"}`} aria-hidden />
     {children}
   </button>
 )
@@ -61,7 +61,7 @@ const ScannerFields = ({
   const meta = metaFor(item.name, stage)
   if (!meta?.fields?.length) {
     return meta?.noParams ? (
-      <p className="text-xs text-slate-500">No configurable parameters (library defaults).</p>
+      <p className="text-xs text-ink-muted">No configurable parameters (library defaults).</p>
     ) : null
   }
 
@@ -79,7 +79,7 @@ const ScannerFields = ({
 
       return (
         <div className="space-y-2">
-          <span className="text-xs text-slate-500">{f.label}</span>
+          <span className="text-xs text-ink-muted">{f.label}</span>
           {isThresholdLike ? (
             <div className="flex flex-wrap gap-1.5">
               {THRESHOLD_PRESETS.map((p) => (
@@ -89,8 +89,8 @@ const ScannerFields = ({
                   onClick={() => setKey(f.key, p)}
                   className={`rounded-lg border px-2.5 py-1 text-xs font-mono transition ${
                     Math.abs(v - p) < 0.001
-                      ? "border-emerald-600 bg-emerald-950/60 text-emerald-100"
-                      : "border-slate-600 bg-slate-900 text-slate-400 hover:border-slate-500"
+                      ? "border-brand bg-brand/20 text-ink"
+                      : "border-line bg-surface-1 text-ink-muted hover:border-line-bright"
                   }`}
                 >
                   {p}
@@ -107,8 +107,8 @@ const ScannerFields = ({
                   onClick={() => setKey(f.key, p)}
                   className={`rounded-lg border px-2.5 py-1 text-xs font-mono transition ${
                     v === p
-                      ? "border-emerald-600 bg-emerald-950/60 text-emerald-100"
-                      : "border-slate-600 bg-slate-900 text-slate-400 hover:border-slate-500"
+                      ? "border-brand bg-brand/20 text-ink"
+                      : "border-line bg-surface-1 text-ink-muted hover:border-line-bright"
                   }`}
                 >
                   {p}
@@ -123,7 +123,7 @@ const ScannerFields = ({
             step={f.step ?? "any"}
             value={Number.isFinite(v) ? v : 0}
             onChange={(e) => setKey(f.key, Number(e.target.value))}
-            className="w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 font-mono text-sm outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/30"
+            className="w-full rounded-lg border border-line bg-surface-0 px-3 py-2 font-mono text-sm outline-none focus:border-brand focus:ring-1 focus:ring-brand/30"
           />
         </div>
       )
@@ -131,8 +131,8 @@ const ScannerFields = ({
     if (f.kind === "boolean") {
       const v = Boolean(params[f.key])
       return (
-        <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-700/80 bg-slate-900/50 px-3 py-2">
-          <span className="text-xs text-slate-400">{f.label}</span>
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-line/80 bg-surface-1/50 px-3 py-2">
+          <span className="text-xs text-ink-muted">{f.label}</span>
           <PseudoSwitch checked={v} onChange={(nv) => setKey(f.key, nv)}>
             {v ? "On" : "Off"}
           </PseudoSwitch>
@@ -143,13 +143,13 @@ const ScannerFields = ({
       const val = params[f.key] != null ? String(params[f.key]) : ""
       return (
         <label className="block space-y-1">
-          <span className="text-xs text-slate-500">{f.label}</span>
+          <span className="text-xs text-ink-muted">{f.label}</span>
           <input
             type="text"
             value={val}
             placeholder={f.placeholder}
             onChange={(e) => setKey(f.key, e.target.value)}
-            className="w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 font-mono text-sm outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/30"
+            className="w-full rounded-lg border border-line bg-surface-0 px-3 py-2 font-mono text-sm outline-none focus:border-brand focus:ring-1 focus:ring-brand/30"
           />
         </label>
       )
@@ -172,7 +172,7 @@ const ScannerFields = ({
       const cur = params[f.key] != null ? String(params[f.key]) : f.options[0]?.value ?? ""
       return (
         <label className="block space-y-1">
-          <span className="text-xs text-slate-500">{f.label}</span>
+          <span className="text-xs text-ink-muted">{f.label}</span>
           <select value={cur} onChange={(e) => setKey(f.key, e.target.value)} className={fieldSelectClass}>
             {f.options.map((o) => (
               <option key={o.value} value={o.value}>
@@ -216,14 +216,14 @@ const ScannerToolbar = ({
     </PseudoSwitch>
     <button
       type="button"
-      className="rounded-lg border border-slate-600 bg-slate-900 px-2 py-1 text-xs text-slate-300 hover:bg-slate-800"
+      className="rounded-lg border border-line bg-surface-1 px-2 py-1 text-xs text-ink hover:bg-surface-3"
       onClick={onUp}
     >
       ↑
     </button>
     <button
       type="button"
-      className="rounded-lg border border-slate-600 bg-slate-900 px-2 py-1 text-xs text-slate-300 hover:bg-slate-800"
+      className="rounded-lg border border-line bg-surface-1 px-2 py-1 text-xs text-ink hover:bg-surface-3"
       onClick={onDown}
     >
       ↓
@@ -296,49 +296,49 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 text-sm text-slate-300">
-      <div className="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-950 to-emerald-950/20 p-5 shadow-lg shadow-black/20">
-        <h2 className="text-lg font-semibold text-slate-100">LLM Guard</h2>
-        <p className="mt-1 text-xs text-slate-500">
+    <div className="mx-auto max-w-5xl space-y-8 text-sm text-ink">
+      <div className="rounded-2xl border border-line bg-gradient-to-br from-surface-0 via-surface-1 to-brand/10 p-5 shadow-lg shadow-black/20">
+        <h2 className="text-lg font-semibold text-ink">LLM Guard</h2>
+        <p className="mt-1 text-xs text-ink-muted">
           Local scanners (Hugging Face / rules). Order matters. Docs:{" "}
-          <a className="text-emerald-400 hover:underline" href="https://protectai.github.io/llm-guard/" target="_blank" rel="noreferrer">
+          <a className="text-aegean hover:underline" href="https://protectai.github.io/llm-guard/" target="_blank" rel="noreferrer">
             protectai.github.io/llm-guard
           </a>
-          . Anonymize + Deanonymize share a vault only in <span className="font-mono text-slate-400">/validate/full</span>.
+          . Anonymize + Deanonymize share a vault only in <span className="font-mono text-ink-muted">/validate/full</span>.
         </p>
       </div>
 
-      <section className="rounded-2xl border border-slate-800 bg-slate-950/50 p-5">
-        <h3 className="text-sm font-semibold text-slate-200">Pipeline</h3>
-        <p className="mt-1 text-xs text-slate-500">Turn stages on or off without typing.</p>
+      <section className="rounded-2xl border border-line bg-surface-0/50 p-5">
+        <h3 className="text-sm font-semibold text-ink">Pipeline</h3>
+        <p className="mt-1 text-xs text-ink-muted">Turn stages on or off without typing.</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-4">
+          <div className="rounded-xl border border-line bg-surface-1/40 p-4">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-sm text-slate-200">Run on user input</span>
+              <span className="text-sm text-ink">Run on user input</span>
               <PseudoSwitch checked={llmGuard.run_on_input} onChange={(v) => patch({ run_on_input: v })}>
                 {llmGuard.run_on_input ? "On" : "Off"}
               </PseudoSwitch>
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-4">
+          <div className="rounded-xl border border-line bg-surface-1/40 p-4">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-sm text-slate-200">Run on model output</span>
+              <span className="text-sm text-ink">Run on model output</span>
               <PseudoSwitch checked={llmGuard.run_on_output} onChange={(v) => patch({ run_on_output: v })}>
                 {llmGuard.run_on_output ? "On" : "Off"}
               </PseudoSwitch>
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-4">
+          <div className="rounded-xl border border-line bg-surface-1/40 p-4">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-sm text-slate-200">Fail fast (stop at first failure)</span>
+              <span className="text-sm text-ink">Fail fast (stop at first failure)</span>
               <PseudoSwitch checked={llmGuard.fail_fast} onChange={(v) => patch({ fail_fast: v })}>
                 {llmGuard.fail_fast ? "On" : "Off"}
               </PseudoSwitch>
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-4">
+          <div className="rounded-xl border border-line bg-surface-1/40 p-4">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-sm text-slate-200">Include retrieved context in output prompt</span>
+              <span className="text-sm text-ink">Include retrieved context in output prompt</span>
               <PseudoSwitch
                 checked={llmGuard.output_include_sources_in_prompt}
                 onChange={(v) => patch({ output_include_sources_in_prompt: v })}
@@ -346,21 +346,21 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
                 {llmGuard.output_include_sources_in_prompt ? "On" : "Off"}
               </PseudoSwitch>
             </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+            <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">
               For Relevance, FactualConsistency, etc.: append context after the user query when scanning output.
             </p>
           </div>
         </div>
       </section>
 
-      <details className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4">
-        <summary className="cursor-pointer text-sm font-medium text-slate-300">Quick thresholds (syncs matching scanners)</summary>
-        <p className="mt-2 text-xs text-slate-500">
+      <details className="rounded-2xl border border-line bg-surface-0/40 p-4">
+        <summary className="cursor-pointer text-sm font-medium text-ink">Quick thresholds (syncs matching scanners)</summary>
+        <p className="mt-2 text-xs text-ink-muted">
           One-tap presets plus fine numeric control. Updates TokenLimit, PromptInjection, Toxicity rows when those scanners exist.
         </p>
         <div className="mt-4 space-y-4">
           <div>
-            <span className="text-xs text-slate-500">Token limit</span>
+            <span className="text-xs text-ink-muted">Token limit</span>
             <div className="mt-1 flex flex-wrap gap-1.5">
               {TOKEN_LIMIT_PRESETS.map((p) => (
                 <button
@@ -374,8 +374,8 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
                   }}
                   className={`rounded-lg border px-2.5 py-1 text-xs font-mono ${
                     llmGuard.token_limit === p
-                      ? "border-emerald-600 bg-emerald-950/60 text-emerald-100"
-                      : "border-slate-600 bg-slate-900 text-slate-400 hover:border-slate-500"
+                      ? "border-brand bg-brand/20 text-ink"
+                      : "border-line bg-surface-1 text-ink-muted hover:border-line-bright"
                   }`}
                 >
                   {p}
@@ -394,11 +394,11 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
                 )
                 patch({ token_limit: n, input_scanners })
               }}
-              className="mt-2 w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 font-mono text-sm"
+              className="mt-2 w-full rounded-lg border border-line bg-surface-0 px-3 py-2 font-mono text-sm"
             />
           </div>
           <div>
-            <span className="text-xs text-slate-500">Prompt injection threshold — {llmGuard.injection_threshold.toFixed(2)}</span>
+            <span className="text-xs text-ink-muted">Prompt injection threshold — {llmGuard.injection_threshold.toFixed(2)}</span>
             <div className="mt-1 flex flex-wrap gap-1.5">
               {THRESHOLD_PRESETS.map((p) => (
                 <button
@@ -412,8 +412,8 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
                   }}
                   className={`rounded-lg border px-2.5 py-1 text-xs font-mono ${
                     Math.abs(llmGuard.injection_threshold - p) < 0.001
-                      ? "border-emerald-600 bg-emerald-950/60 text-emerald-100"
-                      : "border-slate-600 bg-slate-900 text-slate-400 hover:border-slate-500"
+                      ? "border-brand bg-brand/20 text-ink"
+                      : "border-line bg-surface-1 text-ink-muted hover:border-line-bright"
                   }`}
                 >
                   {p}
@@ -433,11 +433,11 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
                 )
                 patch({ injection_threshold: n, input_scanners })
               }}
-              className="mt-2 w-full accent-emerald-500"
+              className="mt-2 w-full accent-brand"
             />
           </div>
           <div>
-            <span className="text-xs text-slate-500">Input toxicity — {llmGuard.toxicity_input_threshold.toFixed(2)}</span>
+            <span className="text-xs text-ink-muted">Input toxicity — {llmGuard.toxicity_input_threshold.toFixed(2)}</span>
             <div className="mt-1 flex flex-wrap gap-1.5">
               {THRESHOLD_PRESETS.map((p) => (
                 <button
@@ -451,8 +451,8 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
                   }}
                   className={`rounded-lg border px-2.5 py-1 text-xs font-mono ${
                     Math.abs(llmGuard.toxicity_input_threshold - p) < 0.001
-                      ? "border-emerald-600 bg-emerald-950/60 text-emerald-100"
-                      : "border-slate-600 bg-slate-900 text-slate-400 hover:border-slate-500"
+                      ? "border-brand bg-brand/20 text-ink"
+                      : "border-line bg-surface-1 text-ink-muted hover:border-line-bright"
                   }`}
                 >
                   {p}
@@ -472,11 +472,11 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
                 )
                 patch({ toxicity_input_threshold: n, input_scanners })
               }}
-              className="mt-2 w-full accent-emerald-500"
+              className="mt-2 w-full accent-brand"
             />
           </div>
           <div>
-            <span className="text-xs text-slate-500">Output toxicity — {llmGuard.toxicity_output_threshold.toFixed(2)}</span>
+            <span className="text-xs text-ink-muted">Output toxicity — {llmGuard.toxicity_output_threshold.toFixed(2)}</span>
             <div className="mt-1 flex flex-wrap gap-1.5">
               {THRESHOLD_PRESETS.map((p) => (
                 <button
@@ -490,8 +490,8 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
                   }}
                   className={`rounded-lg border px-2.5 py-1 text-xs font-mono ${
                     Math.abs(llmGuard.toxicity_output_threshold - p) < 0.001
-                      ? "border-emerald-600 bg-emerald-950/60 text-emerald-100"
-                      : "border-slate-600 bg-slate-900 text-slate-400 hover:border-slate-500"
+                      ? "border-brand bg-brand/20 text-ink"
+                      : "border-line bg-surface-1 text-ink-muted hover:border-line-bright"
                   }`}
                 >
                   {p}
@@ -511,7 +511,7 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
                 )
                 patch({ toxicity_output_threshold: n, output_scanners })
               }}
-              className="mt-2 w-full accent-emerald-500"
+              className="mt-2 w-full accent-brand"
             />
           </div>
         </div>
@@ -520,10 +520,10 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h3 className="text-base font-semibold text-slate-100">Input scanners</h3>
-            <p className="text-xs text-slate-500">{llmGuard.input_scanners.length} configured · runs top → bottom</p>
+            <h3 className="text-base font-semibold text-ink">Input scanners</h3>
+            <p className="text-xs text-ink-muted">{llmGuard.input_scanners.length} configured · runs top → bottom</p>
           </div>
-          <label className="flex items-center gap-2 text-xs text-slate-400">
+          <label className="flex items-center gap-2 text-xs text-ink-muted">
             <span>Add scanner</span>
             <select
               className={`${fieldSelectClass} max-w-xs`}
@@ -553,16 +553,16 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
               <article
                 key={`in-${i}`}
                 className={`rounded-2xl border p-4 transition ${
-                  item.enabled ? "border-slate-700 bg-slate-950/60" : "border-slate-800/80 bg-slate-950/30 opacity-80"
+                  item.enabled ? "border-line bg-surface-0/60" : "border-line/80 bg-surface-0/30 opacity-80"
                 }`}
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <h4 className="text-sm font-semibold text-slate-100">
+                    <h4 className="text-sm font-semibold text-ink">
                       {meta?.title ?? item.name}{" "}
-                      <span className="font-mono text-xs font-normal text-slate-500">#{i + 1}</span>
+                      <span className="font-mono text-xs font-normal text-ink-muted">#{i + 1}</span>
                     </h4>
-                    <p className="mt-1 max-w-2xl text-xs text-slate-500">{meta?.description}</p>
+                    <p className="mt-1 max-w-2xl text-xs text-ink-muted">{meta?.description}</p>
                   </div>
                   <ScannerToolbar
                     enabled={item.enabled}
@@ -586,10 +586,10 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h3 className="text-base font-semibold text-slate-100">Output scanners</h3>
-            <p className="text-xs text-slate-500">{llmGuard.output_scanners.length} configured · runs top → bottom</p>
+            <h3 className="text-base font-semibold text-ink">Output scanners</h3>
+            <p className="text-xs text-ink-muted">{llmGuard.output_scanners.length} configured · runs top → bottom</p>
           </div>
-          <label className="flex items-center gap-2 text-xs text-slate-400">
+          <label className="flex items-center gap-2 text-xs text-ink-muted">
             <span>Add scanner</span>
             <select
               className={`${fieldSelectClass} max-w-xs`}
@@ -619,16 +619,16 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
               <article
                 key={`out-${i}`}
                 className={`rounded-2xl border p-4 transition ${
-                  item.enabled ? "border-slate-700 bg-slate-950/60" : "border-slate-800/80 bg-slate-950/30 opacity-80"
+                  item.enabled ? "border-line bg-surface-0/60" : "border-line/80 bg-surface-0/30 opacity-80"
                 }`}
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <h4 className="text-sm font-semibold text-slate-100">
+                    <h4 className="text-sm font-semibold text-ink">
                       {meta?.title ?? item.name}{" "}
-                      <span className="font-mono text-xs font-normal text-slate-500">#{i + 1}</span>
+                      <span className="font-mono text-xs font-normal text-ink-muted">#{i + 1}</span>
                     </h4>
-                    <p className="mt-1 max-w-2xl text-xs text-slate-500">{meta?.description}</p>
+                    <p className="mt-1 max-w-2xl text-xs text-ink-muted">{meta?.description}</p>
                   </div>
                   <ScannerToolbar
                     enabled={item.enabled}

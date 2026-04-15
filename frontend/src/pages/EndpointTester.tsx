@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { apiGet, apiPost } from "../api/client"
+import { PageHeader } from "../components/PageHeader"
 import type { ProfileRead } from "../types"
 
 type ValidateEndpoint = "input" | "retrieval" | "context" | "output" | "full"
@@ -131,50 +132,59 @@ export const EndpointTester = () => {
   }
 
   if (!id) {
-    return <p className="text-red-400">Missing profile id</p>
+    return <p className="text-danger">Missing profile id</p>
   }
 
-  return (
-    <div className="space-y-6 max-w-3xl">
-      <div className="flex flex-wrap justify-between items-center gap-4">
-        <h1 className="text-2xl font-semibold">Test endpoints</h1>
-        <div className="flex flex-wrap gap-3">
-          <Link
-            to={`/profiles/${id}/endpoints`}
-            className="text-sm text-emerald-400 hover:underline focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded"
-          >
-            Back to endpoint dashboard
-          </Link>
-          <Link
-            to={`/profiles/${id}/edit`}
-            className="text-sm text-slate-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded"
-          >
-            Edit profile
-          </Link>
-        </div>
-      </div>
+  const fieldLabel = "block text-sm font-medium text-ink mb-1.5"
+  const fieldArea = "pg-textarea"
+  const fieldMono = "pg-textarea font-mono text-xs"
 
-      {loadError && <p className="text-red-400 text-sm">{loadError}</p>}
-      {!profile && !loadError && <p className="text-slate-500">Loading…</p>}
+  return (
+    <div className="space-y-8 max-w-3xl">
+      <PageHeader
+        eyebrow="Integration"
+        title="Test endpoints"
+        subtitle="Send real requests against your published profile using the bearer token from the dashboard."
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <Link to={`/profiles/${id}/endpoints`} className="pg-btn-secondary text-sm py-2">
+              Dashboard
+            </Link>
+            <Link to={`/profiles/${id}/edit`} className="pg-btn-ghost text-sm py-2">
+              Edit profile
+            </Link>
+          </div>
+        }
+      />
+
+      {loadError ? (
+        <div className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger">{loadError}</div>
+      ) : null}
+      {!profile && !loadError ? (
+        <div className="pg-card flex items-center gap-3 px-5 py-6">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-brand" aria-hidden />
+          <p className="text-sm text-ink-muted">Loading profile…</p>
+        </div>
+      ) : null}
 
       {profile && profile.status !== "published" && (
-        <p className="text-amber-300 text-sm rounded-lg border border-amber-900/50 bg-amber-950/30 px-4 py-3">
+        <p className="rounded-xl border border-warn/35 bg-warn/10 px-4 py-3 text-sm text-warn">
           Publish this profile to obtain a bearer token. Testing requires a published profile.
         </p>
       )}
 
       {profile && profile.status === "published" && profile.endpoint_token && (
         <>
-          <div className="rounded-lg border border-slate-800 bg-slate-900/40 p-4 space-y-4">
+          <div className="pg-card p-5 space-y-4">
             <div>
-              <label htmlFor="endpoint-select" className="block text-sm font-medium text-slate-300 mb-1.5">
+              <label htmlFor="endpoint-select" className={fieldLabel}>
                 Endpoint
               </label>
               <select
                 id="endpoint-select"
                 value={endpoint}
                 onChange={(e) => setEndpoint(e.target.value as ValidateEndpoint)}
-                className="w-full max-w-md rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                className="pg-select max-w-md"
               >
                 <option value="input">POST /validate/input — user input</option>
                 <option value="retrieval">POST /validate/retrieval — retrieved chunks</option>
@@ -186,7 +196,7 @@ export const EndpointTester = () => {
 
             {endpoint === "input" && (
               <div>
-                <label htmlFor="input-text" className="block text-sm font-medium text-slate-300 mb-1.5">
+                <label htmlFor="input-text" className={fieldLabel}>
                   Text
                 </label>
                 <textarea
@@ -194,7 +204,7 @@ export const EndpointTester = () => {
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
                   rows={5}
-                  className="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                  className={fieldArea}
                   placeholder="User message to validate"
                 />
               </div>
@@ -202,7 +212,7 @@ export const EndpointTester = () => {
 
             {endpoint === "retrieval" && (
               <div>
-                <label htmlFor="retrieval-chunks" className="block text-sm font-medium text-slate-300 mb-1.5">
+                <label htmlFor="retrieval-chunks" className={fieldLabel}>
                   Chunks (JSON array)
                 </label>
                 <textarea
@@ -211,9 +221,9 @@ export const EndpointTester = () => {
                   onChange={(e) => setRetrievalChunksJson(e.target.value)}
                   rows={10}
                   spellCheck={false}
-                  className="w-full font-mono text-xs rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                  className={fieldMono}
                 />
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-ink-muted">
                   Each item needs a &quot;text&quot; field; &quot;metadata&quot; is optional.
                 </p>
               </div>
@@ -221,7 +231,7 @@ export const EndpointTester = () => {
 
             {endpoint === "context" && (
               <div>
-                <label htmlFor="context-text" className="block text-sm font-medium text-slate-300 mb-1.5">
+                <label htmlFor="context-text" className={fieldLabel}>
                   Context text
                 </label>
                 <textarea
@@ -229,7 +239,7 @@ export const EndpointTester = () => {
                   value={contextText}
                   onChange={(e) => setContextText(e.target.value)}
                   rows={6}
-                  className="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                  className={fieldArea}
                 />
               </div>
             )}
@@ -237,7 +247,7 @@ export const EndpointTester = () => {
             {endpoint === "output" && (
               <div className="space-y-3">
                 <div>
-                  <label htmlFor="out-query" className="block text-sm font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="out-query" className={fieldLabel}>
                     User query
                   </label>
                   <textarea
@@ -245,11 +255,11 @@ export const EndpointTester = () => {
                     value={outUserQuery}
                     onChange={(e) => setOutUserQuery(e.target.value)}
                     rows={2}
-                    className="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                    className={fieldArea}
                   />
                 </div>
                 <div>
-                  <label htmlFor="out-ctx" className="block text-sm font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="out-ctx" className={fieldLabel}>
                     Retrieved context
                   </label>
                   <textarea
@@ -257,11 +267,11 @@ export const EndpointTester = () => {
                     value={outRetrieved}
                     onChange={(e) => setOutRetrieved(e.target.value)}
                     rows={3}
-                    className="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                    className={fieldArea}
                   />
                 </div>
                 <div>
-                  <label htmlFor="out-llm" className="block text-sm font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="out-llm" className={fieldLabel}>
                     LLM response
                   </label>
                   <textarea
@@ -269,7 +279,7 @@ export const EndpointTester = () => {
                     value={outLlm}
                     onChange={(e) => setOutLlm(e.target.value)}
                     rows={4}
-                    className="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                    className={fieldArea}
                   />
                 </div>
               </div>
@@ -278,7 +288,7 @@ export const EndpointTester = () => {
             {endpoint === "full" && (
               <div className="space-y-3">
                 <div>
-                  <label htmlFor="full-query" className="block text-sm font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="full-query" className={fieldLabel}>
                     User query
                   </label>
                   <textarea
@@ -286,11 +296,11 @@ export const EndpointTester = () => {
                     value={fullUserQuery}
                     onChange={(e) => setFullUserQuery(e.target.value)}
                     rows={2}
-                    className="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                    className={fieldArea}
                   />
                 </div>
                 <div>
-                  <label htmlFor="full-chunks" className="block text-sm font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="full-chunks" className={fieldLabel}>
                     Chunks (JSON array)
                   </label>
                   <textarea
@@ -299,11 +309,11 @@ export const EndpointTester = () => {
                     onChange={(e) => setFullChunksJson(e.target.value)}
                     rows={6}
                     spellCheck={false}
-                    className="w-full font-mono text-xs rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                    className={fieldMono}
                   />
                 </div>
                 <div>
-                  <label htmlFor="full-ctx" className="block text-sm font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="full-ctx" className={fieldLabel}>
                     Context text
                   </label>
                   <textarea
@@ -311,11 +321,11 @@ export const EndpointTester = () => {
                     value={fullContextText}
                     onChange={(e) => setFullContextText(e.target.value)}
                     rows={3}
-                    className="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                    className={fieldArea}
                   />
                 </div>
                 <div>
-                  <label htmlFor="full-llm" className="block text-sm font-medium text-slate-300 mb-1.5">
+                  <label htmlFor="full-llm" className={fieldLabel}>
                     LLM response
                   </label>
                   <textarea
@@ -323,7 +333,7 @@ export const EndpointTester = () => {
                     value={fullLlm}
                     onChange={(e) => setFullLlm(e.target.value)}
                     rows={3}
-                    className="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                    className={fieldArea}
                   />
                 </div>
               </div>
@@ -333,26 +343,26 @@ export const EndpointTester = () => {
               type="button"
               onClick={() => void handleTest()}
               disabled={testing}
-              className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400"
+              className="pg-btn-primary disabled:opacity-50"
             >
               {testing ? "Testing…" : "Test"}
             </button>
           </div>
 
-          {testError && (
-            <div className="rounded-lg border border-red-900/50 bg-red-950/30 px-4 py-3 text-sm text-red-300 whitespace-pre-wrap">
+          {testError ? (
+            <div className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger whitespace-pre-wrap">
               {testError}
             </div>
-          )}
+          ) : null}
 
-          {result !== null && (
-            <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-4">
-              <h2 className="text-sm font-medium text-slate-400 mb-2">Response</h2>
-              <pre className="text-xs overflow-x-auto text-slate-200 whitespace-pre-wrap break-all max-h-[480px] overflow-y-auto">
+          {result !== null ? (
+            <div className="pg-card p-5">
+              <h2 className="text-sm font-semibold text-ink-muted mb-3 font-display">Response</h2>
+              <pre className="text-xs overflow-x-auto text-ink font-mono whitespace-pre-wrap break-all max-h-[480px] overflow-y-auto pg-scroll">
                 {JSON.stringify(result, null, 2)}
               </pre>
             </div>
-          )}
+          ) : null}
         </>
       )}
     </div>

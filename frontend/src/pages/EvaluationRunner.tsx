@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom"
 import { apiGet, apiPost } from "../api/client"
 import { ConfusionMatrix } from "../components/ConfusionMatrix"
 import { MetricCard } from "../components/MetricCard"
+import { PageHeader } from "../components/PageHeader"
 import type { ProfileRead } from "../types"
 
 type JobStatus = {
@@ -88,59 +89,68 @@ export const EvaluationRunner = () => {
   }, [job, pollReport])
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between gap-4 flex-wrap">
-        <h1 className="text-2xl font-semibold">Evaluation</h1>
-        <Link to={`/profiles/${id}/endpoints`} className="text-sm text-emerald-400 hover:underline">
-          Endpoints
-        </Link>
-      </div>
-      {profile && (
-        <p className="text-slate-400 text-sm">
-          Profile: <span className="text-slate-200">{profile.name}</span> ({profile.status})
+    <div className="space-y-8">
+      <PageHeader
+        eyebrow="Quality"
+        title="Evaluation"
+        subtitle="Run offline evaluation jobs and inspect metrics for the selected stage and dataset split."
+        actions={
+          <Link to={`/profiles/${id}/endpoints`} className="pg-btn-secondary text-sm py-2">
+            Endpoints
+          </Link>
+        }
+      />
+
+      {profile ? (
+        <p className="text-sm text-ink-muted">
+          Profile: <span className="font-medium text-ink">{profile.name}</span>{" "}
+          <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs text-aegean">{profile.status}</span>
         </p>
-      )}
-      <div className="flex flex-wrap gap-4 items-end">
-        <label className="text-sm">
+      ) : null}
+
+      <div className="pg-card flex flex-wrap items-end gap-4 p-5">
+        <label className="text-sm font-medium text-ink-muted">
           Stage
           <select
             value={stage}
             onChange={(e) => setStage(e.target.value as "input" | "output")}
-            className="ml-2 rounded border border-slate-700 bg-slate-950 px-2 py-1"
+            className="pg-select ml-2 mt-1 inline-block w-auto min-w-[8rem]"
           >
             <option value="input">input</option>
             <option value="output">output</option>
           </select>
         </label>
-        <label className="text-sm">
+        <label className="text-sm font-medium text-ink-muted">
           Split
           <select
             value={split}
             onChange={(e) => setSplit(e.target.value)}
-            className="ml-2 rounded border border-slate-700 bg-slate-950 px-2 py-1"
+            className="pg-select ml-2 mt-1 inline-block w-auto min-w-[8rem]"
           >
             <option value="train">train</option>
             <option value="validation">validation</option>
             <option value="test">test</option>
           </select>
         </label>
-        <button
-          type="button"
-          onClick={handleRun}
-          className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm"
-        >
+        <button type="button" onClick={() => void handleRun()} className="pg-btn-primary">
           Run evaluation
         </button>
       </div>
-      {error && <p className="text-red-400 text-sm">{error}</p>}
-      {job && (
-        <p className="text-sm text-slate-400">
-          Job {job.job_id}: <strong className="text-slate-200">{job.status}</strong>
-          {job.error_message && <span className="text-red-400 ml-2">{job.error_message}</span>}
+
+      {error ? (
+        <div className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger">{error}</div>
+      ) : null}
+
+      {job ? (
+        <p className="text-sm text-ink-muted">
+          Job <span className="font-mono text-aegean/90">{job.job_id}</span>:{" "}
+          <strong className="text-ink">{job.status}</strong>
+          {job.error_message ? <span className="text-danger ml-2">{job.error_message}</span> : null}
         </p>
-      )}
-      {report && (
-        <div className="space-y-4">
+      ) : null}
+
+      {report ? (
+        <div className="space-y-6 animate-[var(--animate-pg-in)]">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
             <MetricCard title="Accuracy" value={report.metrics.accuracy?.toFixed?.(4) ?? "—"} />
             <MetricCard title="F1" value={report.metrics.f1?.toFixed?.(4) ?? "—"} />
@@ -149,15 +159,15 @@ export const EvaluationRunner = () => {
             <MetricCard title="FPR" value={report.metrics.false_positive_rate?.toFixed?.(4) ?? "—"} />
             <MetricCard title="FNR" value={report.metrics.false_negative_rate?.toFixed?.(4) ?? "—"} />
           </div>
-          {report.latency_ms && (
-            <div className="text-sm text-slate-400">
+          {report.latency_ms ? (
+            <div className="text-sm text-ink-muted">
               Latency P50/P90/P95: {report.latency_ms.p50?.toFixed(1)} / {report.latency_ms.p90?.toFixed(1)} /{" "}
               {report.latency_ms.p95?.toFixed(1)} ms
             </div>
-          )}
+          ) : null}
           <ConfusionMatrix matrix={report.confusion_matrix} />
         </div>
-      )}
+      ) : null}
     </div>
   )
 }

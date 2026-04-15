@@ -65,22 +65,22 @@ export const TagChipInput = ({ items, onChange, label, placeholder, hint }: TagC
 
   return (
     <div className="space-y-1.5">
-      <span className="block text-xs text-slate-400">{label}</span>
+      <span className="block text-xs text-ink-muted">{label}</span>
       <div
-        className="flex flex-wrap items-center gap-1.5 min-h-[2.5rem] rounded-md border border-slate-700 bg-slate-950 px-2 py-1.5 focus-within:ring-2 focus-within:ring-emerald-500/35"
+        className="flex flex-wrap items-center gap-1.5 min-h-[2.5rem] rounded-md border border-line bg-surface-0 px-2 py-1.5 focus-within:ring-2 focus-within:ring-brand/35"
         role="group"
         aria-label={label}
       >
         {items.map((tag, i) => (
           <span
             key={`${tag}-${i}`}
-            className="inline-flex max-w-full items-center gap-0.5 rounded-md border border-slate-600/80 bg-slate-800/90 pl-2 pr-0.5 py-0.5 text-xs text-slate-100"
+            className="inline-flex max-w-full items-center gap-0.5 rounded-md border border-line bg-surface-2 pl-2 pr-0.5 py-0.5 text-xs text-ink"
           >
             <span className="truncate">{tag}</span>
             <button
               type="button"
               onClick={() => handleRemove(i)}
-              className="shrink-0 rounded p-0.5 text-slate-400 hover:bg-slate-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/60"
+              className="shrink-0 rounded p-0.5 text-ink-muted hover:bg-surface-3 hover:text-ink focus:outline-none focus:ring-2 focus:ring-brand/50"
               aria-label={`Remove ${tag}`}
             >
               <span className="text-sm leading-none px-0.5">×</span>
@@ -94,11 +94,11 @@ export const TagChipInput = ({ items, onChange, label, placeholder, hint }: TagC
           onKeyDown={handleKeyDown}
           onPaste={handlePaste}
           placeholder={items.length === 0 ? placeholder : undefined}
-          className="min-w-[8rem] flex-1 bg-transparent py-0.5 text-sm text-slate-100 outline-none placeholder:text-slate-600"
+          className="min-w-[8rem] flex-1 bg-transparent py-0.5 text-sm text-ink outline-none placeholder:text-ink-muted"
           aria-label="Type a word and press Enter to add"
         />
       </div>
-      {hint ? <p className="text-xs text-slate-600">{hint}</p> : null}
+      {hint ? <p className="text-xs text-ink-muted">{hint}</p> : null}
     </div>
   )
 }

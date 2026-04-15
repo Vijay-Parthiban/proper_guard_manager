@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { apiGet, apiPost, deleteProfile } from "../api/client"
+import { PageHeader } from "../components/PageHeader"
 import type { ProfileSummary } from "../types"
 
 export const ProfileList = () => {
+  const navigate = useNavigate()
   const [profiles, setProfiles] = useState<ProfileSummary[]>([])
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -32,7 +34,7 @@ export const ProfileList = () => {
         description: "",
         domain_label: "",
       })
-      window.location.href = `/profiles/${created.id}/edit`
+      navigate(`/profiles/${created.id}/edit`)
     } catch (e) {
       setError(e instanceof Error ? e.message : "Create failed")
     }
@@ -55,48 +57,85 @@ export const ProfileList = () => {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center gap-4">
-        <h1 className="text-2xl font-semibold">Profiles</h1>
-        <button
-          type="button"
-          onClick={handleCreate}
-          className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400"
-        >
-          New profile
-        </button>
-      </div>
-      {error && <p className="text-red-400 text-sm">{error}</p>}
+    <div className="space-y-8">
+      <PageHeader
+        eyebrow="Profiles"
+        title="Safety profiles"
+        subtitle="Create a profile, wire Guardrails AI and LLM Guard, assign models, then publish to get validation endpoints."
+        actions={
+          <button type="button" onClick={() => void handleCreate()} className="pg-btn-primary">
+            New profile
+          </button>
+        }
+      />
+
+      {error ? (
+        <div className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger" role="alert">
+          {error}
+        </div>
+      ) : null}
+
       {loading ? (
-        <p className="text-slate-500">Loading…</p>
+        <div className="pg-card px-6 py-16 text-center">
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-line border-t-brand" aria-hidden />
+          <p className="mt-4 text-sm text-ink-muted">Loading profiles…</p>
+        </div>
+      ) : profiles.length === 0 ? (
+        <div className="pg-card pg-card-interactive relative overflow-hidden px-8 py-14 text-center">
+          <div
+            className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand/15 blur-3xl animate-[pg-glow-pulse_4s_ease-in-out_infinite]"
+            aria-hidden
+          />
+          <p className="font-display text-xl font-semibold text-ink">No profiles yet</p>
+          <p className="mt-2 max-w-md mx-auto text-sm text-ink-muted leading-relaxed">
+            Start with a draft profile. You can tune validators, connect models from the browser, and publish when you are ready.
+          </p>
+          <button type="button" onClick={() => void handleCreate()} className="pg-btn-primary mt-8">
+            Create your first profile
+          </button>
+        </div>
       ) : (
-        <ul className="divide-y divide-slate-800 rounded-lg border border-slate-800 overflow-hidden">
+        <ul className="pg-stagger space-y-3" role="list">
           {profiles.map((p) => (
-            <li key={p.id} className="flex items-center justify-between gap-4 px-4 py-3 bg-slate-900/40 hover:bg-slate-900/70">
-              <div className="min-w-0 flex-1">
-                <Link to={`/profiles/${p.id}/edit`} className="font-medium text-emerald-300 hover:underline">
+            <li
+              key={p.id}
+              className="pg-card pg-card-interactive flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="min-w-0 flex-1 space-y-1">
+                <Link
+                  to={`/profiles/${p.id}/edit`}
+                  className="font-display text-lg font-semibold text-ink hover:text-brand transition-colors"
+                >
                   {p.name}
                 </Link>
-                <div className="text-xs text-slate-500 mt-1">
-                  v{p.version} · {p.status} · {new Date(p.updated_at).toLocaleString()}
-                </div>
+                <p className="font-mono text-xs text-ink-muted">
+                  v{p.version} · {p.status} · updated {new Date(p.updated_at).toLocaleString()}
+                </p>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <span
-                  className={`text-xs px-2 py-1 rounded ${
+                  className={`rounded-full px-3 py-1 text-xs font-medium ${
                     p.status === "published"
-                      ? "bg-emerald-900/60 text-emerald-300"
+                      ? "bg-aegean/15 text-aegean"
                       : p.status === "draft"
-                        ? "bg-amber-900/50 text-amber-200"
-                        : "bg-slate-700 text-slate-300"
+                        ? "bg-warn/15 text-warn"
+                        : "bg-surface-3 text-ink-muted"
                   }`}
                 >
                   {p.status}
                 </span>
+                <Link to={`/profiles/${p.id}/edit`} className="pg-btn-ghost text-xs py-2">
+                  Configure
+                </Link>
+                {p.status === "published" ? (
+                  <Link to={`/profiles/${p.id}/endpoints`} className="pg-btn-secondary text-xs py-2">
+                    Endpoints
+                  </Link>
+                ) : null}
                 <button
                   type="button"
-                  onClick={() => handleDelete(p.id, p.name)}
-                  className="text-xs px-2 py-1 rounded border border-red-900/60 text-red-300 hover:bg-red-950/50 focus:outline-none focus:ring-2 focus:ring-red-500/60"
+                  onClick={() => void handleDelete(p.id, p.name)}
+                  className="pg-btn-danger text-xs py-2"
                   aria-label={`Delete profile ${p.name}`}
                 >
                   Delete
@@ -104,7 +143,6 @@ export const ProfileList = () => {
               </div>
             </li>
           ))}
-          {profiles.length === 0 && <li className="px-4 py-6 text-slate-500 text-sm">No profiles yet.</li>}
         </ul>
       )}
     </div>

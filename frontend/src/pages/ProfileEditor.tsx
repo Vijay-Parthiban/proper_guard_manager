@@ -2,8 +2,10 @@ import { useEffect, useMemo, useState } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
 import { apiGet, apiPost, apiPut } from "../api/client"
 import { LlmGuardConfigPanel } from "../components/LlmGuardConfigPanel"
+import { PageHeader } from "../components/PageHeader"
 import { ValidatorConfigFields } from "../components/ValidatorConfigFields"
 import { ValidatorToggle } from "../components/ValidatorToggle"
+import { WizardStepper } from "../components/WizardStepper"
 import { buildDefaultValidators, mergeValidatorDefaults } from "../guardrails-defaults"
 import type { GuardrailsValidatorItem, ProfileConfig, ProfileRead } from "../types"
 
@@ -31,6 +33,8 @@ const emptyConfig = (): ProfileConfig => ({
     output_include_sources_in_prompt: false,
   },
 })
+
+const steps = ["General", "Frameworks", "Guardrails AI", "LLM Guard", "Review"] as const
 
 export const ProfileEditor = () => {
   const { id } = useParams<{ id: string }>()
@@ -135,176 +139,181 @@ export const ProfileEditor = () => {
     }))
   }
 
-  const steps = ["General", "Frameworks", "Guardrails AI", "LLM Guard", "Review"]
-
   if (!id) {
-    return <p className="text-red-400">Missing profile id</p>
+    return <p className="text-danger">Missing profile id</p>
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between gap-4 flex-wrap">
-        <div>
-          <h1 className="text-2xl font-semibold">Edit profile</h1>
-          <p className="text-slate-500 text-sm">Step {step + 1} of {steps.length}</p>
+    <div className="space-y-8 pb-28 md:pb-8">
+      <PageHeader
+        eyebrow="Configure"
+        title={name || "Untitled profile"}
+        subtitle={`Step ${step + 1} of ${steps.length} · Draft and publish when your guardrails are ready.`}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <Link to="/" className="pg-btn-secondary text-sm py-2">
+              All profiles
+            </Link>
+            {profile?.status === "published" ? (
+              <Link to={`/profiles/${id}/endpoints`} className="pg-btn-primary text-sm py-2">
+                Endpoints
+              </Link>
+            ) : null}
+          </div>
+        }
+      />
+
+      <div className="pg-card p-5 sm:p-6">
+        <WizardStepper steps={steps} current={step} onStepChange={setStep} />
+      </div>
+
+      {error ? (
+        <div className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger" role="alert">
+          {error}
         </div>
-        <Link to="/" className="text-sm text-emerald-400 hover:underline">
-          Back to list
-        </Link>
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-        {steps.map((s, i) => (
-          <button
-            key={s}
-            type="button"
-            onClick={() => setStep(i)}
-            className={`text-xs px-2 py-1 rounded ${
-              i === step ? "bg-emerald-700 text-white" : "bg-slate-800 text-slate-300"
-            }`}
-          >
-            {s}
-          </button>
-        ))}
-      </div>
-
-      {error && <p className="text-red-400 text-sm">{error}</p>}
+      ) : null}
 
       {step === 0 && (
-        <div className="space-y-4 max-w-xl">
-          <label className="block text-sm">
+        <section className="pg-card p-6 space-y-5 max-w-xl animate-[var(--animate-pg-in)]">
+          <h2 className="font-display text-lg font-semibold text-ink">Identity & behavior</h2>
+          <label className="block text-sm font-medium text-ink-muted">
             Name
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 w-full rounded border border-slate-700 bg-slate-950 px-3 py-2"
+              className="pg-input mt-1.5"
             />
           </label>
-          <label className="block text-sm">
+          <label className="block text-sm font-medium text-ink-muted">
             Description
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="mt-1 w-full rounded border border-slate-700 bg-slate-950 px-3 py-2 min-h-[80px]"
+              className="pg-textarea mt-1.5"
             />
           </label>
-          <label className="block text-sm">
+          <label className="block text-sm font-medium text-ink-muted">
             Domain / use case
             <input
               value={domain}
               onChange={(e) => setDomain(e.target.value)}
-              className="mt-1 w-full rounded border border-slate-700 bg-slate-950 px-3 py-2"
+              className="pg-input mt-1.5"
             />
           </label>
-          <label className="flex items-center gap-2 text-sm">
+          <label className="flex items-center gap-3 text-sm text-ink cursor-pointer">
             <input
               type="checkbox"
               checked={cfg.short_circuit}
               onChange={(e) => setCfg({ ...cfg, short_circuit: e.target.checked })}
+              className="h-4 w-4 rounded border-line bg-surface-0 text-brand focus:ring-brand/40"
             />
             Short-circuit on first violation
           </label>
-        </div>
+        </section>
       )}
 
       {step === 1 && (
-        <div className="space-y-3 max-w-xl">
-          <p className="text-xs text-slate-500">
-            Turn frameworks on or off without typing.
-          </p>
-          <label className="flex items-center gap-2">
+        <section className="pg-card p-6 space-y-4 max-w-xl animate-[var(--animate-pg-in)]">
+          <h2 className="font-display text-lg font-semibold text-ink">Frameworks</h2>
+          <p className="text-xs text-ink-muted leading-relaxed">Enable the stacks you want at runtime — no YAML required.</p>
+          <label className="flex items-center gap-3 rounded-xl border border-line bg-surface-0/80 px-4 py-3 cursor-pointer hover:border-line-bright transition-colors">
             <input
               type="checkbox"
               checked={cfg.guardrails_ai.enabled}
               onChange={(e) =>
                 setCfg({ ...cfg, guardrails_ai: { ...cfg.guardrails_ai, enabled: e.target.checked } })
               }
+              className="h-4 w-4 rounded border-line bg-surface-0 text-brand focus:ring-brand/40"
             />
-            Guardrails AI validators
+            <span className="text-sm font-medium text-ink">Guardrails AI validators</span>
           </label>
-          <label className="flex items-center gap-2">
+          <label className="flex items-center gap-3 rounded-xl border border-line bg-surface-0/80 px-4 py-3 cursor-pointer hover:border-line-bright transition-colors">
             <input
               type="checkbox"
               checked={cfg.llm_guard.enabled}
               onChange={(e) =>
                 setCfg({ ...cfg, llm_guard: { ...cfg.llm_guard, enabled: e.target.checked } })
               }
+              className="h-4 w-4 rounded border-line bg-surface-0 text-brand focus:ring-brand/40"
             />
-            LLM Guard (Protect AI)
+            <span className="text-sm font-medium text-ink">LLM Guard (Protect AI)</span>
           </label>
-        </div>
+        </section>
       )}
 
       {step === 2 && (
-        <div className="space-y-4 max-w-2xl">
-          <p className="text-sm text-slate-400">
-            Toggle validators and configure parameters. Names align with the{" "}
-            <a
-              className="text-emerald-400 hover:underline"
-              href="https://hub.guardrailsai.com/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Guardrails Hub
-            </a>{" "}
-            (this app uses your judge model via LiteLLM for LLM validators; BanList uses fuzzy matching locally).
-          </p>
+        <section className="space-y-4 max-w-3xl animate-[var(--animate-pg-in)]">
+          <div className="rounded-xl border border-aegean/25 bg-surface-1/90 px-5 py-4">
+            <p className="text-sm text-ink-muted leading-relaxed">
+              Toggle validators and configure parameters. Names align with the{" "}
+              <a
+                className="text-aegean hover:underline font-medium"
+                href="https://hub.guardrailsai.com/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Guardrails Hub
+              </a>{" "}
+              (this app uses your judge model via LiteLLM for LLM validators; BanList uses fuzzy matching locally).
+            </p>
+          </div>
           {!cfg.guardrails_ai.enabled && (
-            <p className="text-amber-400/90 text-sm">Turn on &quot;Guardrails AI validators&quot; in Frameworks to enforce these at runtime.</p>
+            <p className="rounded-xl border border-warn/35 bg-warn/10 px-4 py-3 text-sm text-warn">
+              Turn on &quot;Guardrails AI validators&quot; in Frameworks to enforce these at runtime.
+            </p>
           )}
-          {cfg.guardrails_ai.validators.map((v) => (
-            <div key={v.name} className="border border-slate-800 rounded-lg p-3 space-y-2">
-              <ValidatorToggle
-                name={v.name}
-                enabled={v.enabled}
-                onChange={(on) => updateValidator(v.name, { enabled: on })}
-              />
-              <label className="text-xs text-slate-500">
-                On fail
-                <select
-                  value={v.on_fail}
-                  onChange={(e) => updateValidator(v.name, { on_fail: e.target.value })}
-                  className="ml-2 rounded border border-slate-700 bg-slate-950 px-2 py-1"
-                >
-                  <option value="block">block</option>
-                  <option value="fix">fix</option>
-                  <option value="reask">reask</option>
-                </select>
-              </label>
-              <ValidatorConfigFields v={v} onParamsChange={(p) => updateValidator(v.name, { params: p })} />
-            </div>
-          ))}
-        </div>
+          <div className="space-y-4">
+            {cfg.guardrails_ai.validators.map((v) => (
+              <div key={v.name} className="pg-card p-5 space-y-3">
+                <ValidatorToggle
+                  name={v.name}
+                  enabled={v.enabled}
+                  onChange={(on) => updateValidator(v.name, { enabled: on })}
+                />
+                <label className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+                  On fail
+                  <select
+                    value={v.on_fail}
+                    onChange={(e) => updateValidator(v.name, { on_fail: e.target.value })}
+                    className="pg-select max-w-[12rem] py-1.5 text-xs"
+                  >
+                    <option value="block">block</option>
+                    <option value="fix">fix</option>
+                    <option value="reask">reask</option>
+                  </select>
+                </label>
+                <ValidatorConfigFields v={v} onParamsChange={(p) => updateValidator(v.name, { params: p })} />
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       {step === 3 && (
-        <div className="space-y-4 max-w-3xl">
+        <section className="space-y-4 max-w-4xl animate-[var(--animate-pg-in)]">
           {!cfg.llm_guard.enabled && (
-            <p className="rounded-lg border border-amber-800/60 bg-amber-950/30 px-4 py-3 text-sm text-amber-200/90">
-              Turn on <span className="font-medium">LLM Guard</span> in Frameworks to enforce these scanners at runtime.
+            <p className="rounded-xl border border-warn/35 bg-warn/10 px-4 py-3 text-sm text-warn">
+              Turn on <span className="font-semibold">LLM Guard</span> in Frameworks to enforce these scanners at runtime.
             </p>
           )}
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-ink-muted leading-relaxed">
             Scanners run locally (Hugging Face, tiktoken, optional HTTP for URL checks).{" "}
-            <span className="text-slate-200">llm_guard_model_id</span> on the Review step is reserved for future
+            <span className="font-mono text-aegean/90">llm_guard_model_id</span> on the Review step is reserved for future
             LiteLLM-routed scanners.
           </p>
-          <LlmGuardConfigPanel
-            llmGuard={cfg.llm_guard}
-            onChange={(llm_guard) => setCfg({ ...cfg, llm_guard })}
-          />
-        </div>
+          <LlmGuardConfigPanel llmGuard={cfg.llm_guard} onChange={(llm_guard) => setCfg({ ...cfg, llm_guard })} />
+        </section>
       )}
 
       {step === 4 && (
-        <div className="space-y-4 max-w-xl">
-          <h2 className="text-lg font-medium">Models (Groq / NVIDIA NIM)</h2>
-          <p className="text-xs text-slate-500">
-            Set models used by LLM-based validators. <span className="font-mono text-slate-400">llm_guard_model_id</span>{" "}
-            is reserved for future use.
+        <section className="pg-card p-6 space-y-5 max-w-xl animate-[var(--animate-pg-in)]">
+          <h2 className="font-display text-lg font-semibold text-ink">Models (Groq / NVIDIA NIM)</h2>
+          <p className="text-xs text-ink-muted leading-relaxed">
+            Set models used by LLM-based validators. <span className="font-mono text-aegean/90">llm_guard_model_id</span> is
+            reserved for future use.
           </p>
           {(["main_model_id", "judge_model_id", "llm_guard_model_id"] as const).map((key) => (
-            <label key={key} className="block text-sm">
+            <label key={key} className="block text-sm font-medium text-ink-muted">
               {key}
               <select
                 value={cfg.models[key] ?? ""}
@@ -314,7 +323,7 @@ export const ProfileEditor = () => {
                     models: { ...cfg.models, [key]: e.target.value || null },
                   })
                 }
-                className="mt-1 w-full rounded border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs"
+                className="pg-select mt-1.5 font-mono text-xs"
               >
                 <option value="">—</option>
                 {modelOptions.map((mid) => (
@@ -325,36 +334,35 @@ export const ProfileEditor = () => {
               </select>
             </label>
           ))}
-          <div className="rounded border border-slate-800 p-4 text-sm text-slate-400">
-            <p>Status: {profile?.status}</p>
-            <p>Version: {profile?.version}</p>
+          <div className="rounded-xl border border-line bg-surface-0/80 px-4 py-3 text-sm text-ink-muted space-y-1">
+            <p>
+              Status: <span className="text-ink font-medium">{profile?.status}</span>
+            </p>
+            <p>
+              Version: <span className="font-mono text-aegean/90">{profile?.version}</span>
+            </p>
           </div>
-        </div>
+        </section>
       )}
 
-      <div className="flex flex-wrap gap-3">
-        <button
-          type="button"
-          onClick={handleSave}
-          className="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-sm"
-        >
-          Save draft
-        </button>
-        <button
-          type="button"
-          onClick={handlePublish}
-          className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm"
-        >
-          Publish
-        </button>
-        {profile?.status === "published" && (
-          <Link
-            to={`/profiles/${id}/endpoints`}
-            className="px-4 py-2 rounded-lg border border-slate-600 text-sm text-emerald-300"
-          >
-            Endpoint dashboard
-          </Link>
-        )}
+      <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-line/90 bg-surface-0/95 px-4 py-3 backdrop-blur-md md:static md:z-0 md:border-0 md:bg-transparent md:backdrop-blur-none md:px-0">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={() => void handleSave()} className="pg-btn-secondary text-sm">
+              Save draft
+            </button>
+            <button type="button" onClick={() => void handlePublish()} className="pg-btn-primary text-sm">
+              Publish
+            </button>
+          </div>
+          {profile?.status === "published" ? (
+            <Link to={`/profiles/${id}/endpoints`} className="pg-btn-ghost text-sm">
+              Open endpoint dashboard →
+            </Link>
+          ) : (
+            <p className="text-xs text-ink-muted hidden sm:block">Publish issues an endpoint token for your API routes.</p>
+          )}
+        </div>
       </div>
     </div>
   )

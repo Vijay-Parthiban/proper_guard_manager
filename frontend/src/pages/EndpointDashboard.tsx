@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { apiBaseUrl, apiGet } from "../api/client"
+import { PageHeader } from "../components/PageHeader"
 import { ValidateEndpointCard } from "../components/ValidateEndpointCard"
 import type { ProfileRead } from "../types"
 
@@ -148,70 +149,84 @@ export const EndpointDashboard = () => {
   }, [profile])
 
   if (!id) {
-    return <p className="text-red-400">Missing id</p>
+    return <p className="text-danger">Missing id</p>
   }
 
   return (
-    <div className="space-y-6 max-w-4xl">
-      <div className="flex justify-between gap-4 flex-wrap items-center">
-        <h1 className="text-2xl font-semibold">Endpoint dashboard</h1>
-        <div className="flex flex-wrap gap-3 items-center">
-          <Link
-            to={`/profiles/${id}/test`}
-            className="inline-flex items-center rounded-lg bg-emerald-600 hover:bg-emerald-500 px-4 py-2 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-emerald-400"
-          >
-            Test endpoints
-          </Link>
-          <Link to={`/profiles/${id}/edit`} className="text-emerald-400 text-sm hover:underline">
-            Edit profile
-          </Link>
+    <div className="space-y-8 max-w-4xl">
+      <PageHeader
+        eyebrow="Integration"
+        title="Endpoint dashboard"
+        subtitle="Bearer-authenticated validation routes for this profile. Copy curl snippets or wire your own client."
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <Link to={`/profiles/${id}/test`} className="pg-btn-primary text-sm py-2">
+              Test endpoints
+            </Link>
+            <Link to={`/profiles/${id}/edit`} className="pg-btn-secondary text-sm py-2">
+              Edit profile
+            </Link>
+          </div>
+        }
+      />
+
+      {error ? (
+        <div className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger">{error}</div>
+      ) : null}
+      {!profile && !error ? (
+        <div className="pg-card flex items-center gap-4 px-6 py-8">
+          <div className="h-9 w-9 animate-spin rounded-full border-2 border-line border-t-brand" aria-hidden />
+          <p className="text-sm text-ink-muted">Loading profile…</p>
         </div>
-      </div>
-      {error && <p className="text-red-400">{error}</p>}
-      {!profile && !error && <p className="text-slate-500">Loading…</p>}
+      ) : null}
       {profile && profile.status !== "published" && (
-        <p className="text-amber-300 text-sm">Publish the profile to receive an endpoint token.</p>
+        <p className="rounded-xl border border-warn/35 bg-warn/10 px-4 py-3 text-sm text-warn">
+          Publish the profile to receive an endpoint token.
+        </p>
       )}
       {profile && endpointDocs && (
-        <div className="space-y-6">
-          <div className="rounded-lg border border-slate-800 p-4 bg-slate-900/40 space-y-2">
-            <div className="text-sm font-medium text-slate-200">Authentication</div>
-            <p className="text-sm text-slate-400">
-              Every validation request below must include header{' '}
-              <code className="text-emerald-300/90 text-xs">Authorization: Bearer &lt;token&gt;</code> using the token
-              shown here. The profile must be <span className="text-slate-300">published</span>; otherwise the API returns
-              403.
+        <div className="space-y-8">
+          <div className="pg-card p-6 space-y-3">
+            <h2 className="font-display text-base font-semibold text-ink">Authentication</h2>
+            <p className="text-sm text-ink-muted leading-relaxed">
+              Every validation request must include header{" "}
+              <code className="rounded bg-surface-0 px-1.5 py-0.5 font-mono text-xs text-aegean">
+                Authorization: Bearer &lt;token&gt;
+              </code>{" "}
+              using the token below. The profile must be <span className="text-ink font-medium">published</span>;
+              otherwise the API returns 403.
             </p>
-            <div className="text-sm text-slate-400 pt-1">Bearer token (endpoint secret)</div>
-            <code className="text-xs break-all text-emerald-300 block">{profile.endpoint_token}</code>
+            <p className="text-xs font-mono uppercase tracking-wider text-ink-muted">Bearer token</p>
+            <code className="block break-all rounded-lg border border-line bg-surface-0 px-3 py-2 font-mono text-xs text-aegean">
+              {profile.endpoint_token}
+            </code>
           </div>
 
-          <p className="text-sm text-slate-400">
-            Base URL for this environment:{" "}
-            <code className="text-slate-200 text-xs">{apiBaseUrl.replace(/\/$/, "")}</code>. All paths below are under{" "}
-            <code className="text-slate-200 text-xs">/validate/…</code>. Responses are JSON (see OpenAPI at{" "}
-            <code className="text-slate-200 text-xs">/docs</code> on the API server).
+          <p className="text-sm text-ink-muted leading-relaxed">
+            Base URL:{" "}
+            <code className="font-mono text-xs text-ink">{apiBaseUrl.replace(/\/$/, "")}</code>. Paths are under{" "}
+            <code className="font-mono text-xs text-aegean">/validate/…</code>. See{" "}
+            <code className="font-mono text-xs">/docs</code> on the API server for OpenAPI.
           </p>
 
-          {endpointDocs.map((doc) => (
-            <ValidateEndpointCard
-              key={doc.slug}
-              anchorId={`validate-endpoint-${doc.slug}`}
-              title={doc.title}
-              purpose={doc.purpose}
-              methodAndPath={doc.methodAndPath}
-              fullUrl={doc.fullUrl}
-              fieldRows={doc.fieldRows}
-              exampleJson={doc.exampleJson}
-              curlCommand={doc.curlCommand}
-            />
-          ))}
+          <div className="pg-stagger space-y-6">
+            {endpointDocs.map((doc) => (
+              <ValidateEndpointCard
+                key={doc.slug}
+                anchorId={`validate-endpoint-${doc.slug}`}
+                title={doc.title}
+                purpose={doc.purpose}
+                methodAndPath={doc.methodAndPath}
+                fullUrl={doc.fullUrl}
+                fieldRows={doc.fieldRows}
+                exampleJson={doc.exampleJson}
+                curlCommand={doc.curlCommand}
+              />
+            ))}
+          </div>
 
-          <Link
-            to={`/profiles/${id}/eval`}
-            className="inline-block text-sm text-emerald-400 hover:underline"
-          >
-            Open evaluation runner
+          <Link to={`/profiles/${id}/eval`} className="inline-flex pg-btn-ghost text-sm">
+            Open evaluation runner →
           </Link>
         </div>
       )}
