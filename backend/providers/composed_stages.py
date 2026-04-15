@@ -1,4 +1,4 @@
-"""Reusable Guardrails AI + LLM Guard stage runners for NeMo actions and legacy pipeline."""
+"""Reusable Guardrails AI + LLM Guard stage runners."""
 
 from __future__ import annotations
 

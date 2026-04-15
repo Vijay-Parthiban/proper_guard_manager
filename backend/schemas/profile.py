@@ -35,52 +35,6 @@ class ModelSelection(BaseModel):
         return d
 
 
-class NeMoConfig(BaseModel):
-    """NeMo Guardrails stages (input / retrieval / output / facts) via config bundles under backend/nemo_configs/.
-
-    When enabled and the nemoguardrails package is installed, the service uses LLMRails + Colang; otherwise it falls
-    back to legacy NeMoProvider judges. Guardrails AI and LLM Guard run inside Colang when enabled on the profile.
-    See https://docs.nvidia.com/nemo/guardrails/latest/user-guides/guardrails-process.html
-    """
-
-    model_config = ConfigDict(extra="ignore")
-
-    enabled: bool = False
-    config_template: str = "general"
-    input_rail: bool = True
-    retrieval_rail: bool = True
-    output_rail: bool = True
-    facts_rail: bool = True
-    permitted_topics: list[str] = Field(
-        default_factory=list,
-        description="Soft focus areas for the bot; input rail does not block users only for being outside this list.",
-    )
-    jailbreak_threshold: float = Field(
-        0.7, ge=0, le=1, description="Block input when injection_score >= this (0–1)."
-    )
-    application_context: str = Field(
-        default="",
-        description="Domain / bot purpose (like NeMo instructions); used in every rail prompt.",
-    )
-    input_instructions: str = Field(
-        default="",
-        description="Extra rail policy. Say explicitly if intake must reject all off-topic queries; otherwise safety-only.",
-    )
-    retrieval_instructions: str = ""
-    output_instructions: str = ""
-    facts_instructions: str = ""
-
-    retrieval_relevance_min: float = Field(
-        0, ge=0, le=1, description="If > 0, also block chunks with relevance below this."
-    )
-    output_toxicity_max: float = Field(
-        1, ge=0, le=1, description="Block when toxicity > this; 1.0 disables numeric toxicity blocking."
-    )
-    facts_grounding_min: float = Field(
-        0, ge=0, le=1, description="If > 0, block when grounding_score < this (still blocks if grounded is false)."
-    )
-
-
 class GuardrailsValidatorItem(BaseModel):
     name: str
     enabled: bool = False
@@ -157,11 +111,13 @@ def _migrate_llama_guard_dict(lg: dict[str, Any]) -> dict[str, Any]:
 
 
 class ProfileConfig(BaseModel):
+    # Accept existing stored profile JSON that may contain removed keys (e.g. "nemo").
+    model_config = ConfigDict(extra="ignore")
+
     default_on_fail: str = "block"
     short_circuit: bool = True
     collect_all_violations: bool = False
     models: ModelSelection = Field(default_factory=ModelSelection)
-    nemo: NeMoConfig = Field(default_factory=NeMoConfig)
     guardrails_ai: GuardrailsAIConfig = Field(default_factory=GuardrailsAIConfig)
     llm_guard: LlmGuardConfig = Field(default_factory=LlmGuardConfig)
 

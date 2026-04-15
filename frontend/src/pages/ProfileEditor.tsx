@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
 import { apiGet, apiPost, apiPut } from "../api/client"
 import { LlmGuardConfigPanel } from "../components/LlmGuardConfigPanel"
-import { NeMoConfigPanel } from "../components/NeMoConfigPanel"
 import { ValidatorConfigFields } from "../components/ValidatorConfigFields"
 import { ValidatorToggle } from "../components/ValidatorToggle"
 import { buildDefaultValidators, mergeValidatorDefaults } from "../guardrails-defaults"
@@ -13,24 +12,6 @@ const emptyConfig = (): ProfileConfig => ({
   short_circuit: true,
   collect_all_violations: false,
   models: { main_model_id: null, judge_model_id: null, llm_guard_model_id: null },
-  nemo: {
-    enabled: false,
-    config_template: "general",
-    input_rail: true,
-    retrieval_rail: true,
-    output_rail: true,
-    facts_rail: true,
-    permitted_topics: [],
-    jailbreak_threshold: 0.7,
-    application_context: "",
-    input_instructions: "",
-    retrieval_instructions: "",
-    output_instructions: "",
-    facts_instructions: "",
-    retrieval_relevance_min: 0,
-    output_toxicity_max: 1,
-    facts_grounding_min: 0,
-  },
   guardrails_ai: { enabled: false, validators: buildDefaultValidators() },
   llm_guard: {
     enabled: false,
@@ -79,7 +60,6 @@ export const ProfileEditor = () => {
           ...base,
           ...p.config,
           models: { ...base.models, ...p.config.models },
-          nemo: { ...base.nemo, ...p.config.nemo },
           llm_guard: {
             ...base.llm_guard,
             ...p.config.llm_guard,
@@ -155,7 +135,7 @@ export const ProfileEditor = () => {
     }))
   }
 
-  const steps = ["General", "Frameworks", "NeMo rails", "Guardrails AI", "LLM Guard", "Review"]
+  const steps = ["General", "Frameworks", "Guardrails AI", "LLM Guard", "Review"]
 
   if (!id) {
     return <p className="text-red-400">Missing profile id</p>
@@ -230,16 +210,8 @@ export const ProfileEditor = () => {
       {step === 1 && (
         <div className="space-y-3 max-w-xl">
           <p className="text-xs text-slate-500">
-            Turn frameworks on here, then tune NeMo on the next step (presets, rails, models, thresholds).
+            Turn frameworks on or off without typing.
           </p>
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={cfg.nemo.enabled}
-              onChange={(e) => setCfg({ ...cfg, nemo: { ...cfg.nemo, enabled: e.target.checked } })}
-            />
-            NeMo Guardrails (LLM rails)
-          </label>
           <label className="flex items-center gap-2">
             <input
               type="checkbox"
@@ -264,25 +236,6 @@ export const ProfileEditor = () => {
       )}
 
       {step === 2 && (
-        <div className="space-y-4">
-          {!cfg.nemo.enabled && (
-            <p className="rounded-lg border border-amber-800/60 bg-amber-950/30 px-4 py-3 text-sm text-amber-200/90">
-              NeMo is <span className="font-medium">off</span> in Frameworks. You can still edit this page; rails run
-              only after you enable NeMo there.
-            </p>
-          )}
-          <NeMoConfigPanel
-            nemo={cfg.nemo}
-            onNemoChange={(nemo) => setCfg({ ...cfg, nemo })}
-            modelOptions={modelOptions}
-            models={cfg.models}
-            onModelsChange={(patch) => setCfg({ ...cfg, models: { ...cfg.models, ...patch } })}
-            domainLabel={domain}
-          />
-        </div>
-      )}
-
-      {step === 3 && (
         <div className="space-y-4 max-w-2xl">
           <p className="text-sm text-slate-400">
             Toggle validators and configure parameters. Names align with the{" "}
@@ -324,7 +277,7 @@ export const ProfileEditor = () => {
         </div>
       )}
 
-      {step === 4 && (
+      {step === 3 && (
         <div className="space-y-4 max-w-3xl">
           {!cfg.llm_guard.enabled && (
             <p className="rounded-lg border border-amber-800/60 bg-amber-950/30 px-4 py-3 text-sm text-amber-200/90">
@@ -343,12 +296,12 @@ export const ProfileEditor = () => {
         </div>
       )}
 
-      {step === 5 && (
+      {step === 4 && (
         <div className="space-y-4 max-w-xl">
           <h2 className="text-lg font-medium">Models (Groq / NVIDIA NIM)</h2>
           <p className="text-xs text-slate-500">
-            Main and judge are also on the <span className="text-slate-400">NeMo rails</span> step. Use this page to
-            double-check or set <span className="font-mono text-slate-400">llm_guard_model_id</span> for future use.
+            Set models used by LLM-based validators. <span className="font-mono text-slate-400">llm_guard_model_id</span>{" "}
+            is reserved for future use.
           </p>
           {(["main_model_id", "judge_model_id", "llm_guard_model_id"] as const).map((key) => (
             <label key={key} className="block text-sm">

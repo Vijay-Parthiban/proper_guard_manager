@@ -12,25 +12,6 @@ export type ModelSelection = {
   llm_guard_model_id: string | null
 }
 
-export type NeMoConfig = {
-  enabled: boolean
-  config_template: string
-  input_rail: boolean
-  retrieval_rail: boolean
-  output_rail: boolean
-  facts_rail: boolean
-  permitted_topics: string[]
-  jailbreak_threshold: number
-  application_context: string
-  input_instructions: string
-  retrieval_instructions: string
-  output_instructions: string
-  facts_instructions: string
-  retrieval_relevance_min: number
-  output_toxicity_max: number
-  facts_grounding_min: number
-}
-
 export type GuardrailsValidatorItem = {
   name: string
   enabled: boolean
@@ -68,7 +49,6 @@ export type ProfileConfig = {
   short_circuit: boolean
   collect_all_violations: boolean
   models: ModelSelection
-  nemo: NeMoConfig
   guardrails_ai: GuardrailsAIConfig
   llm_guard: LlmGuardConfig
 }

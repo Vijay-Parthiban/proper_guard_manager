@@ -8,7 +8,7 @@ class ExecutionCheck(BaseModel):
     """One row in the validation pipeline for clearer API responses."""
 
     layer: str
-    """e.g. guardrails_ai, llm_guard, nemo_guardrails"""
+    """e.g. guardrails_ai, llm_guard"""
 
     step: str
     """Validator or rail name."""
