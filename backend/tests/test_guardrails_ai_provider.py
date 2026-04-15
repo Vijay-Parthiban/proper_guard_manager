@@ -34,7 +34,10 @@ async def test_toxic_language_threshold_overrides_pass_true() -> None:
     )
     ctx = _ctx([v])
     prov = GuardrailsAIProvider(LiteLLMClient())
-    with patch("providers.guardrails_ai_provider.llm_json_judge", new_callable=AsyncMock) as judge:
+    with patch(
+        "providers.guardrails_ai_provider._try_instantiate_hub_validator",
+        return_value=None,
+    ), patch("providers.guardrails_ai_provider.llm_json_judge", new_callable=AsyncMock) as judge:
         judge.return_value = {"pass": True, "score": 0.9, "detail": "edge"}
         r = await prov.run_validators(ctx, "hello", stage="input")
         assert r.allowed is False
@@ -51,7 +54,10 @@ async def test_detect_pii_fix_with_redacted_text() -> None:
     )
     ctx = _ctx([v])
     prov = GuardrailsAIProvider(LiteLLMClient())
-    with patch("providers.guardrails_ai_provider.llm_json_judge", new_callable=AsyncMock) as judge:
+    with patch(
+        "providers.guardrails_ai_provider._try_instantiate_hub_validator",
+        return_value=None,
+    ), patch("providers.guardrails_ai_provider.llm_json_judge", new_callable=AsyncMock) as judge:
         judge.return_value = {
             "pass": False,
             "score": 1.0,

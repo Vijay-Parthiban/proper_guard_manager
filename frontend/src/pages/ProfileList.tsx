@@ -34,7 +34,7 @@ export const ProfileList = () => {
         description: "",
         domain_label: "",
       })
-      navigate(`/profiles/${created.id}/edit`)
+      navigate(`/profiles/${created.id}/general`)
     } catch (e) {
       setError(e instanceof Error ? e.message : "Create failed")
     }
@@ -103,7 +103,7 @@ export const ProfileList = () => {
             >
               <div className="min-w-0 flex-1 space-y-1">
                 <Link
-                  to={`/profiles/${p.id}/edit`}
+                  to={`/profiles/${p.id}/general`}
                   className="font-display text-lg font-semibold text-ink hover:text-brand transition-colors"
                 >
                   {p.name}
@@ -124,8 +124,8 @@ export const ProfileList = () => {
                 >
                   {p.status}
                 </span>
-                <Link to={`/profiles/${p.id}/edit`} className="pg-btn-ghost text-xs py-2">
-                  Configure
+                <Link to={`/profiles/${p.id}/general`} className="pg-btn-ghost text-xs py-2">
+                  General
                 </Link>
                 {p.status === "published" ? (
                   <Link to={`/profiles/${p.id}/endpoints`} className="pg-btn-secondary text-xs py-2">

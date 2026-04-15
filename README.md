@@ -1,6 +1,8 @@
 # Guardrails Manager (local)
 
-Control plane (React + Vite) and runtime plane (FastAPI) for LLM guardrail profiles. All model calls go through a **LiteLLM proxy**. The API filters `/v1/models` to **Groq** (`groq/...`) and **NVIDIA NIM** (`nvidia_nim/...`) routes only.
+Control plane (React + Vite) and runtime plane (FastAPI) for LLM guardrail profiles. **All LLM chat traffic** (profile **main** and **judge** models, Guardrails LLM validators, and evaluation) goes through your **[LiteLLM Proxy](https://docs.litellm.ai/docs/proxy/docker_quick_start)** at `LITELLM_BASE_URL` using `POST /v1/chat/completions` and the proxy’s master key. Configure models on **Models & publish** using ids your proxy exposes (`GET /models` in this app is filtered — see below).
+
+The API filters `/v1/models` to **Groq** (`groq/...`) and **NVIDIA NIM** (`nvidia_nim/...`) routes only (override with `LITELLM_EXTRA_ALLOWED_MODEL_IDS`).
 
 ## Prerequisites
 

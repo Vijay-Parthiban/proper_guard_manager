@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -7,8 +8,18 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/guardrails_manager"
-    litellm_base_url: str = "http://localhost:4000"
-    litellm_master_key: str = "sk-1234"
+    litellm_base_url: str = Field(
+        default="http://localhost:4000",
+        description=(
+            "LiteLLM Proxy OpenAI-compatible base URL (no /v1 suffix). "
+            "Profile main_model_id, judge_model_id, and llm_guard_model_id are sent to POST {base}/v1/chat/completions "
+            "with Authorization: Bearer LITELLM_MASTER_KEY."
+        ),
+    )
+    litellm_master_key: str = Field(
+        default="sk-1234",
+        description="Bearer token for the LiteLLM Proxy (must match proxy general_settings.master_key).",
+    )
     """Comma-separated model_name aliases to show when LiteLLM returns friendly names (not groq/... paths). Empty uses built-in Groq+NVIDIA defaults; set to a single space to disable extras and use prefix-only."""
     litellm_extra_allowed_model_ids: str = ""
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"

@@ -150,8 +150,8 @@ export const EndpointTester = () => {
             <Link to={`/profiles/${id}/endpoints`} className="pg-btn-secondary text-sm py-2">
               Dashboard
             </Link>
-            <Link to={`/profiles/${id}/edit`} className="pg-btn-ghost text-sm py-2">
-              Edit profile
+            <Link to={`/profiles/${id}/general`} className="pg-btn-ghost text-sm py-2">
+              General
             </Link>
           </div>
         }

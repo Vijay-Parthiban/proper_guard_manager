@@ -44,6 +44,23 @@ export type LlmGuardConfig = {
   output_include_sources_in_prompt: boolean
 }
 
+/** null/undefined list = use all enabled in profile; [] = run none for that layer */
+export type EndpointFrameworkSelection = {
+  enabled?: boolean
+  guardrails_input_stages?: string[] | null
+  guardrails_output_stage?: string[] | null
+  llm_guard_input_scanners?: string[] | null
+  llm_guard_output_scanners?: string[] | null
+}
+
+export type EndpointFrameworkConfig = {
+  input?: EndpointFrameworkSelection
+  retrieval?: EndpointFrameworkSelection
+  context?: EndpointFrameworkSelection
+  output?: EndpointFrameworkSelection
+  full?: EndpointFrameworkSelection
+}
+
 export type ProfileConfig = {
   default_on_fail: string
   short_circuit: boolean
@@ -51,6 +68,7 @@ export type ProfileConfig = {
   models: ModelSelection
   guardrails_ai: GuardrailsAIConfig
   llm_guard: LlmGuardConfig
+  endpoint_framework?: EndpointFrameworkConfig
 }
 
 export type ProfileRead = {

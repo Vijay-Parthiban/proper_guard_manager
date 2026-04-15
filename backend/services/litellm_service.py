@@ -1,3 +1,9 @@
+"""HTTP client for the LiteLLM Proxy OpenAI-compatible API (/v1/models, /v1/chat/completions).
+
+Profile ``main_model_id`` / ``judge_model_id`` (and LLM judge fallbacks in providers) resolve to ``model``
+in chat completion requests — no direct provider keys in this service; the proxy routes to Groq, Ollama, etc.
+"""
+
 from typing import Any
 
 import httpx

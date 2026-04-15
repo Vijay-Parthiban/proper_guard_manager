@@ -2,11 +2,16 @@ import time
 import uuid
 from uuid import UUID
 
+from core.endpoint_framework import (
+    get_endpoint_selection,
+    narrow_for_context_endpoint,
+    narrow_for_input_stages,
+    narrow_for_output_stage,
+)
 from core.profile_compiler import ensure_models, parse_profile_config
 from core.response_builder import build_validation_response, empty_scores, merge_scores, new_trace_id
 from models.profile import Profile
 from providers.base import StageContext
-from providers.composed_stages import context_stage_profile
 from providers.guardrails_ai_provider import GuardrailsAIProvider
 from providers.llm_guard_provider import LlmGuardProvider
 from providers.llm_guard_scanner_build import needs_shared_vault
@@ -31,6 +36,20 @@ def _ctx_from_profile(cfg: ProfileConfig) -> StageContext:
         judge_model=judge or main,
         main_model=main,
         llm_guard_model=lg,
+    )
+
+
+def _ctx_merge_vault(base_cfg: ProfileConfig, stage_context: StageContext | None) -> StageContext:
+    """Use narrowed profile_config while preserving vault / extras from validate_full shared context."""
+    if stage_context is None:
+        return _ctx_from_profile(base_cfg)
+    main, judge, lg = ensure_models(base_cfg)
+    return StageContext(
+        profile_config=base_cfg,
+        judge_model=stage_context.judge_model or judge or main,
+        main_model=stage_context.main_model or main,
+        llm_guard_model=stage_context.llm_guard_model or lg,
+        extra=dict(stage_context.extra),
     )
 
 
@@ -61,24 +80,28 @@ class ValidationPipeline:
         text: str,
         *,
         stage_context: StageContext | None = None,
+        http_endpoint: str = "input",
     ) -> ValidationResponse:
         start = time.perf_counter()
         trace_id = new_trace_id()
         cfg = parse_profile_config(profile.config)
-        ctx = stage_context if stage_context is not None else _ctx_from_profile(cfg)
+        sel = get_endpoint_selection(cfg, http_endpoint)
+        narrow = narrow_for_input_stages(cfg, sel)
+        ctx = _ctx_merge_vault(narrow, stage_context)
+        cfg_run = ctx.profile_config
         violations: list[ViolationItem] = []
         scores = empty_scores()
         sanitized: str | None = None
         combined_trace: list[ExecutionCheck] = []
 
-        if cfg.guardrails_ai.enabled:
+        if cfg_run.guardrails_ai.enabled:
             gr = await self._gr.run_validators(ctx, text, stage="input")
             violations.extend(gr.violations)
             scores = merge_scores(scores, gr.scores.model_dump(exclude_none=True))
             combined_trace.extend(gr.execution_trace or [])
             if gr.sanitized_text:
                 sanitized = gr.sanitized_text
-            if not gr.allowed and cfg.short_circuit:
+            if not gr.allowed and cfg_run.short_circuit:
                 return build_validation_response(
                     allowed=False,
                     action=gr.action,
@@ -102,12 +125,12 @@ class ValidationPipeline:
                 )
             )
 
-        if cfg.llm_guard.enabled and cfg.llm_guard.run_on_input:
+        if cfg_run.llm_guard.enabled and cfg_run.llm_guard.run_on_input:
             lr = await self._lg.check_text(ctx, text, "input")
             violations.extend(lr.violations)
             scores = merge_scores(scores, lr.scores.model_dump(exclude_none=True))
             combined_trace.extend(lr.execution_trace or [])
-            if not lr.allowed and cfg.short_circuit:
+            if not lr.allowed and cfg_run.short_circuit:
                 return build_validation_response(
                     allowed=False,
                     action="block",
@@ -145,11 +168,20 @@ class ValidationPipeline:
             execution_trace=combined_trace,
         )
 
-    async def validate_retrieval(self, profile: Profile, chunks: list[ChunkItem]) -> RetrievalValidationResponse:
+    async def validate_retrieval(
+        self,
+        profile: Profile,
+        chunks: list[ChunkItem],
+        *,
+        http_endpoint: str = "retrieval",
+    ) -> RetrievalValidationResponse:
         start = time.perf_counter()
         trace_id = new_trace_id()
         cfg = parse_profile_config(profile.config)
-        ctx = _ctx_from_profile(cfg)
+        sel = get_endpoint_selection(cfg, http_endpoint)
+        narrow = narrow_for_input_stages(cfg, sel)
+        ctx = _ctx_from_profile(narrow)
+        cfg_run = ctx.profile_config
         results: list[RetrievalChunkResult] = []
         all_allowed = True
         violations: list[ViolationItem] = []
@@ -157,10 +189,9 @@ class ValidationPipeline:
         combined_trace: list[ExecutionCheck] = []
 
         for i, ch in enumerate(chunks):
-            meta = str(ch.metadata)
             chunk_violations: list[ViolationItem] = []
 
-            if cfg.guardrails_ai.enabled:
+            if cfg_run.guardrails_ai.enabled:
                 gr = await self._gr.run_validators(ctx, ch.text, stage="input")
                 violations.extend(gr.violations)
                 scores = merge_scores(scores, gr.scores.model_dump(exclude_none=True))
@@ -169,11 +200,11 @@ class ValidationPipeline:
                     all_allowed = False
                     chunk_violations.extend(gr.violations)
                     results.append(RetrievalChunkResult(index=i, allowed=False, violations=chunk_violations))
-                    if cfg.short_circuit:
+                    if cfg_run.short_circuit:
                         break
                     continue
 
-            if cfg.llm_guard.enabled and cfg.llm_guard.run_on_input:
+            if cfg_run.llm_guard.enabled and cfg_run.llm_guard.run_on_input:
                 lr = await self._lg.check_text(ctx, ch.text, "input")
                 violations.extend(lr.violations)
                 scores = merge_scores(scores, lr.scores.model_dump(exclude_none=True))
@@ -182,7 +213,7 @@ class ValidationPipeline:
                     all_allowed = False
                     chunk_violations.extend(lr.violations)
                     results.append(RetrievalChunkResult(index=i, allowed=False, violations=chunk_violations))
-                    if cfg.short_circuit:
+                    if cfg_run.short_circuit:
                         break
                     continue
 
@@ -216,26 +247,33 @@ class ValidationPipeline:
             execution_trace=combined_trace,
         )
 
-    async def validate_context(self, profile: Profile, context_text: str) -> ValidationResponse:
+    async def validate_context(
+        self,
+        profile: Profile,
+        context_text: str,
+        *,
+        http_endpoint: str = "context",
+    ) -> ValidationResponse:
         start = time.perf_counter()
         trace_id = new_trace_id()
         cfg = parse_profile_config(profile.config)
-        ctx = _ctx_from_profile(cfg)
-        cfg_ctx = context_stage_profile(cfg)
-        ctx_gr = _ctx_from_profile(cfg_ctx)
+        sel = get_endpoint_selection(cfg, http_endpoint)
+        narrow = narrow_for_context_endpoint(cfg, sel)
+        ctx = _ctx_from_profile(narrow)
+        cfg_run = ctx.profile_config
         violations: list[ViolationItem] = []
         scores = empty_scores()
         combined_trace: list[ExecutionCheck] = []
         sanitized: str | None = None
 
-        if cfg_ctx.guardrails_ai.enabled:
-            gr = await self._gr.run_validators(ctx_gr, context_text, stage="context")
+        if cfg_run.guardrails_ai.enabled:
+            gr = await self._gr.run_validators(ctx, context_text, stage="context")
             violations.extend(gr.violations)
             scores = merge_scores(scores, gr.scores.model_dump(exclude_none=True))
             combined_trace.extend(gr.execution_trace or [])
             if gr.sanitized_text:
                 sanitized = gr.sanitized_text
-            if not gr.allowed and cfg.short_circuit:
+            if not gr.allowed and cfg_run.short_circuit:
                 return build_validation_response(
                     allowed=False,
                     action=gr.action,
@@ -255,16 +293,16 @@ class ValidationPipeline:
                     layer="guardrails_ai",
                     step="context",
                     outcome="skipped",
-                    detail="guardrails_ai disabled or no DetectPII for context",
+                    detail="guardrails_ai disabled or no validators for context",
                 )
             )
 
-        if cfg.llm_guard.enabled and cfg.llm_guard.run_on_input:
+        if cfg_run.llm_guard.enabled and cfg_run.llm_guard.run_on_input:
             lr = await self._lg.check_text(ctx, context_text, "input")
             violations.extend(lr.violations)
             scores = merge_scores(scores, lr.scores.model_dump(exclude_none=True))
             combined_trace.extend(lr.execution_trace or [])
-            if not lr.allowed and cfg.short_circuit:
+            if not lr.allowed and cfg_run.short_circuit:
                 return build_validation_response(
                     allowed=False,
                     action="block",
@@ -310,17 +348,21 @@ class ValidationPipeline:
         llm_response: str,
         *,
         stage_context: StageContext | None = None,
+        http_endpoint: str = "output",
     ) -> ValidationResponse:
         start = time.perf_counter()
         trace_id = new_trace_id()
         cfg = parse_profile_config(profile.config)
-        ctx = stage_context if stage_context is not None else _ctx_from_profile(cfg)
+        sel = get_endpoint_selection(cfg, http_endpoint)
+        narrow = narrow_for_output_stage(cfg, sel)
+        ctx = _ctx_merge_vault(narrow, stage_context)
+        cfg_run = ctx.profile_config
         violations: list[ViolationItem] = []
         scores = empty_scores()
         sanitized: str | None = None
         combined_trace: list[ExecutionCheck] = []
 
-        if cfg.llm_guard.enabled and cfg.llm_guard.run_on_output:
+        if cfg_run.llm_guard.enabled and cfg_run.llm_guard.run_on_output:
             lr = await self._lg.check_text(
                 ctx,
                 llm_response,
@@ -331,7 +373,7 @@ class ValidationPipeline:
             violations.extend(lr.violations)
             scores = merge_scores(scores, lr.scores.model_dump(exclude_none=True))
             combined_trace.extend(lr.execution_trace or [])
-            if not lr.allowed and cfg.short_circuit:
+            if not lr.allowed and cfg_run.short_circuit:
                 return build_validation_response(
                     allowed=False,
                     action="block",
@@ -355,14 +397,14 @@ class ValidationPipeline:
                 )
             )
 
-        if cfg.guardrails_ai.enabled:
+        if cfg_run.guardrails_ai.enabled:
             gr = await self._gr.run_validators(ctx, llm_response, stage="output")
             violations.extend(gr.violations)
             scores = merge_scores(scores, gr.scores.model_dump(exclude_none=True))
             combined_trace.extend(gr.execution_trace or [])
             if gr.sanitized_text:
                 sanitized = gr.sanitized_text
-            if not gr.allowed and cfg.short_circuit:
+            if not gr.allowed and cfg_run.short_circuit:
                 return build_validation_response(
                     allowed=False,
                     action=gr.action,
@@ -413,9 +455,11 @@ class ValidationPipeline:
         stages: list[FullStageResult] = []
 
         cfg_full = parse_profile_config(profile.config)
-        shared_ctx = _shared_stage_context_for_llm_guard_vault(cfg_full)
+        sel_full = get_endpoint_selection(cfg_full, "full")
+        narrow_full_in = narrow_for_input_stages(cfg_full, sel_full)
+        shared_ctx = _shared_stage_context_for_llm_guard_vault(narrow_full_in)
 
-        inp = await self.validate_input(profile, user_query, stage_context=shared_ctx)
+        inp = await self.validate_input(profile, user_query, stage_context=shared_ctx, http_endpoint="full")
         stages.append(FullStageResult(stage="input", result=inp))
         if not inp.allowed:
             return FullValidationResponse(
@@ -429,7 +473,7 @@ class ValidationPipeline:
                 latency_ms=(time.perf_counter() - start) * 1000.0,
             )
 
-        ret = await self.validate_retrieval(profile, chunks)
+        ret = await self.validate_retrieval(profile, chunks, http_endpoint="full")
         stages.append(FullStageResult(stage="retrieval", result=ret))
         if not ret.allowed:
             return FullValidationResponse(
@@ -443,7 +487,7 @@ class ValidationPipeline:
                 latency_ms=(time.perf_counter() - start) * 1000.0,
             )
 
-        ctx_res = await self.validate_context(profile, context_text)
+        ctx_res = await self.validate_context(profile, context_text, http_endpoint="full")
         stages.append(FullStageResult(stage="context", result=ctx_res))
         if not ctx_res.allowed:
             return FullValidationResponse(
@@ -464,6 +508,7 @@ class ValidationPipeline:
             use_ctx,
             llm_response,
             stage_context=shared_ctx,
+            http_endpoint="full",
         )
         stages.append(FullStageResult(stage="output", result=out))
         return FullValidationResponse(

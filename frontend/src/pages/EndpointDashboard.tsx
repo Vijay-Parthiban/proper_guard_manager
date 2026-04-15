@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { Link, useParams } from "react-router-dom"
-import { apiBaseUrl, apiGet } from "../api/client"
+import { apiBaseUrl, apiGet, apiPut } from "../api/client"
+import { PROFILE_VALIDATE_ROUTE_KEYS } from "../constants/validate-routes"
 import { PageHeader } from "../components/PageHeader"
 import { ValidateEndpointCard } from "../components/ValidateEndpointCard"
-import type { ProfileRead } from "../types"
+import type { EndpointFrameworkConfig, ProfileConfig, ProfileRead } from "../types"
 
 const escapeJsonForCurlDoubleQuotes = (json: string) => json.replace(/\\/g, "\\\\").replace(/"/g, '\\"')
 
@@ -13,25 +14,67 @@ const buildValidateCurl = (base: string, validatePath: string, token: string, bo
   return `curl -X POST ${url} -H "Authorization: Bearer ${token}" -H "Content-Type: application/json" -d "${escaped}"`
 }
 
+const ROUTE_ROWS: { slug: (typeof PROFILE_VALIDATE_ROUTE_KEYS)[number]; label: string; hint: string }[] = [
+  { slug: "input", label: "Validate input", hint: "User message before RAG or the LLM." },
+  { slug: "retrieval", label: "Validate retrieval", hint: "Each retrieved chunk before use as context." },
+  { slug: "context", label: "Validate context", hint: "Assembled context string before the model." },
+  { slug: "output", label: "Validate output", hint: "Draft model reply before returning to the user." },
+  { slug: "full", label: "Validate full pipeline", hint: "Staged pipeline in one request." },
+]
+
 export const EndpointDashboard = () => {
   const { id } = useParams<{ id: string }>()
   const [profile, setProfile] = useState<ProfileRead | null>(null)
+  const [framework, setFramework] = useState<EndpointFrameworkConfig>({})
   const [error, setError] = useState<string | null>(null)
+  const [toggleError, setToggleError] = useState<string | null>(null)
 
-  useEffect(() => {
+  const loadProfile = useCallback(async () => {
     if (!id) {
       return
     }
-    const run = async () => {
-      try {
-        const p = await apiGet<ProfileRead>(`/profiles/${id}`)
-        setProfile(p)
-      } catch (e) {
-        setError(e instanceof Error ? e.message : "Failed")
-      }
+    try {
+      const p = await apiGet<ProfileRead>(`/profiles/${id}`)
+      setProfile(p)
+      setFramework(p.config.endpoint_framework ?? {})
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed")
     }
-    void run()
   }, [id])
+
+  useEffect(() => {
+    void loadProfile()
+  }, [loadProfile])
+
+  const handleToggleEnabled = async (slug: (typeof PROFILE_VALIDATE_ROUTE_KEYS)[number], nextOn: boolean) => {
+    if (!id || !profile) {
+      return
+    }
+    setToggleError(null)
+    const prev = framework[slug] ?? {}
+    const nextFw: EndpointFrameworkConfig = {
+      ...framework,
+      [slug]: { ...prev, enabled: nextOn },
+    }
+    setFramework(nextFw)
+    try {
+      const nextConfig: ProfileConfig = {
+        ...profile.config,
+        endpoint_framework: nextFw,
+      }
+      const updated = await apiPut<ProfileRead>(`/profiles/${id}`, {
+        name: profile.name,
+        description: profile.description ?? "",
+        domain_label: profile.domain_label ?? "",
+        config: nextConfig,
+      })
+      setProfile(updated)
+      setFramework(updated.config.endpoint_framework ?? {})
+    } catch (e) {
+      setToggleError(e instanceof Error ? e.message : "Could not update endpoint")
+      void loadProfile()
+    }
+  }
 
   const endpointDocs = useMemo(() => {
     if (!profile?.endpoint_token) {
@@ -148,6 +191,19 @@ export const EndpointDashboard = () => {
     ]
   }, [profile])
 
+  const enabledEndpointDocs = useMemo(() => {
+    if (!endpointDocs) {
+      return []
+    }
+    return endpointDocs.filter((doc) => {
+      const sel = framework[doc.slug as keyof EndpointFrameworkConfig]
+      return sel?.enabled !== false
+    })
+  }, [endpointDocs, framework])
+
+  const showPublishedIntegration =
+    Boolean(profile?.endpoint_token) && profile?.status === "published"
+
   if (!id) {
     return <p className="text-danger">Missing id</p>
   }
@@ -157,14 +213,14 @@ export const EndpointDashboard = () => {
       <PageHeader
         eyebrow="Integration"
         title="Endpoint dashboard"
-        subtitle="Bearer-authenticated validation routes for this profile. Copy curl snippets or wire your own client."
+        subtitle="Enable each route to activate it in the API (403 when off). Curl and field docs below Authentication only list routes that are enabled on a published profile."
         actions={
           <div className="flex flex-wrap gap-2">
             <Link to={`/profiles/${id}/test`} className="pg-btn-primary text-sm py-2">
               Test endpoints
             </Link>
-            <Link to={`/profiles/${id}/edit`} className="pg-btn-secondary text-sm py-2">
-              Edit profile
+            <Link to={`/profiles/${id}/general`} className="pg-btn-secondary text-sm py-2">
+              General
             </Link>
           </div>
         }
@@ -172,6 +228,9 @@ export const EndpointDashboard = () => {
 
       {error ? (
         <div className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger">{error}</div>
+      ) : null}
+      {toggleError ? (
+        <div className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger">{toggleError}</div>
       ) : null}
       {!profile && !error ? (
         <div className="pg-card flex items-center gap-4 px-6 py-8">
@@ -181,10 +240,77 @@ export const EndpointDashboard = () => {
       ) : null}
       {profile && profile.status !== "published" && (
         <p className="rounded-xl border border-warn/35 bg-warn/10 px-4 py-3 text-sm text-warn">
-          Publish the profile to receive an endpoint token.
+          Publish the profile on <Link className="font-medium text-ink underline hover:text-brand" to={`/profiles/${id}/models`}>Models & publish</Link> to receive an endpoint token.
         </p>
       )}
-      {profile && endpointDocs && (
+
+      {profile && id ? (
+        <section className="pg-card p-5 sm:p-6 space-y-4">
+          <div>
+            <h2 className="font-display text-base font-semibold text-ink">Validation endpoints</h2>
+            <p className="mt-1 text-sm text-ink-muted leading-relaxed">
+              Disabled routes return 403 from the API. Enabled routes can be configured independently.
+            </p>
+          </div>
+          <ul className="space-y-2" role="list">
+            {ROUTE_ROWS.map((row) => {
+              const sel = framework[row.slug]
+              const isOn = sel?.enabled !== false
+              const configureHref = `/profiles/${id}/endpoints/${row.slug}`
+              return (
+                <li key={row.slug}>
+                  <div
+                    title={
+                      isOn
+                        ? undefined
+                        : "Disabled: API returns 403 for this route. No integration docs are shown below until enabled."
+                    }
+                    className={`flex flex-col gap-3 rounded-xl border px-4 py-3 sm:flex-row sm:items-center sm:justify-between transition-colors ${
+                      isOn
+                        ? "border-line bg-surface-0/80"
+                        : "border-dashed border-line/70 bg-surface-1/40 opacity-[0.92] pointer-events-none"
+                    }`}
+                  >
+                    <div className={`min-w-0 flex-1 ${!isOn ? "select-none" : ""}`}>
+                      <p className="font-medium text-ink">{row.label}</p>
+                      <p className="text-xs text-ink-muted mt-0.5">{row.hint}</p>
+                    </div>
+                    <div
+                      className={`flex flex-wrap items-center gap-3 shrink-0 ${!isOn ? "pointer-events-auto" : ""}`}
+                    >
+                      <label className="flex items-center gap-2 text-xs text-ink-muted cursor-pointer">
+                        <span className="sr-only">Enable {row.label}</span>
+                        <input
+                          type="checkbox"
+                          className="h-4 w-4 rounded border-line text-brand"
+                          checked={isOn}
+                          onChange={(e) => void handleToggleEnabled(row.slug, e.target.checked)}
+                          aria-label={`Enable ${row.label}`}
+                        />
+                        {isOn ? "Enabled" : "Disabled"}
+                      </label>
+                      {isOn ? (
+                        <Link
+                          to={configureHref}
+                          className="pg-btn-primary text-xs py-2 px-3 inline-flex"
+                        >
+                          Configure
+                        </Link>
+                      ) : (
+                        <span className="text-xs text-ink-muted py-2 select-none" aria-disabled>
+                          Frozen — enable route to configure and call
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      ) : null}
+
+      {profile && showPublishedIntegration && endpointDocs ? (
         <div className="space-y-8">
           <div className="pg-card p-6 space-y-3">
             <h2 className="font-display text-base font-semibold text-ink">Authentication</h2>
@@ -193,8 +319,8 @@ export const EndpointDashboard = () => {
               <code className="rounded bg-surface-0 px-1.5 py-0.5 font-mono text-xs text-aegean">
                 Authorization: Bearer &lt;token&gt;
               </code>{" "}
-              using the token below. The profile must be <span className="text-ink font-medium">published</span>;
-              otherwise the API returns 403.
+              using the token below. Per-route examples and curl snippets appear only for routes you have{" "}
+              <span className="text-ink font-medium">enabled</span> above.
             </p>
             <p className="text-xs font-mono uppercase tracking-wider text-ink-muted">Bearer token</p>
             <code className="block break-all rounded-lg border border-line bg-surface-0 px-3 py-2 font-mono text-xs text-aegean">
@@ -209,27 +335,40 @@ export const EndpointDashboard = () => {
             <code className="font-mono text-xs">/docs</code> on the API server for OpenAPI.
           </p>
 
-          <div className="pg-stagger space-y-6">
-            {endpointDocs.map((doc) => (
-              <ValidateEndpointCard
-                key={doc.slug}
-                anchorId={`validate-endpoint-${doc.slug}`}
-                title={doc.title}
-                purpose={doc.purpose}
-                methodAndPath={doc.methodAndPath}
-                fullUrl={doc.fullUrl}
-                fieldRows={doc.fieldRows}
-                exampleJson={doc.exampleJson}
-                curlCommand={doc.curlCommand}
-              />
-            ))}
-          </div>
+          {enabledEndpointDocs.length > 0 ? (
+            <div className="pg-stagger space-y-6">
+              {enabledEndpointDocs.map((doc) => (
+                <ValidateEndpointCard
+                  key={doc.slug}
+                  anchorId={`validate-endpoint-${doc.slug}`}
+                  title={doc.title}
+                  purpose={doc.purpose}
+                  methodAndPath={doc.methodAndPath}
+                  fullUrl={doc.fullUrl}
+                  fieldRows={doc.fieldRows}
+                  exampleJson={doc.exampleJson}
+                  curlCommand={doc.curlCommand}
+                />
+              ))}
+            </div>
+          ) : (
+            <div
+              className="rounded-xl border border-dashed border-line/80 bg-surface-1/40 px-5 py-8 text-center"
+              role="status"
+            >
+              <p className="text-sm font-medium text-ink">No enabled routes yet</p>
+              <p className="mt-2 text-sm text-ink-muted leading-relaxed">
+                Turn on one or more validation routes in the list above to show curl examples, URLs, and field reference
+                for those endpoints. Disabled routes stay frozen in the API (403) and are hidden here.
+              </p>
+            </div>
+          )}
 
           <Link to={`/profiles/${id}/eval`} className="inline-flex pg-btn-ghost text-sm">
             Open evaluation runner →
           </Link>
         </div>
-      )}
+      ) : null}
     </div>
   )
 }

@@ -1,0 +1,99 @@
+"""Per-endpoint framework bindings narrow profile validators/scanners."""
+
+from fastapi.testclient import TestClient
+
+from main import app
+from schemas.profile import (
+    EndpointFrameworkConfig,
+    EndpointFrameworkSelection,
+    GuardrailsAIConfig,
+    GuardrailsValidatorItem,
+    LlmGuardConfig,
+    LlmGuardScannerItem,
+    ProfileConfig,
+)
+from core.endpoint_framework import get_endpoint_selection, narrow_for_input_stages, narrow_for_output_stage
+
+
+def _sample_profile() -> ProfileConfig:
+    return ProfileConfig(
+        guardrails_ai=GuardrailsAIConfig(
+            enabled=True,
+            validators=[
+                GuardrailsValidatorItem(name="BanList", enabled=True, params={}, on_fail="block"),
+                GuardrailsValidatorItem(name="ToxicLanguage", enabled=True, params={}, on_fail="block"),
+            ],
+        ),
+        llm_guard=LlmGuardConfig(
+            enabled=True,
+            input_scanners=[
+                LlmGuardScannerItem(name="PromptInjection", enabled=True, params={}),
+                LlmGuardScannerItem(name="Toxicity", enabled=True, params={}),
+            ],
+            output_scanners=[LlmGuardScannerItem(name="Toxicity", enabled=True, params={})],
+        ),
+        endpoint_framework=EndpointFrameworkConfig(
+            input=EndpointFrameworkSelection(
+                guardrails_input_stages=["BanList"],
+                llm_guard_input_scanners=["PromptInjection"],
+            )
+        ),
+    )
+
+
+def test_narrow_input_stages_subset() -> None:
+    cfg = _sample_profile()
+    sel = get_endpoint_selection(cfg, "input")
+    n = narrow_for_input_stages(cfg, sel)
+    assert [v.name for v in n.guardrails_ai.validators] == ["BanList"]
+    assert [s.name for s in n.llm_guard.input_scanners] == ["PromptInjection"]
+
+
+def test_narrow_input_default_all() -> None:
+    cfg = _sample_profile()
+    cfg.endpoint_framework = EndpointFrameworkConfig()
+    sel = get_endpoint_selection(cfg, "input")
+    n = narrow_for_input_stages(cfg, sel)
+    assert len(n.guardrails_ai.validators) == 2
+    assert len(n.llm_guard.input_scanners) == 2
+
+
+def test_narrow_output_stage() -> None:
+    cfg = _sample_profile()
+    cfg.endpoint_framework.output = EndpointFrameworkSelection(
+        guardrails_output_stage=["ToxicLanguage"],
+        llm_guard_output_scanners=[],
+    )
+    sel = get_endpoint_selection(cfg, "output")
+    n = narrow_for_output_stage(cfg, sel)
+    assert [v.name for v in n.guardrails_ai.validators] == ["ToxicLanguage"]
+    assert n.llm_guard.output_scanners == []
+
+
+def test_validate_input_403_when_endpoint_disabled() -> None:
+    """Disabled per-route flag is enforced before the pipeline runs."""
+    with TestClient(app) as client:
+        r = client.post("/profiles", json={"name": "disabled-route", "description": "", "domain_label": ""})
+        assert r.status_code == 201
+        pid = r.json()["id"]
+        g = client.get(f"/profiles/{pid}")
+        assert g.status_code == 200
+        cfg = g.json()["config"]
+        ef = dict(cfg.get("endpoint_framework") or {})
+        ef["input"] = {"enabled": False}
+        cfg["endpoint_framework"] = ef
+        u = client.put(
+            f"/profiles/{pid}",
+            json={"name": "disabled-route", "description": "", "domain_label": "", "config": cfg},
+        )
+        assert u.status_code == 200
+        pub = client.post(f"/profiles/{pid}/publish", json={})
+        assert pub.status_code == 200
+        token = pub.json()["endpoint_token"]
+        assert token
+        v = client.post(
+            "/validate/input",
+            json={"profile_id": pid, "text": "hello"},
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        assert v.status_code == 403

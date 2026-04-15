@@ -53,8 +53,8 @@ class LlmGuardConfig(BaseModel):
     Install: `llm-guard` (see backend/requirements.txt). Scanners run in-process unless you configure
     components that perform HTTP (e.g. URL reachability).
 
-    Legacy fields (`token_limit`, `injection_threshold`, …) remain for backwards compatibility and seed defaults
-    when `input_scanners` / `output_scanners` are omitted from stored JSON.
+    Legacy fields (`token_limit`, `injection_threshold`, …) remain for the UI quick-threshold controls when scanners
+    are added; scanner lists default to empty when omitted from stored JSON.
     """
 
     enabled: bool = False
@@ -75,24 +75,15 @@ class LlmGuardConfig(BaseModel):
 
     @model_validator(mode="before")
     @classmethod
-    def _default_scanner_lists_from_legacy(cls, data: Any) -> Any:
+    def _ensure_scanner_list_keys(cls, data: Any) -> Any:
+        """Treat missing keys as empty lists (no implicit default scanners)."""
         if not isinstance(data, dict):
             return data
         out = dict(data)
         if "input_scanners" not in out:
-            inj = float(out.get("injection_threshold", 0.92))
-            tox_in = float(out.get("toxicity_input_threshold", 0.5))
-            limit = int(out.get("token_limit", 4096))
-            out["input_scanners"] = [
-                {"name": "PromptInjection", "enabled": True, "params": {"threshold": inj}},
-                {"name": "Toxicity", "enabled": True, "params": {"threshold": tox_in}},
-                {"name": "TokenLimit", "enabled": True, "params": {"limit": limit}},
-            ]
+            out["input_scanners"] = []
         if "output_scanners" not in out:
-            tox_out = float(out.get("toxicity_output_threshold", 0.7))
-            out["output_scanners"] = [
-                {"name": "Toxicity", "enabled": True, "params": {"threshold": tox_out}},
-            ]
+            out["output_scanners"] = []
         return out
 
 
@@ -110,6 +101,42 @@ def _migrate_llama_guard_dict(lg: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+class EndpointFrameworkSelection(BaseModel):
+    """Per HTTP validation route: which validators/scanners run.
+
+    - ``None`` on a field = use every enabled validator/scanner from the profile (default).
+    - ``[]`` = run none for that layer on this endpoint.
+    """
+
+    enabled: bool = True
+    """When False, the validate route returns 403 for this profile."""
+
+    guardrails_input_stages: list[str] | None = None
+    """Guardrails validators for input-like text: /validate/input, chunk text in /validate/retrieval, /validate/context."""
+
+    guardrails_output_stage: list[str] | None = None
+    """Guardrails validators for /validate/output (model reply)."""
+
+    llm_guard_input_scanners: list[str] | None = None
+    """LLM Guard input scanners (also used on context text when that stage uses input scanners)."""
+
+    llm_guard_output_scanners: list[str] | None = None
+    """LLM Guard output scanners for /validate/output."""
+
+
+class EndpointFrameworkConfig(BaseModel):
+    """Maps each public validate route to optional subsets of the profile frameworks."""
+
+    input: EndpointFrameworkSelection = Field(default_factory=EndpointFrameworkSelection)
+    retrieval: EndpointFrameworkSelection = Field(default_factory=EndpointFrameworkSelection)
+    context: EndpointFrameworkSelection = Field(default_factory=EndpointFrameworkSelection)
+    output: EndpointFrameworkSelection = Field(default_factory=EndpointFrameworkSelection)
+    full: EndpointFrameworkSelection = Field(
+        default_factory=EndpointFrameworkSelection,
+        description="Used for each stage inside POST /validate/full (input, retrieval, context, output sub-steps).",
+    )
+
+
 class ProfileConfig(BaseModel):
     # Accept existing stored profile JSON that may contain removed keys (e.g. "nemo").
     model_config = ConfigDict(extra="ignore")
@@ -120,6 +147,10 @@ class ProfileConfig(BaseModel):
     models: ModelSelection = Field(default_factory=ModelSelection)
     guardrails_ai: GuardrailsAIConfig = Field(default_factory=GuardrailsAIConfig)
     llm_guard: LlmGuardConfig = Field(default_factory=LlmGuardConfig)
+    endpoint_framework: EndpointFrameworkConfig = Field(
+        default_factory=EndpointFrameworkConfig,
+        description="Optional per-route subsets; omitted/null lists mean 'all enabled in profile'.",
+    )
 
     @model_validator(mode="before")
     @classmethod

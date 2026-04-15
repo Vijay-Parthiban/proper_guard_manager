@@ -1,9 +1,12 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header
+from fastapi import APIRouter, Depends, Header, HTTPException
 
+from core.endpoint_framework import get_endpoint_selection
 from core.pipeline import ValidationPipeline
 from deps import SessionDep, get_litellm, resolve_runtime_profile
+from models.profile import Profile
+from schemas.profile import ProfileConfig
 from schemas.validation import (
     ContextValidateRequest,
     FullValidateRequest,
@@ -22,6 +25,16 @@ def get_pipeline() -> ValidationPipeline:
     return ValidationPipeline(get_litellm())
 
 
+def _require_endpoint_enabled(profile: Profile, endpoint_key: str) -> None:
+    cfg = ProfileConfig.model_validate(profile.config)
+    sel = get_endpoint_selection(cfg, endpoint_key)
+    if not sel.enabled:
+        raise HTTPException(
+            status_code=403,
+            detail=f"Validation endpoint '{endpoint_key}' is disabled for this profile.",
+        )
+
+
 @router.post("/input", response_model=ValidationResponse)
 async def post_validate_input(
     body: InputValidateRequest,
@@ -30,6 +43,7 @@ async def post_validate_input(
     pipeline: ValidationPipeline = Depends(get_pipeline),
 ) -> ValidationResponse:
     profile = await resolve_runtime_profile(body.profile_id, session, authorization)
+    _require_endpoint_enabled(profile, "input")
     return await pipeline.validate_input(profile, body.text)
 
 
@@ -41,6 +55,7 @@ async def post_validate_retrieval(
     pipeline: ValidationPipeline = Depends(get_pipeline),
 ) -> RetrievalValidationResponse:
     profile = await resolve_runtime_profile(body.profile_id, session, authorization)
+    _require_endpoint_enabled(profile, "retrieval")
     return await pipeline.validate_retrieval(profile, body.chunks)
 
 
@@ -52,6 +67,7 @@ async def post_validate_context(
     pipeline: ValidationPipeline = Depends(get_pipeline),
 ) -> ValidationResponse:
     profile = await resolve_runtime_profile(body.profile_id, session, authorization)
+    _require_endpoint_enabled(profile, "context")
     return await pipeline.validate_context(profile, body.context_text)
 
 
@@ -63,6 +79,7 @@ async def post_validate_output(
     pipeline: ValidationPipeline = Depends(get_pipeline),
 ) -> ValidationResponse:
     profile = await resolve_runtime_profile(body.profile_id, session, authorization)
+    _require_endpoint_enabled(profile, "output")
     return await pipeline.validate_output(
         profile,
         body.user_query,
@@ -79,6 +96,7 @@ async def post_validate_full(
     pipeline: ValidationPipeline = Depends(get_pipeline),
 ) -> FullValidationResponse:
     profile = await resolve_runtime_profile(body.profile_id, session, authorization)
+    _require_endpoint_enabled(profile, "full")
     return await pipeline.validate_full(
         profile,
         body.user_query,

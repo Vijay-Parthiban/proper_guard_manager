@@ -8,8 +8,9 @@ const mainNav = [
 
 const ProfileRail = ({ profileId, onNavigate }: { profileId: string; onNavigate?: () => void }) => {
   const links = [
-    { to: `/profiles/${profileId}/edit`, label: "Configure" },
+    { to: `/profiles/${profileId}/general`, label: "General" },
     { to: `/profiles/${profileId}/endpoints`, label: "Endpoints" },
+    { to: `/profiles/${profileId}/models`, label: "Models & publish" },
     { to: `/profiles/${profileId}/test`, label: "Test API" },
     { to: `/profiles/${profileId}/eval`, label: "Evaluate" },
   ] as const
