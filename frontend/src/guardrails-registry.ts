@@ -7,6 +7,25 @@ export type GuardrailsValidatorMeta = {
 }
 
 const templates: Record<string, () => GuardrailsValidatorItem> = {
+  DocumentFormat: () => ({
+    name: "DocumentFormat",
+    enabled: true,
+    params: {
+      allowed_extensions: [".pdf", ".txt", ".md", ".docx", ".html"],
+      allowed_mime_types: [
+        "application/pdf",
+        "text/plain",
+        "text/markdown",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "text/html",
+      ],
+      min_bytes: 1,
+      max_bytes: 25_000_000,
+      magic_sniff: true,
+      require_mime_extension_agreement: false,
+    },
+    on_fail: "block",
+  }),
   BanList: () => ({
     name: "BanList",
     enabled: true,
@@ -56,6 +75,11 @@ const templates: Record<string, () => GuardrailsValidatorItem> = {
 }
 
 export const GUARDRAILS_VALIDATOR_CATALOG: GuardrailsValidatorMeta[] = [
+  {
+    name: "DocumentFormat",
+    title: "DocumentFormat",
+    description: "Ingested file format policy (extensions, MIME, size, magic bytes). Use with document-ingestion API.",
+  },
   {
     name: "BanList",
     title: "BanList",

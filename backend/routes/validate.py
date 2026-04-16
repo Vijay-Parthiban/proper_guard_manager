@@ -9,6 +9,7 @@ from models.profile import Profile
 from schemas.profile import ProfileConfig
 from schemas.validation import (
     ContextValidateRequest,
+    DocumentIngestValidateRequest,
     FullValidateRequest,
     FullValidationResponse,
     InputValidateRequest,
@@ -86,6 +87,30 @@ async def post_validate_output(
         body.retrieved_context,
         body.llm_response,
     )
+
+
+@router.post("/document-ingestion", response_model=ValidationResponse)
+async def post_validate_document_ingestion(
+    body: DocumentIngestValidateRequest,
+    session: SessionDep,
+    authorization: Annotated[str | None, Header()] = None,
+    pipeline: ValidationPipeline = Depends(get_pipeline),
+) -> ValidationResponse:
+    profile = await resolve_runtime_profile(body.profile_id, session, authorization)
+    _require_endpoint_enabled(profile, "document_ingestion")
+    return await pipeline.validate_document_ingestion(profile, body)
+
+
+@router.post("/ingestion-chunk", response_model=RetrievalValidationResponse)
+async def post_validate_ingestion_chunk(
+    body: RetrievalValidateRequest,
+    session: SessionDep,
+    authorization: Annotated[str | None, Header()] = None,
+    pipeline: ValidationPipeline = Depends(get_pipeline),
+) -> RetrievalValidationResponse:
+    profile = await resolve_runtime_profile(body.profile_id, session, authorization)
+    _require_endpoint_enabled(profile, "ingestion_chunk")
+    return await pipeline.validate_ingestion_chunk(profile, body.chunks)
 
 
 @router.post("/full", response_model=FullValidationResponse)

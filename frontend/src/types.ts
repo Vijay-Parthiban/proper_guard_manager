@@ -44,13 +44,21 @@ export type LlmGuardConfig = {
   output_include_sources_in_prompt: boolean
 }
 
-/** null/undefined list = use all enabled in profile; [] = run none for that layer */
+/** null/undefined list = use all enabled in profile; [] = run none for that layer (legacy name picks only). */
 export type EndpointFrameworkSelection = {
   enabled?: boolean
   guardrails_input_stages?: string[] | null
   guardrails_output_stage?: string[] | null
   llm_guard_input_scanners?: string[] | null
   llm_guard_output_scanners?: string[] | null
+  /** When set (including []), input Guardrails validators for this route only — full rows. */
+  guardrails_input_validators?: GuardrailsValidatorItem[] | null
+  /** When set (including []), output Guardrails validators for this route only. */
+  guardrails_output_validators?: GuardrailsValidatorItem[] | null
+  llm_guard_input_items?: LlmGuardScannerItem[] | null
+  llm_guard_output_items?: LlmGuardScannerItem[] | null
+  /** When set, overrides LiteLLM model ids for this route only. */
+  models?: ModelSelection | null
 }
 
 export type EndpointFrameworkConfig = {
@@ -59,6 +67,8 @@ export type EndpointFrameworkConfig = {
   context?: EndpointFrameworkSelection
   output?: EndpointFrameworkSelection
   full?: EndpointFrameworkSelection
+  document_ingestion?: EndpointFrameworkSelection
+  ingestion_chunk?: EndpointFrameworkSelection
 }
 
 export type ProfileConfig = {

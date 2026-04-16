@@ -1,3 +1,5 @@
+import { cloneEndpointFrameworkConfig } from "./endpoint-framework-clone"
+import { migrateEndpointEmbeddedLibraries } from "./migrate-endpoint-embedded"
 import { enrichGuardrailsValidator } from "../guardrails-registry"
 import { syncFrameworkStackFlags } from "./framework-stack-sync"
 import type { ProfileConfig } from "../types"
@@ -42,7 +44,7 @@ export const mergeLoadedProfileConfig = (p: ProfileConfig): ProfileConfig => {
       ...p.guardrails_ai,
       validators: (p.guardrails_ai?.validators ?? []).map(enrichGuardrailsValidator),
     },
-    endpoint_framework: p.endpoint_framework ?? {},
+    endpoint_framework: cloneEndpointFrameworkConfig(p.endpoint_framework),
   }
-  return syncFrameworkStackFlags(merged)
+  return syncFrameworkStackFlags(migrateEndpointEmbeddedLibraries(merged))
 }

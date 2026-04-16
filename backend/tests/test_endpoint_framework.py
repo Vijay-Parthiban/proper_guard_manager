@@ -10,6 +10,7 @@ from schemas.profile import (
     GuardrailsValidatorItem,
     LlmGuardConfig,
     LlmGuardScannerItem,
+    ModelSelection,
     ProfileConfig,
 )
 from core.endpoint_framework import get_endpoint_selection, narrow_for_input_stages, narrow_for_output_stage
@@ -68,6 +69,48 @@ def test_narrow_output_stage() -> None:
     n = narrow_for_output_stage(cfg, sel)
     assert [v.name for v in n.guardrails_ai.validators] == ["ToxicLanguage"]
     assert n.llm_guard.output_scanners == []
+
+
+def test_embedded_validators_ignore_legacy_name_lists() -> None:
+    """Per-route embedded rows take precedence over profile library + name lists."""
+    cfg = ProfileConfig(
+        guardrails_ai=GuardrailsAIConfig(
+            enabled=True,
+            validators=[
+                GuardrailsValidatorItem(name="BanList", enabled=True, params={}, on_fail="block"),
+            ],
+        ),
+        llm_guard=LlmGuardConfig(
+            enabled=True,
+            input_scanners=[LlmGuardScannerItem(name="PromptInjection", enabled=True, params={})],
+            output_scanners=[],
+        ),
+        endpoint_framework=EndpointFrameworkConfig(
+            input=EndpointFrameworkSelection(
+                guardrails_input_stages=[],
+                llm_guard_input_scanners=[],
+                guardrails_input_validators=[
+                    GuardrailsValidatorItem(name="ToxicLanguage", enabled=True, params={}, on_fail="block"),
+                ],
+                llm_guard_input_items=[
+                    LlmGuardScannerItem(name="Toxicity", enabled=True, params={}),
+                ],
+            ),
+        ),
+    )
+    sel = get_endpoint_selection(cfg, "input")
+    n = narrow_for_input_stages(cfg, sel)
+    assert [v.name for v in n.guardrails_ai.validators] == ["ToxicLanguage"]
+    assert [s.name for s in n.llm_guard.input_scanners] == ["Toxicity"]
+
+
+def test_embedded_models_override_profile_models() -> None:
+    cfg = _sample_profile()
+    cfg.models.main_model_id = "profile-main"
+    cfg.endpoint_framework.input.models = ModelSelection(main_model_id="endpoint-main")
+    sel = get_endpoint_selection(cfg, "input")
+    n = narrow_for_input_stages(cfg, sel)
+    assert n.models.main_model_id == "endpoint-main"
 
 
 def test_validate_input_403_when_endpoint_disabled() -> None:

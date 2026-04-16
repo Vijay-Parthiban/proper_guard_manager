@@ -1,4 +1,12 @@
-export const PROFILE_VALIDATE_ROUTE_KEYS = ["input", "retrieval", "context", "output", "full"] as const
+export const PROFILE_VALIDATE_ROUTE_KEYS = [
+  "input",
+  "retrieval",
+  "context",
+  "output",
+  "full",
+  "document_ingestion",
+  "ingestion_chunk",
+] as const
 
 export type ProfileValidateRouteKey = (typeof PROFILE_VALIDATE_ROUTE_KEYS)[number]
 

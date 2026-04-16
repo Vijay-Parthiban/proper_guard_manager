@@ -124,7 +124,9 @@ export const ProfileGeneralPage = () => {
               Status: <span className="text-ink font-medium">published</span> · v{profile.version}
             </p>
           ) : (
-            <p className="text-xs text-ink-muted hidden sm:block">Draft — publish from Models & publish when ready.</p>
+            <p className="text-xs text-ink-muted hidden sm:block">
+              Draft — publish from the Endpoint dashboard when ready.
+            </p>
           )}
         </div>
       </div>

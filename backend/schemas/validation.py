@@ -98,6 +98,15 @@ class FullValidateRequest(BaseModel):
     llm_response: str = ""
 
 
+class DocumentIngestValidateRequest(BaseModel):
+    """Validate raw document bytes (base64) for format policy before indexing or parsing."""
+
+    profile_id: UUID
+    filename: str = Field(..., description="Original filename (used for extension checks).")
+    mime_type: str | None = Field(None, description="Declared MIME type from client or storage.")
+    content_base64: str = Field(..., description="Base64-encoded file bytes (standard alphabet).")
+
+
 class RetrievalChunkResult(BaseModel):
     index: int
     allowed: bool

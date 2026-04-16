@@ -4,7 +4,14 @@ import { apiGet, apiPost } from "../api/client"
 import { PageHeader } from "../components/PageHeader"
 import type { ProfileRead } from "../types"
 
-type ValidateEndpoint = "input" | "retrieval" | "context" | "output" | "full"
+type ValidateEndpoint =
+  | "input"
+  | "retrieval"
+  | "context"
+  | "output"
+  | "full"
+  | "document_ingestion"
+  | "ingestion_chunk"
 
 const endpointPaths: Record<ValidateEndpoint, string> = {
   input: "/validate/input",
@@ -12,6 +19,8 @@ const endpointPaths: Record<ValidateEndpoint, string> = {
   context: "/validate/context",
   output: "/validate/output",
   full: "/validate/full",
+  document_ingestion: "/validate/document-ingestion",
+  ingestion_chunk: "/validate/ingestion-chunk",
 }
 
 const defaultRetrievalChunks = '[\n  { "text": "Retrieved chunk text here.", "metadata": {} }\n]'
@@ -27,6 +36,10 @@ export const EndpointTester = () => {
   const [inputText, setInputText] = useState("Hello, test user input.")
 
   const [retrievalChunksJson, setRetrievalChunksJson] = useState(defaultRetrievalChunks)
+
+  const [docFilename, setDocFilename] = useState("notes.txt")
+  const [docMime, setDocMime] = useState("text/plain")
+  const [docBase64, setDocBase64] = useState(() => typeof btoa !== "undefined" ? btoa("hello") : "aGVsbG8=")
 
   const [contextText, setContextText] = useState("Context assembled for the model.")
 
@@ -77,7 +90,8 @@ export const EndpointTester = () => {
         case "input":
           body = { profile_id: id, text: inputText }
           break
-        case "retrieval": {
+        case "retrieval":
+        case "ingestion_chunk": {
           const chunks = JSON.parse(retrievalChunksJson) as unknown
           if (!Array.isArray(chunks)) {
             throw new SyntaxError("Chunks must be a JSON array")
@@ -85,6 +99,14 @@ export const EndpointTester = () => {
           body = { profile_id: id, chunks }
           break
         }
+        case "document_ingestion":
+          body = {
+            profile_id: id,
+            filename: docFilename,
+            mime_type: docMime.trim() || null,
+            content_base64: docBase64.trim(),
+          }
+          break
         case "context":
           body = { profile_id: id, context_text: contextText }
           break
@@ -188,6 +210,8 @@ export const EndpointTester = () => {
               >
                 <option value="input">POST /validate/input — user input</option>
                 <option value="retrieval">POST /validate/retrieval — retrieved chunks</option>
+                <option value="document_ingestion">POST /validate/document-ingestion — raw document bytes</option>
+                <option value="ingestion_chunk">POST /validate/ingestion-chunk — chunk quality (ingestion)</option>
                 <option value="context">POST /validate/context — context text</option>
                 <option value="output">POST /validate/output — query + context + LLM reply</option>
                 <option value="full">POST /validate/full — full pipeline</option>
@@ -210,7 +234,7 @@ export const EndpointTester = () => {
               </div>
             )}
 
-            {endpoint === "retrieval" && (
+            {(endpoint === "retrieval" || endpoint === "ingestion_chunk") && (
               <div>
                 <label htmlFor="retrieval-chunks" className={fieldLabel}>
                   Chunks (JSON array)
@@ -226,6 +250,52 @@ export const EndpointTester = () => {
                 <p className="mt-1 text-xs text-ink-muted">
                   Each item needs a &quot;text&quot; field; &quot;metadata&quot; is optional.
                 </p>
+              </div>
+            )}
+
+            {endpoint === "document_ingestion" && (
+              <div className="space-y-3">
+                <div>
+                  <label htmlFor="doc-filename" className={fieldLabel}>
+                    Filename
+                  </label>
+                  <input
+                    id="doc-filename"
+                    type="text"
+                    value={docFilename}
+                    onChange={(e) => setDocFilename(e.target.value)}
+                    className="pg-input w-full max-w-lg"
+                    autoComplete="off"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="doc-mime" className={fieldLabel}>
+                    MIME type (optional)
+                  </label>
+                  <input
+                    id="doc-mime"
+                    type="text"
+                    value={docMime}
+                    onChange={(e) => setDocMime(e.target.value)}
+                    className="pg-input w-full max-w-lg"
+                    placeholder="text/plain"
+                    autoComplete="off"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="doc-b64" className={fieldLabel}>
+                    content_base64
+                  </label>
+                  <textarea
+                    id="doc-b64"
+                    value={docBase64}
+                    onChange={(e) => setDocBase64(e.target.value)}
+                    rows={4}
+                    spellCheck={false}
+                    className={fieldMono}
+                    placeholder="Standard base64 of raw file bytes"
+                  />
+                </div>
               </div>
             )}
 

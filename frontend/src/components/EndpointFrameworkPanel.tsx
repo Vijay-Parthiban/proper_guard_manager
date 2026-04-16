@@ -1,179 +1,34 @@
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import { apiGet, apiPut } from "../api/client"
-import type {
-  EndpointFrameworkConfig,
-  EndpointFrameworkSelection,
-  ProfileConfig,
-  ProfileRead,
-} from "../types"
+import { PROFILE_VALIDATE_ROUTE_KEYS } from "../constants/validate-routes"
+import { cloneEndpointFrameworkConfig } from "../lib/endpoint-framework-clone"
+import { mergeLoadedProfileConfig } from "../lib/profile-config-defaults"
+import { syncFrameworkStackFlags } from "../lib/framework-stack-sync"
+import type { EndpointFrameworkConfig, EndpointFrameworkSelection, ProfileConfig, ProfileRead } from "../types"
 
-type ListMode = "default" | "none" | "custom"
-
-const listMode = (v: string[] | null | undefined): ListMode => {
-  if (v === undefined || v === null) return "default"
-  if (v.length === 0) return "none"
-  return "custom"
+const ROUTE_META: Record<
+  (typeof PROFILE_VALIDATE_ROUTE_KEYS)[number],
+  { title: string; path: string }
+> = {
+  input: { title: "Validate input", path: "POST /validate/input" },
+  retrieval: { title: "Validate retrieval", path: "POST /validate/retrieval" },
+  context: { title: "Validate context", path: "POST /validate/context" },
+  output: { title: "Validate output", path: "POST /validate/output" },
+  full: { title: "Validate full pipeline", path: "POST /validate/full" },
+  document_ingestion: { title: "Document ingestion validator", path: "POST /validate/document-ingestion" },
+  ingestion_chunk: { title: "Ingestion chunk validator", path: "POST /validate/ingestion-chunk" },
 }
 
-type TriSelectProps = {
-  label: string
-  hint: string
-  allNames: string[]
-  value: string[] | null | undefined
-  onChange: (next: string[] | null | undefined) => void
-}
-
-const TriSelect = ({ label, hint, allNames, value, onChange }: TriSelectProps) => {
-  const mode = listMode(value)
-  const selected = mode === "custom" && Array.isArray(value) ? value : []
-
-  const handleMode = (m: ListMode) => {
-    if (m === "default") onChange(undefined)
-    else if (m === "none") onChange([])
-    else onChange(allNames.length ? [...allNames] : [])
+const summarizeRoute = (sel: EndpointFrameworkSelection | undefined) => {
+  const s = sel ?? {}
+  return {
+    grIn: s.guardrails_input_validators?.length ?? 0,
+    grOut: s.guardrails_output_validators?.length ?? 0,
+    lgIn: s.llm_guard_input_items?.length ?? 0,
+    lgOut: s.llm_guard_output_items?.length ?? 0,
   }
-
-  const toggleName = (name: string) => {
-    const set = new Set(selected)
-    if (set.has(name)) set.delete(name)
-    else set.add(name)
-    onChange(Array.from(set))
-  }
-
-  return (
-    <div className="space-y-2">
-      <div className="flex flex-wrap items-baseline gap-2">
-        <span className="text-xs font-medium text-ink">{label}</span>
-        <span className="text-[11px] text-ink-muted">{hint}</span>
-      </div>
-      <div className="flex flex-wrap gap-2">
-        {(["default", "none", "custom"] as const).map((m) => (
-          <button
-            key={m}
-            type="button"
-            onClick={() => handleMode(m)}
-            className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
-              mode === m ? "border-brand bg-brand/15 text-ink" : "border-line text-ink-muted hover:border-line-bright"
-            }`}
-          >
-            {m === "default" ? "All (default)" : m === "none" ? "None" : "Custom"}
-          </button>
-        ))}
-      </div>
-      {mode === "custom" && allNames.length > 0 ? (
-        <div className="flex flex-wrap gap-2">
-          {allNames.map((name) => (
-            <label
-              key={name}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-1 text-xs ${
-                selected.includes(name) ? "border-aegean/60 bg-aegean/10 text-ink" : "border-line text-ink-muted"
-              }`}
-            >
-              <input
-                type="checkbox"
-                checked={selected.includes(name)}
-                onChange={() => toggleName(name)}
-                className="rounded border-line"
-              />
-              {name}
-            </label>
-          ))}
-        </div>
-      ) : null}
-      {mode === "custom" && allNames.length === 0 ? (
-        <p className="text-[11px] text-warn">No options — enable items in the profile first.</p>
-      ) : null}
-    </div>
-  )
 }
-
-export type EndpointRouteFrameworkSectionProps = {
-  title: string
-  path: string
-  selection: EndpointFrameworkSelection
-  onChange: (next: EndpointFrameworkSelection) => void
-  grInputNames: string[]
-  grOutputNames: string[]
-  inScannerNames: string[]
-  outScannerNames: string[]
-  showOutputRow: boolean
-  /** When true, renders as an open card (for single-route editor page). */
-  layout?: "accordion" | "page"
-}
-
-export const EndpointRouteFrameworkFields = ({
-  title,
-  path,
-  selection,
-  onChange,
-  grInputNames,
-  grOutputNames,
-  inScannerNames,
-  outScannerNames,
-  showOutputRow,
-  layout = "accordion",
-}: EndpointRouteFrameworkSectionProps) => {
-  const inner = (
-    <>
-      {layout === "page" ? (
-        <div className="border-b border-line/80 px-5 py-4">
-          <p className="text-aegean/90 font-mono text-xs">{path}</p>
-          <h2 className="mt-1 font-display text-lg font-semibold text-ink">{title}</h2>
-        </div>
-      ) : null}
-      <div className={`space-y-4 ${layout === "page" ? "px-5 pb-6 pt-4" : "border-t border-line/80 px-4 pb-4 pt-3"}`}>
-      <TriSelect
-        label="Guardrails AI — input-stage validators"
-        hint="BanList, Toxic… on user/chunk/context text. Default = all enabled in profile."
-        allNames={grInputNames}
-        value={selection.guardrails_input_stages}
-        onChange={(v) => onChange({ ...selection, guardrails_input_stages: v })}
-      />
-      {showOutputRow ? (
-        <TriSelect
-          label="Guardrails AI — output-stage validators"
-          hint="Applied to model reply on /validate/output. Default = all enabled."
-          allNames={grOutputNames}
-          value={selection.guardrails_output_stage}
-          onChange={(v) => onChange({ ...selection, guardrails_output_stage: v })}
-        />
-      ) : null}
-      <TriSelect
-        label="LLM Guard — input scanners"
-        hint="PromptInjection, Toxicity…. Default = all enabled input scanners in profile."
-        allNames={inScannerNames}
-        value={selection.llm_guard_input_scanners}
-        onChange={(v) => onChange({ ...selection, llm_guard_input_scanners: v })}
-      />
-      {showOutputRow ? (
-        <TriSelect
-          label="LLM Guard — output scanners"
-          hint="Default = all enabled output scanners in profile."
-          allNames={outScannerNames}
-          value={selection.llm_guard_output_scanners}
-          onChange={(v) => onChange({ ...selection, llm_guard_output_scanners: v })}
-        />
-      ) : null}
-      </div>
-    </>
-  )
-
-  if (layout === "page") {
-    return <section className="pg-card overflow-hidden">{inner}</section>
-  }
-
-  return (
-    <details className="pg-card group open:border-brand/30">
-      <summary className="cursor-pointer list-none px-4 py-3 font-display text-sm font-semibold text-ink marker:content-none [&::-webkit-details-marker]:hidden">
-        <span className="text-aegean/90 font-mono text-xs">{path}</span>
-        <span className="ml-2">{title}</span>
-      </summary>
-      {inner}
-    </details>
-  )
-}
-
-const emptySel = (): EndpointFrameworkSelection => ({})
 
 export const EndpointFrameworkPanel = ({ profileId }: { profileId: string }) => {
   const [profile, setProfile] = useState<ProfileRead | null>(null)
@@ -187,8 +42,9 @@ export const EndpointFrameworkPanel = ({ profileId }: { profileId: string }) => 
     const run = async () => {
       try {
         const p = await apiGet<ProfileRead>(`/profiles/${profileId}`)
-        setProfile(p)
-        setFw(p.config.endpoint_framework ?? {})
+        const merged = mergeLoadedProfileConfig(p.config)
+        setProfile({ ...p, config: merged })
+        setFw(cloneEndpointFrameworkConfig(merged.endpoint_framework))
       } catch (e) {
         setLoadError(e instanceof Error ? e.message : "Failed to load profile")
       }
@@ -196,40 +52,27 @@ export const EndpointFrameworkPanel = ({ profileId }: { profileId: string }) => 
     void run()
   }, [profileId])
 
-  const grInputNames = useMemo(() => {
-    const v = profile?.config.guardrails_ai.validators.filter((x) => x.enabled).map((x) => x.name) ?? []
-    return v
-  }, [profile])
-
-  const grOutputNames = useMemo(() => grInputNames, [grInputNames])
-
-  const inScannerNames = useMemo(
-    () => profile?.config.llm_guard.input_scanners.filter((s) => s.enabled).map((s) => s.name) ?? [],
-    [profile],
-  )
-  const outScannerNames = useMemo(
-    () => profile?.config.llm_guard.output_scanners.filter((s) => s.enabled).map((s) => s.name) ?? [],
-    [profile],
-  )
-
   const handleSave = async () => {
-    if (!profile) return
+    if (!profile) {
+      return
+    }
     setSaving(true)
     setSaveError(null)
     setSavedOk(false)
     try {
-      const nextConfig: ProfileConfig = {
+      const nextConfig: ProfileConfig = syncFrameworkStackFlags({
         ...profile.config,
-        endpoint_framework: fw,
-      }
+        endpoint_framework: cloneEndpointFrameworkConfig(fw),
+      })
       const updated = await apiPut<ProfileRead>(`/profiles/${profileId}`, {
         name: profile.name,
         description: profile.description ?? "",
         domain_label: profile.domain_label ?? "",
         config: nextConfig,
       })
-      setProfile(updated)
-      setFw(updated.config.endpoint_framework ?? {})
+      const merged = mergeLoadedProfileConfig(updated.config)
+      setProfile({ ...updated, config: merged })
+      setFw(cloneEndpointFrameworkConfig(merged.endpoint_framework))
       setSavedOk(true)
       window.setTimeout(() => setSavedOk(false), 2500)
     } catch (e) {
@@ -237,10 +80,6 @@ export const EndpointFrameworkPanel = ({ profileId }: { profileId: string }) => 
     } finally {
       setSaving(false)
     }
-  }
-
-  const setKey = (key: keyof EndpointFrameworkConfig, sel: EndpointFrameworkSelection) => {
-    setFw((prev) => ({ ...prev, [key]: sel }))
   }
 
   if (loadError) {
@@ -260,77 +99,42 @@ export const EndpointFrameworkPanel = ({ profileId }: { profileId: string }) => 
       <div>
         <h2 className="font-display text-lg font-semibold text-ink">Per-endpoint frameworks</h2>
         <p className="mt-1 text-sm text-ink-muted leading-relaxed">
-          Choose which Guardrails AI validators and LLM Guard scanners apply to each HTTP route.{" "}
-          <strong className="text-ink">All (default)</strong> uses every enabled item from your profile.{" "}
-          <strong className="text-ink">None</strong> skips that layer on that route. Context route defaults to DetectPII-only
-          for Guardrails when left as default — set <strong className="text-ink">Custom</strong> to override.
+          Each HTTP route has its own Guardrails and LLM Guard rows. Open <strong className="text-ink">Configure</strong> to
+          edit one endpoint without affecting others.
         </p>
       </div>
 
-      <div className="space-y-3">
-        <EndpointRouteFrameworkFields
-          title="Validate input"
-          path="POST /validate/input"
-          selection={fw.input ?? emptySel()}
-          onChange={(s) => setKey("input", s)}
-          grInputNames={grInputNames}
-          grOutputNames={grOutputNames}
-          inScannerNames={inScannerNames}
-          outScannerNames={outScannerNames}
-          showOutputRow={false}
-        />
-        <EndpointRouteFrameworkFields
-          title="Validate retrieval"
-          path="POST /validate/retrieval"
-          selection={fw.retrieval ?? emptySel()}
-          onChange={(s) => setKey("retrieval", s)}
-          grInputNames={grInputNames}
-          grOutputNames={grOutputNames}
-          inScannerNames={inScannerNames}
-          outScannerNames={outScannerNames}
-          showOutputRow={false}
-        />
-        <EndpointRouteFrameworkFields
-          title="Validate context"
-          path="POST /validate/context"
-          selection={fw.context ?? emptySel()}
-          onChange={(s) => setKey("context", s)}
-          grInputNames={grInputNames}
-          grOutputNames={grOutputNames}
-          inScannerNames={inScannerNames}
-          outScannerNames={outScannerNames}
-          showOutputRow={false}
-        />
-        <EndpointRouteFrameworkFields
-          title="Validate output"
-          path="POST /validate/output"
-          selection={fw.output ?? emptySel()}
-          onChange={(s) => setKey("output", s)}
-          grInputNames={grInputNames}
-          grOutputNames={grOutputNames}
-          inScannerNames={inScannerNames}
-          outScannerNames={outScannerNames}
-          showOutputRow
-        />
-        <EndpointRouteFrameworkFields
-          title="Validate full pipeline"
-          path="POST /validate/full"
-          selection={fw.full ?? emptySel()}
-          onChange={(s) => setKey("full", s)}
-          grInputNames={grInputNames}
-          grOutputNames={grOutputNames}
-          inScannerNames={inScannerNames}
-          outScannerNames={outScannerNames}
-          showOutputRow
-        />
+      <div className="space-y-2">
+        {PROFILE_VALIDATE_ROUTE_KEYS.map((slug) => {
+          const sel = fw[slug]
+          const { grIn, grOut, lgIn, lgOut } = summarizeRoute(sel)
+          const meta = ROUTE_META[slug]
+          return (
+            <div
+              key={slug}
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line/80 bg-surface-0/40 px-4 py-3"
+            >
+              <div>
+                <p className="font-mono text-[11px] text-aegean/90">{meta.path}</p>
+                <p className="text-sm font-semibold text-ink">{meta.title}</p>
+                <p className="mt-1 text-[11px] text-ink-muted">
+                  In GR {grIn} · out GR {grOut} · in LG {lgIn} · out LG {lgOut}
+                </p>
+              </div>
+              <Link to={`/profiles/${profileId}/endpoints/${slug}`} className="pg-btn-secondary text-xs py-2">
+                Configure
+              </Link>
+            </div>
+          )
+        })}
       </div>
 
       {saveError ? <p className="text-sm text-danger">{saveError}</p> : null}
-      {savedOk ? <p className="text-sm text-aegean">Saved endpoint bindings.</p> : null}
+      {savedOk ? <p className="text-sm text-aegean">Saved endpoint configuration.</p> : null}
 
       <div className="flex flex-wrap gap-2">
         <button type="button" className="pg-btn-primary text-sm" disabled={saving} onClick={() => void handleSave()}>
-          {saving ? "Saving…" : "Save endpoint bindings"}
+          {saving ? "Saving…" : "Save endpoint configuration"}
         </button>
       </div>
     </section>

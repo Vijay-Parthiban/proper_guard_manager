@@ -3,14 +3,12 @@ import { Link, NavLink, Outlet, useMatch } from "react-router-dom"
 
 const mainNav = [
   { to: "/", label: "Profiles", end: true },
-  { to: "/models", label: "Models", end: false },
 ] as const
 
 const ProfileRail = ({ profileId, onNavigate }: { profileId: string; onNavigate?: () => void }) => {
   const links = [
     { to: `/profiles/${profileId}/general`, label: "General" },
     { to: `/profiles/${profileId}/endpoints`, label: "Endpoints" },
-    { to: `/profiles/${profileId}/models`, label: "Models & publish" },
     { to: `/profiles/${profileId}/test`, label: "Test API" },
     { to: `/profiles/${profileId}/eval`, label: "Evaluate" },
   ] as const

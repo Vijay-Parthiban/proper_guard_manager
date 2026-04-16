@@ -104,8 +104,12 @@ def _migrate_llama_guard_dict(lg: dict[str, Any]) -> dict[str, Any]:
 class EndpointFrameworkSelection(BaseModel):
     """Per HTTP validation route: which validators/scanners run.
 
-    - ``None`` on a field = use every enabled validator/scanner from the profile (default).
-    - ``[]`` = run none for that layer on this endpoint.
+    **Embedded lists** (``guardrails_*_validators``, ``llm_guard_*_items``):
+    When set (including an empty list), that route uses **only** these rows — no sharing with other routes.
+
+    **Legacy name lists** (``guardrails_input_stages``, etc.):
+    When the corresponding embedded list is omitted (``None``), ``None`` means all enabled from the profile library,
+    and ``[]`` means run none. Ignored once the embedded list for that layer is set.
     """
 
     enabled: bool = True
@@ -123,6 +127,21 @@ class EndpointFrameworkSelection(BaseModel):
     llm_guard_output_scanners: list[str] | None = None
     """LLM Guard output scanners for /validate/output."""
 
+    guardrails_input_validators: list[GuardrailsValidatorItem] | None = None
+    """When set, input-stage Guardrails validators for this route only (full rows, not names)."""
+
+    guardrails_output_validators: list[GuardrailsValidatorItem] | None = None
+    """When set, output-stage Guardrails validators for this route only."""
+
+    llm_guard_input_items: list[LlmGuardScannerItem] | None = None
+    """When set, LLM Guard input scanners for this route only."""
+
+    llm_guard_output_items: list[LlmGuardScannerItem] | None = None
+    """When set, LLM Guard output scanners for this route only."""
+
+    models: ModelSelection | None = None
+    """When set, overrides LiteLLM model ids for this route only."""
+
 
 class EndpointFrameworkConfig(BaseModel):
     """Maps each public validate route to optional subsets of the profile frameworks."""
@@ -134,6 +153,14 @@ class EndpointFrameworkConfig(BaseModel):
     full: EndpointFrameworkSelection = Field(
         default_factory=EndpointFrameworkSelection,
         description="Used for each stage inside POST /validate/full (input, retrieval, context, output sub-steps).",
+    )
+    document_ingestion: EndpointFrameworkSelection = Field(
+        default_factory=EndpointFrameworkSelection,
+        description="POST /validate/document-ingestion — DocumentFormat rules on raw bytes (base64).",
+    )
+    ingestion_chunk: EndpointFrameworkSelection = Field(
+        default_factory=EndpointFrameworkSelection,
+        description="POST /validate/ingestion-chunk — same as retrieval: per-chunk Guardrails + LLM Guard input scanners.",
     )
 
 

@@ -1,22 +1,34 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { Link, useParams } from "react-router-dom"
-import { apiBaseUrl, apiGet, apiPut } from "../api/client"
+import { apiBaseUrl, apiGet, apiPost, apiPut } from "../api/client"
 import { PROFILE_VALIDATE_ROUTE_KEYS } from "../constants/validate-routes"
+import { cloneEndpointFrameworkConfig, cloneEndpointFrameworkSelection } from "../lib/endpoint-framework-clone"
 import { PageHeader } from "../components/PageHeader"
 import { ValidateEndpointCard } from "../components/ValidateEndpointCard"
 import type { EndpointFrameworkConfig, ProfileConfig, ProfileRead } from "../types"
 
 const escapeJsonForCurlDoubleQuotes = (json: string) => json.replace(/\\/g, "\\\\").replace(/"/g, '\\"')
 
-const buildValidateCurl = (base: string, validatePath: string, token: string, body: Record<string, unknown>) => {
+const buildValidateCurl = (base: string, validatePath: string, token: string | null, body: Record<string, unknown>) => {
   const url = `${base}${validatePath}`
   const escaped = escapeJsonForCurlDoubleQuotes(JSON.stringify(body))
-  return `curl -X POST ${url} -H "Authorization: Bearer ${token}" -H "Content-Type: application/json" -d "${escaped}"`
+  const auth = token ? `-H "Authorization: Bearer ${token}" ` : `-H "Authorization: Bearer <publish-to-generate-token>" `
+  return `curl -X POST ${url} ${auth}-H "Content-Type: application/json" -d "${escaped}"`
 }
 
 const ROUTE_ROWS: { slug: (typeof PROFILE_VALIDATE_ROUTE_KEYS)[number]; label: string; hint: string }[] = [
   { slug: "input", label: "Validate input", hint: "User message before RAG or the LLM." },
   { slug: "retrieval", label: "Validate retrieval", hint: "Each retrieved chunk before use as context." },
+  {
+    slug: "document_ingestion",
+    label: "Document ingestion validator",
+    hint: "Raw file bytes (base64): format policy before parsing or indexing.",
+  },
+  {
+    slug: "ingestion_chunk",
+    label: "Ingestion chunk validator",
+    hint: "Chunk text: Guardrails + LLM Guard to approve or block segments during ingestion.",
+  },
   { slug: "context", label: "Validate context", hint: "Assembled context string before the model." },
   { slug: "output", label: "Validate output", hint: "Draft model reply before returning to the user." },
   { slug: "full", label: "Validate full pipeline", hint: "Staged pipeline in one request." },
@@ -28,6 +40,8 @@ export const EndpointDashboard = () => {
   const [framework, setFramework] = useState<EndpointFrameworkConfig>({})
   const [error, setError] = useState<string | null>(null)
   const [toggleError, setToggleError] = useState<string | null>(null)
+  const [publishing, setPublishing] = useState(false)
+  const [publishError, setPublishError] = useState<string | null>(null)
 
   const loadProfile = useCallback(async () => {
     if (!id) {
@@ -36,7 +50,7 @@ export const EndpointDashboard = () => {
     try {
       const p = await apiGet<ProfileRead>(`/profiles/${id}`)
       setProfile(p)
-      setFramework(p.config.endpoint_framework ?? {})
+      setFramework(cloneEndpointFrameworkConfig(p.config.endpoint_framework))
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed")
     }
@@ -46,21 +60,36 @@ export const EndpointDashboard = () => {
     void loadProfile()
   }, [loadProfile])
 
+  const handlePublish = useCallback(async () => {
+    if (!id) {
+      return
+    }
+    setPublishing(true)
+    setPublishError(null)
+    try {
+      await apiPost<ProfileRead>(`/profiles/${id}/publish`, {})
+      await loadProfile()
+    } catch (e) {
+      setPublishError(e instanceof Error ? e.message : "Publish failed")
+    } finally {
+      setPublishing(false)
+    }
+  }, [id, loadProfile])
+
   const handleToggleEnabled = async (slug: (typeof PROFILE_VALIDATE_ROUTE_KEYS)[number], nextOn: boolean) => {
     if (!id || !profile) {
       return
     }
     setToggleError(null)
-    const prev = framework[slug] ?? {}
     const nextFw: EndpointFrameworkConfig = {
-      ...framework,
-      [slug]: { ...prev, enabled: nextOn },
+      ...cloneEndpointFrameworkConfig(framework),
+      [slug]: { ...cloneEndpointFrameworkSelection(framework[slug]), enabled: nextOn },
     }
     setFramework(nextFw)
     try {
       const nextConfig: ProfileConfig = {
         ...profile.config,
-        endpoint_framework: nextFw,
+        endpoint_framework: cloneEndpointFrameworkConfig(nextFw),
       }
       const updated = await apiPut<ProfileRead>(`/profiles/${id}`, {
         name: profile.name,
@@ -69,7 +98,7 @@ export const EndpointDashboard = () => {
         config: nextConfig,
       })
       setProfile(updated)
-      setFramework(updated.config.endpoint_framework ?? {})
+      setFramework(cloneEndpointFrameworkConfig(updated.config.endpoint_framework))
     } catch (e) {
       setToggleError(e instanceof Error ? e.message : "Could not update endpoint")
       void loadProfile()
@@ -77,11 +106,11 @@ export const EndpointDashboard = () => {
   }
 
   const endpointDocs = useMemo(() => {
-    if (!profile?.endpoint_token) {
+    if (!profile) {
       return null
     }
     const base = apiBaseUrl.replace(/\/$/, "")
-    const tok = profile.endpoint_token
+    const tok = profile?.endpoint_token ?? null
     const pid = profile.id
 
     const inputBody = { profile_id: pid, text: "hello" }
@@ -102,6 +131,16 @@ export const EndpointDashboard = () => {
       chunks: [{ text: "Chunk from retrieval.", metadata: {} }],
       context_text: "Optional extra context string.",
       llm_response: "Here is the summary…",
+    }
+    const documentIngestBody = {
+      profile_id: pid,
+      filename: "notes.txt",
+      mime_type: "text/plain",
+      content_base64: typeof btoa !== "undefined" ? btoa("hello") : "aGVsbG8=",
+    }
+    const ingestionChunkBody = {
+      profile_id: pid,
+      chunks: [{ text: "Chunk text during ingestion pipeline.", metadata: { part: 1 } }],
     }
 
     return [
@@ -136,6 +175,44 @@ export const EndpointDashboard = () => {
         ],
         exampleJson: JSON.stringify(retrievalBody, null, 2),
         curlCommand: buildValidateCurl(base, "/validate/retrieval", tok, retrievalBody),
+      },
+      {
+        slug: "document_ingestion",
+        title: "Document ingestion validator",
+        purpose:
+          "Validate ingested file bytes (base64) against extension, MIME, size, and light content sniffing before parsing or vector indexing.",
+        methodAndPath: "POST /validate/document-ingestion",
+        fullUrl: `${base}/validate/document-ingestion`,
+        fieldRows: [
+          { field: "profile_id", type: "string (UUID)", description: "This profile’s id." },
+          { field: "filename", type: "string", description: "Original filename (extension drives policy)." },
+          { field: "mime_type", type: "string | null", description: "Declared MIME type (optional)." },
+          {
+            field: "content_base64",
+            type: "string",
+            description: "Standard base64 encoding of the raw file bytes.",
+          },
+        ],
+        exampleJson: JSON.stringify(documentIngestBody, null, 2),
+        curlCommand: buildValidateCurl(base, "/validate/document-ingestion", tok, documentIngestBody),
+      },
+      {
+        slug: "ingestion_chunk",
+        title: "Ingestion chunk validator",
+        purpose:
+          "Same body as retrieval validation: run configured Guardrails AI validators and LLM Guard input scanners on each chunk during ingestion to approve or block.",
+        methodAndPath: "POST /validate/ingestion-chunk",
+        fullUrl: `${base}/validate/ingestion-chunk`,
+        fieldRows: [
+          { field: "profile_id", type: "string (UUID)", description: "This profile’s id." },
+          {
+            field: "chunks",
+            type: "array",
+            description: "Objects with \"text\" and optional \"metadata\" — identical to /validate/retrieval.",
+          },
+        ],
+        exampleJson: JSON.stringify(ingestionChunkBody, null, 2),
+        curlCommand: buildValidateCurl(base, "/validate/ingestion-chunk", tok, ingestionChunkBody),
       },
       {
         slug: "context",
@@ -201,8 +278,7 @@ export const EndpointDashboard = () => {
     })
   }, [endpointDocs, framework])
 
-  const showPublishedIntegration =
-    Boolean(profile?.endpoint_token) && profile?.status === "published"
+  const hasToken = Boolean(profile?.endpoint_token) && profile?.status === "published"
 
   if (!id) {
     return <p className="text-danger">Missing id</p>
@@ -232,17 +308,31 @@ export const EndpointDashboard = () => {
       {toggleError ? (
         <div className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger">{toggleError}</div>
       ) : null}
+      {publishError ? (
+        <div className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger">{publishError}</div>
+      ) : null}
       {!profile && !error ? (
         <div className="pg-card flex items-center gap-4 px-6 py-8">
           <div className="h-9 w-9 animate-spin rounded-full border-2 border-line border-t-brand" aria-hidden />
           <p className="text-sm text-ink-muted">Loading profile…</p>
         </div>
       ) : null}
-      {profile && profile.status !== "published" && (
-        <p className="rounded-xl border border-warn/35 bg-warn/10 px-4 py-3 text-sm text-warn">
-          Publish the profile on <Link className="font-medium text-ink underline hover:text-brand" to={`/profiles/${id}/models`}>Models & publish</Link> to receive an endpoint token.
-        </p>
-      )}
+      {profile && profile.status !== "published" ? (
+        <div className="rounded-xl border border-warn/35 bg-warn/10 px-4 py-3 text-sm text-warn flex flex-wrap items-center justify-between gap-3">
+          <p>
+            This profile is a <span className="font-medium text-ink">draft</span>. Publish to generate a bearer token for
+            calling the validation endpoints.
+          </p>
+          <button
+            type="button"
+            className="pg-btn-primary text-sm py-2"
+            onClick={() => void handlePublish()}
+            disabled={publishing}
+          >
+            {publishing ? "Publishing…" : "Publish"}
+          </button>
+        </div>
+      ) : null}
 
       {profile && id ? (
         <section className="pg-card p-5 sm:p-6 space-y-4">
@@ -310,7 +400,7 @@ export const EndpointDashboard = () => {
         </section>
       ) : null}
 
-      {profile && showPublishedIntegration && endpointDocs ? (
+      {profile && endpointDocs ? (
         <div className="space-y-8">
           <div className="pg-card p-6 space-y-3">
             <h2 className="font-display text-base font-semibold text-ink">Authentication</h2>
@@ -320,11 +410,12 @@ export const EndpointDashboard = () => {
                 Authorization: Bearer &lt;token&gt;
               </code>{" "}
               using the token below. Per-route examples and curl snippets appear only for routes you have{" "}
-              <span className="text-ink font-medium">enabled</span> above.
+              <span className="text-ink font-medium">enabled</span> above.{" "}
+              {!hasToken ? <span className="text-warn">Publish to generate a real token.</span> : null}
             </p>
             <p className="text-xs font-mono uppercase tracking-wider text-ink-muted">Bearer token</p>
             <code className="block break-all rounded-lg border border-line bg-surface-0 px-3 py-2 font-mono text-xs text-aegean">
-              {profile.endpoint_token}
+              {profile.endpoint_token ?? "<not published yet>"}
             </code>
           </div>
 

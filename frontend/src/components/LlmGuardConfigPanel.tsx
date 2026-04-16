@@ -11,6 +11,8 @@ import { StringChipInput } from "./StringChipInput"
 type Props = {
   llmGuard: LlmGuardConfig
   onChange: (next: LlmGuardConfig) => void
+  /** When true, hide input/output scanner lists (use {@link LlmGuardScannerListPane} for route-local rows). */
+  omitScannerLists?: boolean
 }
 
 const THRESHOLD_PRESETS = [0.1, 0.25, 0.5, 0.7, 0.92] as const
@@ -238,61 +240,127 @@ const ScannerToolbar = ({
   </div>
 )
 
-export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
+export type LlmGuardScannerListPaneProps = {
+  stage: "input" | "output"
+  scanners: LlmGuardScannerItem[]
+  onChange: (next: LlmGuardScannerItem[]) => void
+  title?: string
+  hint?: string
+}
+
+export const LlmGuardScannerListPane = ({
+  stage,
+  scanners,
+  onChange,
+  title,
+  hint,
+}: LlmGuardScannerListPaneProps) => {
+  const catalog = stage === "input" ? LLM_GUARD_INPUT_SCANNERS : LLM_GUARD_OUTPUT_SCANNERS
+
+  const updateScanner = (index: number, next: LlmGuardScannerItem) => {
+    const list = [...scanners]
+    list[index] = next
+    onChange(list)
+  }
+
+  const removeScanner = (index: number) => {
+    onChange(scanners.filter((_, i) => i !== index))
+  }
+
+  const moveScanner = (index: number, dir: -1 | 1) => {
+    const j = index + dir
+    if (j < 0 || j >= scanners.length) {
+      return
+    }
+    const list = [...scanners]
+    const t = list[index]
+    list[index] = list[j]!
+    list[j] = t!
+    onChange(list)
+  }
+
+  const addScanner = (name: string) => {
+    onChange([...scanners, makeScannerItem(name, stage)])
+  }
+
+  const heading = title ?? (stage === "input" ? "Input scanners" : "Output scanners")
+  const defaultHint =
+    stage === "input"
+      ? `${scanners.length} configured · runs top → bottom`
+      : `${scanners.length} configured · runs top → bottom`
+
+  return (
+    <section className="space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h3 className="text-base font-semibold text-ink">{heading}</h3>
+          <p className="text-xs text-ink-muted">{hint ?? defaultHint}</p>
+        </div>
+        <label className="flex items-center gap-2 text-xs text-ink-muted">
+          <span>Add scanner</span>
+          <select
+            className={`${fieldSelectClass} max-w-xs`}
+            defaultValue=""
+            onChange={(e) => {
+              const v = e.target.value
+              e.target.value = ""
+              if (v) {
+                addScanner(v)
+              }
+            }}
+          >
+            <option value="">Choose…</option>
+            {catalog.map((m) => (
+              <option key={m.name} value={m.name}>
+                {m.title}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <div className="space-y-3">
+        {scanners.map((item, i) => {
+          const meta = metaFor(item.name, stage)
+          return (
+            <article
+              key={`${stage}-${i}`}
+              className={`rounded-2xl border p-4 transition ${
+                item.enabled ? "border-line bg-surface-0/60" : "border-line/80 bg-surface-0/30 opacity-80"
+              }`}
+            >
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <h4 className="text-sm font-semibold text-ink">
+                    {meta?.title ?? item.name}{" "}
+                    <span className="font-mono text-xs font-normal text-ink-muted">#{i + 1}</span>
+                  </h4>
+                  <p className="mt-1 max-w-2xl text-xs text-ink-muted">{meta?.description}</p>
+                </div>
+                <ScannerToolbar
+                  enabled={item.enabled}
+                  onEnabled={(v) => updateScanner(i, { ...item, enabled: v })}
+                  onUp={() => moveScanner(i, -1)}
+                  onDown={() => moveScanner(i, 1)}
+                  onRemove={() => removeScanner(i)}
+                />
+              </div>
+              <ScannerFields
+                item={item}
+                stage={stage}
+                onParamsChange={(p) => updateScanner(i, { ...item, params: p })}
+              />
+            </article>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+export const LlmGuardConfigPanel = ({ llmGuard, onChange, omitScannerLists = false }: Props) => {
   const patch = (partial: Partial<LlmGuardConfig>) => {
     onChange({ ...llmGuard, ...partial })
-  }
-
-  const updateInputScanner = (index: number, next: LlmGuardScannerItem) => {
-    const list = [...llmGuard.input_scanners]
-    list[index] = next
-    patch({ input_scanners: list })
-  }
-
-  const updateOutputScanner = (index: number, next: LlmGuardScannerItem) => {
-    const list = [...llmGuard.output_scanners]
-    list[index] = next
-    patch({ output_scanners: list })
-  }
-
-  const removeInput = (index: number) => {
-    patch({ input_scanners: llmGuard.input_scanners.filter((_, i) => i !== index) })
-  }
-
-  const removeOutput = (index: number) => {
-    patch({ output_scanners: llmGuard.output_scanners.filter((_, i) => i !== index) })
-  }
-
-  const moveInput = (index: number, dir: -1 | 1) => {
-    const j = index + dir
-    if (j < 0 || j >= llmGuard.input_scanners.length) {
-      return
-    }
-    const list = [...llmGuard.input_scanners]
-    const t = list[index]
-    list[index] = list[j]!
-    list[j] = t!
-    patch({ input_scanners: list })
-  }
-
-  const moveOutput = (index: number, dir: -1 | 1) => {
-    const j = index + dir
-    if (j < 0 || j >= llmGuard.output_scanners.length) {
-      return
-    }
-    const list = [...llmGuard.output_scanners]
-    const t = list[index]
-    list[index] = list[j]!
-    list[j] = t!
-    patch({ output_scanners: list })
-  }
-
-  const addInput = (name: string) => {
-    patch({ input_scanners: [...llmGuard.input_scanners, makeScannerItem(name, "input")] })
-  }
-
-  const addOutput = (name: string) => {
-    patch({ output_scanners: [...llmGuard.output_scanners, makeScannerItem(name, "output")] })
   }
 
   return (
@@ -517,137 +585,20 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
         </div>
       </details>
 
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h3 className="text-base font-semibold text-ink">Input scanners</h3>
-            <p className="text-xs text-ink-muted">{llmGuard.input_scanners.length} configured · runs top → bottom</p>
-          </div>
-          <label className="flex items-center gap-2 text-xs text-ink-muted">
-            <span>Add scanner</span>
-            <select
-              className={`${fieldSelectClass} max-w-xs`}
-              defaultValue=""
-              onChange={(e) => {
-                const v = e.target.value
-                e.target.value = ""
-                if (v) {
-                  addInput(v)
-                }
-              }}
-            >
-              <option value="">Choose…</option>
-              {LLM_GUARD_INPUT_SCANNERS.map((m) => (
-                <option key={m.name} value={m.name}>
-                  {m.title}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        <div className="space-y-3">
-          {llmGuard.input_scanners.map((item, i) => {
-            const meta = metaFor(item.name, "input")
-            return (
-              <article
-                key={`in-${i}`}
-                className={`rounded-2xl border p-4 transition ${
-                  item.enabled ? "border-line bg-surface-0/60" : "border-line/80 bg-surface-0/30 opacity-80"
-                }`}
-              >
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <h4 className="text-sm font-semibold text-ink">
-                      {meta?.title ?? item.name}{" "}
-                      <span className="font-mono text-xs font-normal text-ink-muted">#{i + 1}</span>
-                    </h4>
-                    <p className="mt-1 max-w-2xl text-xs text-ink-muted">{meta?.description}</p>
-                  </div>
-                  <ScannerToolbar
-                    enabled={item.enabled}
-                    onEnabled={(v) => updateInputScanner(i, { ...item, enabled: v })}
-                    onUp={() => moveInput(i, -1)}
-                    onDown={() => moveInput(i, 1)}
-                    onRemove={() => removeInput(i)}
-                  />
-                </div>
-                <ScannerFields
-                  item={item}
-                  stage="input"
-                  onParamsChange={(p) => updateInputScanner(i, { ...item, params: p })}
-                />
-              </article>
-            )
-          })}
-        </div>
-      </section>
-
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h3 className="text-base font-semibold text-ink">Output scanners</h3>
-            <p className="text-xs text-ink-muted">{llmGuard.output_scanners.length} configured · runs top → bottom</p>
-          </div>
-          <label className="flex items-center gap-2 text-xs text-ink-muted">
-            <span>Add scanner</span>
-            <select
-              className={`${fieldSelectClass} max-w-xs`}
-              defaultValue=""
-              onChange={(e) => {
-                const v = e.target.value
-                e.target.value = ""
-                if (v) {
-                  addOutput(v)
-                }
-              }}
-            >
-              <option value="">Choose…</option>
-              {LLM_GUARD_OUTPUT_SCANNERS.map((m) => (
-                <option key={m.name} value={m.name}>
-                  {m.title}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        <div className="space-y-3">
-          {llmGuard.output_scanners.map((item, i) => {
-            const meta = metaFor(item.name, "output")
-            return (
-              <article
-                key={`out-${i}`}
-                className={`rounded-2xl border p-4 transition ${
-                  item.enabled ? "border-line bg-surface-0/60" : "border-line/80 bg-surface-0/30 opacity-80"
-                }`}
-              >
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <h4 className="text-sm font-semibold text-ink">
-                      {meta?.title ?? item.name}{" "}
-                      <span className="font-mono text-xs font-normal text-ink-muted">#{i + 1}</span>
-                    </h4>
-                    <p className="mt-1 max-w-2xl text-xs text-ink-muted">{meta?.description}</p>
-                  </div>
-                  <ScannerToolbar
-                    enabled={item.enabled}
-                    onEnabled={(v) => updateOutputScanner(i, { ...item, enabled: v })}
-                    onUp={() => moveOutput(i, -1)}
-                    onDown={() => moveOutput(i, 1)}
-                    onRemove={() => removeOutput(i)}
-                  />
-                </div>
-                <ScannerFields
-                  item={item}
-                  stage="output"
-                  onParamsChange={(p) => updateOutputScanner(i, { ...item, params: p })}
-                />
-              </article>
-            )
-          })}
-        </div>
-      </section>
+      {!omitScannerLists ? (
+        <>
+          <LlmGuardScannerListPane
+            stage="input"
+            scanners={llmGuard.input_scanners}
+            onChange={(input_scanners) => patch({ input_scanners })}
+          />
+          <LlmGuardScannerListPane
+            stage="output"
+            scanners={llmGuard.output_scanners}
+            onChange={(output_scanners) => patch({ output_scanners })}
+          />
+        </>
+      ) : null}
     </div>
   )
 }

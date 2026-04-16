@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
 import { apiGet, apiPost, apiPut } from "../api/client"
+import { PROFILE_VALIDATE_ROUTE_KEYS, type ProfileValidateRouteKey } from "../constants/validate-routes"
+import { cloneEndpointFrameworkConfig, cloneEndpointFrameworkSelection } from "../lib/endpoint-framework-clone"
 import { createEmptyProfileConfig, mergeLoadedProfileConfig } from "../lib/profile-config-defaults"
+import { syncFrameworkStackFlags } from "../lib/framework-stack-sync"
 import { PageHeader } from "../components/PageHeader"
 import type { ProfileConfig, ProfileRead } from "../types"
 
@@ -15,6 +18,7 @@ export const ProfileModelsPublishPage = () => {
   const [domain, setDomain] = useState("")
   const [models, setModels] = useState<{ id: string; provider: string }[]>([])
   const [error, setError] = useState<string | null>(null)
+  const [endpointKey, setEndpointKey] = useState<ProfileValidateRouteKey>("input")
 
   useEffect(() => {
     if (!id) {
@@ -40,6 +44,28 @@ export const ProfileModelsPublishPage = () => {
   }, [id])
 
   const modelOptions = useMemo(() => models.map((x) => x.id), [models])
+  const endpointModels = cfg.endpoint_framework?.[endpointKey]?.models ?? {
+    main_model_id: null,
+    judge_model_id: null,
+    llm_guard_model_id: null,
+  }
+
+  const setEndpointModelKey = (key: "main_model_id" | "judge_model_id" | "llm_guard_model_id", value: string) => {
+    setCfg((c) => {
+      const curSel = cloneEndpointFrameworkSelection(c.endpoint_framework?.[endpointKey])
+      const nextSel = cloneEndpointFrameworkSelection({
+        ...curSel,
+        models: { ...endpointModels, [key]: value || null },
+      })
+      return syncFrameworkStackFlags({
+        ...c,
+        endpoint_framework: {
+          ...cloneEndpointFrameworkConfig(c.endpoint_framework),
+          [endpointKey]: nextSel,
+        },
+      })
+    })
+  }
 
   const handleSaveDraft = async () => {
     if (!id) {
@@ -51,7 +77,7 @@ export const ProfileModelsPublishPage = () => {
         name,
         description,
         domain_label: domain,
-        config: cfg,
+        config: syncFrameworkStackFlags(cfg),
       })
       const p = await apiGet<ProfileRead>(`/profiles/${id}`)
       setProfile(p)
@@ -70,7 +96,7 @@ export const ProfileModelsPublishPage = () => {
         name,
         description,
         domain_label: domain,
-        config: cfg,
+        config: syncFrameworkStackFlags(cfg),
       })
       const p = await apiPost<ProfileRead>(`/profiles/${id}/publish`, {})
       setProfile(p)
@@ -106,22 +132,31 @@ export const ProfileModelsPublishPage = () => {
       ) : null}
 
       <section className="pg-card p-6 space-y-5 max-w-xl animate-[var(--animate-pg-in)]">
-        <h2 className="font-display text-lg font-semibold text-ink">Models (Groq / NVIDIA NIM)</h2>
+        <h2 className="font-display text-lg font-semibold text-ink">Models (endpoint-scoped)</h2>
         <p className="text-xs text-ink-muted leading-relaxed">
-          Set models used by LLM-based validators. <span className="font-mono text-aegean/90">llm_guard_model_id</span> is
-          reserved for future use.
+          Choose LiteLLM models for <span className="font-mono text-aegean/90">{endpointKey}</span> only. Other endpoints keep
+          their own model selections.
         </p>
+        <label className="block text-sm font-medium text-ink-muted">
+          Endpoint
+          <select
+            value={endpointKey}
+            onChange={(e) => setEndpointKey(e.target.value as ProfileValidateRouteKey)}
+            className="pg-select mt-1.5 font-mono text-xs"
+          >
+            {PROFILE_VALIDATE_ROUTE_KEYS.map((k) => (
+              <option key={k} value={k}>
+                {k}
+              </option>
+            ))}
+          </select>
+        </label>
         {(["main_model_id", "judge_model_id", "llm_guard_model_id"] as const).map((key) => (
           <label key={key} className="block text-sm font-medium text-ink-muted">
             {key}
             <select
-              value={cfg.models[key] ?? ""}
-              onChange={(e) =>
-                setCfg({
-                  ...cfg,
-                  models: { ...cfg.models, [key]: e.target.value || null },
-                })
-              }
+              value={endpointModels[key] ?? ""}
+              onChange={(e) => setEndpointModelKey(key, e.target.value)}
               className="pg-select mt-1.5 font-mono text-xs"
             >
               <option value="">—</option>

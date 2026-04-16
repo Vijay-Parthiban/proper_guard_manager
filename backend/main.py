@@ -7,6 +7,7 @@ from config import get_settings
 from database import Base, engine
 import models.evaluation  # noqa: F401
 import models.profile  # noqa: F401
+import providers.guardrails_document_format_validator  # noqa: F401 — registers DocumentFormat validator
 from routes import evaluate, health, profiles, validate
 
 

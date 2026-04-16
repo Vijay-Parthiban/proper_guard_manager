@@ -28,6 +28,7 @@ _PII_GROUP_HINT = (
 )
 
 _VALIDATOR_ORDER = (
+    "DocumentFormat",
     "BanList",
     "ValidLength",
     "CompetitorCheck",
@@ -308,6 +309,17 @@ class GuardrailsAIProvider:
         active.sort(key=lambda x: _validator_sort_key(x.name))
 
         for v in active:
+            if v.name == "DocumentFormat":
+                trace.append(
+                    ExecutionCheck(
+                        layer="guardrails_ai",
+                        step="DocumentFormat",
+                        outcome="skipped",
+                        detail="DocumentFormat runs on POST /validate/document-ingestion (base64 payload), not plain text",
+                    )
+                )
+                continue
+
             if v.name == "BanList":
                 ok, ban_detail = check_ban_list(text, v.params)
                 if not ok:

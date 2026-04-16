@@ -5,6 +5,7 @@ from uuid import UUID
 from core.endpoint_framework import (
     get_endpoint_selection,
     narrow_for_context_endpoint,
+    narrow_for_document_ingestion,
     narrow_for_input_stages,
     narrow_for_output_stage,
 )
@@ -14,10 +15,15 @@ from models.profile import Profile
 from providers.base import StageContext
 from providers.guardrails_ai_provider import GuardrailsAIProvider
 from providers.llm_guard_provider import LlmGuardProvider
+from providers.document_ingestion_check import (
+    check_document_base64_payload,
+    merge_document_format_params_from_profile,
+)
 from providers.llm_guard_scanner_build import needs_shared_vault
 from schemas.profile import ProfileConfig
 from schemas.validation import (
     ChunkItem,
+    DocumentIngestValidateRequest,
     ExecutionCheck,
     FullStageResult,
     FullValidationResponse,
@@ -168,6 +174,74 @@ class ValidationPipeline:
             execution_trace=combined_trace,
         )
 
+    async def validate_document_ingestion(
+        self,
+        profile: Profile,
+        body: DocumentIngestValidateRequest,
+    ) -> ValidationResponse:
+        """Run DocumentFormat rules on base64 document bytes (custom validator params from profile)."""
+        start = time.perf_counter()
+        trace_id = new_trace_id()
+        cfg = parse_profile_config(profile.config)
+        sel = get_endpoint_selection(cfg, "document_ingestion")
+        narrow = narrow_for_document_ingestion(cfg, sel)
+        combined_trace: list[ExecutionCheck] = []
+        violations: list[ViolationItem] = []
+        scores = empty_scores()
+
+        params = merge_document_format_params_from_profile(narrow.guardrails_ai.validators)
+        ok, detail = check_document_base64_payload(
+            body.filename,
+            body.mime_type,
+            body.content_base64,
+            params,
+        )
+        combined_trace.append(
+            ExecutionCheck(
+                layer="guardrails_ai",
+                step="DocumentFormat",
+                outcome="passed" if ok else "blocked",
+                detail=detail,
+            )
+        )
+        if not ok:
+            violations.append(
+                ViolationItem(
+                    source="guardrails_ai",
+                    validator="DocumentFormat",
+                    category="format",
+                    score=1.0,
+                    detail=detail,
+                )
+            )
+            return build_validation_response(
+                allowed=False,
+                action="block",
+                sanitized_text=None,
+                violations=violations,
+                scores=scores,
+                profile_id=profile.id,
+                profile_version=profile.version,
+                stage="document_ingestion",
+                trace_id=trace_id,
+                start=start,
+                execution_trace=combined_trace,
+            )
+
+        return build_validation_response(
+            allowed=True,
+            action="pass",
+            sanitized_text=None,
+            violations=violations,
+            scores=scores,
+            profile_id=profile.id,
+            profile_version=profile.version,
+            stage="document_ingestion",
+            trace_id=trace_id,
+            start=start,
+            execution_trace=combined_trace,
+        )
+
     async def validate_retrieval(
         self,
         profile: Profile,
@@ -222,16 +296,17 @@ class ValidationPipeline:
         if not chunks:
             combined_trace.append(
                 ExecutionCheck(
-                    layer="retrieval",
+                    layer=http_endpoint,
                     step="chunks",
                     outcome="skipped",
                     detail="no chunks",
                 )
             )
 
-        summary = (
-            f"Retrieval: {'all chunks passed' if all_allowed else 'blocked'} ({len(results)} chunk(s))."
-        )
+        stage_label = http_endpoint
+        head = "Ingestion chunk" if http_endpoint == "ingestion_chunk" else "Retrieval"
+        summary = f"{head}: {'all chunks passed' if all_allowed else 'blocked'} ({len(results)} chunk(s))."
+
         return RetrievalValidationResponse(
             allowed=all_allowed,
             action="pass" if all_allowed else "block",
@@ -240,12 +315,20 @@ class ValidationPipeline:
             scores=scores,
             profile_id=profile.id,
             profile_version=profile.version,
-            stage="retrieval",
+            stage=stage_label,
             trace_id=trace_id,
             latency_ms=(time.perf_counter() - start) * 1000.0,
             result_summary=summary,
             execution_trace=combined_trace,
         )
+
+    async def validate_ingestion_chunk(
+        self,
+        profile: Profile,
+        chunks: list[ChunkItem],
+    ) -> RetrievalValidationResponse:
+        """Same as validate_retrieval with endpoint_framework.ingestion_chunk selection."""
+        return await self.validate_retrieval(profile, chunks, http_endpoint="ingestion_chunk")
 
     async def validate_context(
         self,

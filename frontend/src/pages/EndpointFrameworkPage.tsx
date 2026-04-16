@@ -1,16 +1,18 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { Link, Navigate, useBlocker, useParams } from "react-router-dom"
 import { apiGet, apiPut } from "../api/client"
-import { EndpointRouteFrameworkFields } from "../components/EndpointFrameworkPanel"
 import { GuardrailsValidatorsPanel } from "../components/GuardrailsValidatorsPanel"
-import { LlmGuardConfigPanel } from "../components/LlmGuardConfigPanel"
+import { LlmGuardConfigPanel, LlmGuardScannerListPane } from "../components/LlmGuardConfigPanel"
 import { PageHeader } from "../components/PageHeader"
 import { isProfileValidateRouteKey } from "../constants/validate-routes"
+import { cloneEndpointFrameworkConfig, cloneEndpointFrameworkSelection } from "../lib/endpoint-framework-clone"
 import { syncFrameworkStackFlags } from "../lib/framework-stack-sync"
 import { createEmptyProfileConfig, mergeLoadedProfileConfig } from "../lib/profile-config-defaults"
 import type {
   EndpointFrameworkConfig,
   EndpointFrameworkSelection,
+  LiteLLMModel,
+  ModelSelection,
   ProfileConfig,
   ProfileRead,
 } from "../types"
@@ -21,6 +23,16 @@ const ROUTE_META: Record<
 > = {
   input: { title: "Validate input", path: "POST /validate/input", showOutputRow: false },
   retrieval: { title: "Validate retrieval", path: "POST /validate/retrieval", showOutputRow: false },
+  document_ingestion: {
+    title: "Document ingestion validator",
+    path: "POST /validate/document-ingestion",
+    showOutputRow: false,
+  },
+  ingestion_chunk: {
+    title: "Ingestion chunk validator",
+    path: "POST /validate/ingestion-chunk",
+    showOutputRow: false,
+  },
   context: { title: "Validate context", path: "POST /validate/context", showOutputRow: false },
   output: { title: "Validate output", path: "POST /validate/output", showOutputRow: true },
   full: { title: "Validate full pipeline", path: "POST /validate/full", showOutputRow: true },
@@ -32,7 +44,17 @@ const normalizeSelection = (raw: EndpointFrameworkSelection | undefined): Endpoi
   guardrails_output_stage: raw?.guardrails_output_stage,
   llm_guard_input_scanners: raw?.llm_guard_input_scanners,
   llm_guard_output_scanners: raw?.llm_guard_output_scanners,
+  guardrails_input_validators: raw?.guardrails_input_validators,
+  guardrails_output_validators: raw?.guardrails_output_validators,
+  llm_guard_input_items: raw?.llm_guard_input_items,
+  llm_guard_output_items: raw?.llm_guard_output_items,
+  models: raw?.models,
 })
+
+const usesInputLayers = (endpoint: string) =>
+  ["input", "retrieval", "context", "document_ingestion", "ingestion_chunk", "full"].includes(endpoint)
+
+const usesOutputLayers = (endpoint: string) => ["output", "full"].includes(endpoint)
 
 export const EndpointFrameworkPage = () => {
   const { id, endpointKey } = useParams<{ id: string; endpointKey: string }>()
@@ -43,6 +65,7 @@ export const EndpointFrameworkPage = () => {
   const [saveError, setSaveError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [savedOk, setSavedOk] = useState(false)
+  const [modelCatalog, setModelCatalog] = useState<LiteLLMModel[]>([])
 
   const dirty = savedCfgJson !== "" && JSON.stringify(cfg) !== savedCfgJson
 
@@ -91,45 +114,45 @@ export const EndpointFrameworkPage = () => {
     void load()
   }, [id, endpointKey])
 
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const res = await apiGet<{ data: LiteLLMModel[] }>("/models")
+        setModelCatalog(res.data ?? [])
+      } catch {
+        setModelCatalog([])
+      }
+    }
+    void load()
+  }, [])
+
   const selection = useMemo(() => {
     if (!endpointKey || !isProfileValidateRouteKey(endpointKey)) {
-      return normalizeSelection(undefined)
+      return cloneEndpointFrameworkSelection(normalizeSelection(undefined))
     }
     const k = endpointKey as keyof EndpointFrameworkConfig
-    return normalizeSelection(cfg.endpoint_framework?.[k])
+    return cloneEndpointFrameworkSelection(normalizeSelection(cfg.endpoint_framework?.[k]))
   }, [cfg.endpoint_framework, endpointKey])
 
-  const setSelectionForRoute = useCallback(
-    (next: EndpointFrameworkSelection) => {
+  const patchSelection = useCallback(
+    (partial: Partial<EndpointFrameworkSelection>) => {
       if (!endpointKey || !isProfileValidateRouteKey(endpointKey)) {
         return
       }
       const k = endpointKey as keyof EndpointFrameworkConfig
-      setCfg((c) =>
-        syncFrameworkStackFlags({
+      setCfg((c) => {
+        const cur = cloneEndpointFrameworkSelection(c.endpoint_framework?.[k])
+        const nextSel = cloneEndpointFrameworkSelection({ ...cur, ...partial })
+        return syncFrameworkStackFlags({
           ...c,
           endpoint_framework: {
-            ...c.endpoint_framework,
-            [k]: next,
+            ...cloneEndpointFrameworkConfig(c.endpoint_framework),
+            [k]: nextSel,
           },
-        }),
-      )
+        })
+      })
     },
     [endpointKey],
-  )
-
-  const grInputNames = useMemo(
-    () => cfg.guardrails_ai.validators.filter((x) => x.enabled).map((x) => x.name),
-    [cfg.guardrails_ai.validators],
-  )
-  const grOutputNames = useMemo(() => grInputNames, [grInputNames])
-  const inScannerNames = useMemo(
-    () => cfg.llm_guard.input_scanners.filter((s) => s.enabled).map((s) => s.name),
-    [cfg.llm_guard.input_scanners],
-  )
-  const outScannerNames = useMemo(
-    () => cfg.llm_guard.output_scanners.filter((s) => s.enabled).map((s) => s.name),
-    [cfg.llm_guard.output_scanners],
   )
 
   const handleSave = useCallback(async () => {
@@ -170,12 +193,23 @@ export const EndpointFrameworkPage = () => {
 
   const meta = ROUTE_META[endpointKey]
 
+  const grInput = selection.guardrails_input_validators ?? []
+  const grOut = selection.guardrails_output_validators ?? []
+  const lgIn = selection.llm_guard_input_items ?? []
+  const lgOut = selection.llm_guard_output_items ?? []
+  const endpointModels: ModelSelection = selection.models ?? {
+    main_model_id: null,
+    judge_model_id: null,
+    llm_guard_model_id: null,
+  }
+  const modelOptions = useMemo(() => modelCatalog.map((m) => m.id), [modelCatalog])
+
   return (
     <div className="space-y-10 max-w-5xl pb-28 md:pb-8">
       <PageHeader
         eyebrow="Endpoint"
         title={meta.title}
-        subtitle="Configure this HTTP route: which validators and scanners apply here, plus the shared Guardrails AI and LLM Guard libraries for this profile. Stack runtimes turn on automatically when you enable at least one validator or scanner."
+        subtitle="Bindings for this HTTP route only. Validators and scanners configured here are stored on this route and do not affect other endpoints."
         actions={
           <div className="flex flex-wrap gap-2">
             <Link to={`/profiles/${id}/endpoints`} className="pg-btn-secondary text-sm py-2">
@@ -201,50 +235,89 @@ export const EndpointFrameworkPage = () => {
           <section className="space-y-3">
             <h2 className="font-display text-base font-semibold text-ink">This HTTP route</h2>
             <p className="text-sm text-ink-muted leading-relaxed">
-              Bindings for <span className="font-mono text-aegean/90">{meta.path}</span> only.{" "}
-              <strong className="text-ink">All (default)</strong> uses every <span className="font-medium">enabled</span>{" "}
-              validator or scanner from the libraries below for that layer. <strong className="text-ink">None</strong> skips
-              that layer. Context route: Guardrails default is DetectPII-only unless you choose Custom.
+              <span className="font-mono text-aegean/90">{meta.path}</span> — edit validators and scanners below. Each list
+              belongs only to this endpoint; changing them does not change other routes.
             </p>
-            <EndpointRouteFrameworkFields
-              layout="page"
-              title={meta.title}
-              path={meta.path}
-              selection={selection}
-              onChange={setSelectionForRoute}
-              grInputNames={grInputNames}
-              grOutputNames={grOutputNames}
-              inScannerNames={inScannerNames}
-              outScannerNames={outScannerNames}
-              showOutputRow={meta.showOutputRow}
-            />
           </section>
 
-          <section className="space-y-4">
-            <h2 className="font-display text-lg font-semibold text-ink">Guardrails AI — library</h2>
-            <p className="text-sm text-ink-muted leading-relaxed max-w-3xl">
-              Add validators from the catalog, reorder them, and configure parameters. Nothing runs until you enable a row
-              and the route bindings above include it (or use All default).
+          <section className="pg-card p-6 space-y-5">
+            <h2 className="font-display text-lg font-semibold text-ink">Models (this endpoint)</h2>
+            <p className="text-xs text-ink-muted leading-relaxed max-w-2xl">
+              These LiteLLM model ids are saved on <span className="font-mono text-aegean/90">{endpointKey}</span> only.
+              Updating them won&apos;t affect other endpoints.
             </p>
+            {(["main_model_id", "judge_model_id", "llm_guard_model_id"] as const).map((key) => (
+              <label key={key} className="block text-sm font-medium text-ink-muted">
+                {key}
+                <select
+                  value={endpointModels[key] ?? ""}
+                  onChange={(e) =>
+                    patchSelection({
+                      models: { ...endpointModels, [key]: e.target.value || null },
+                    })
+                  }
+                  className="pg-select mt-1.5 font-mono text-xs"
+                >
+                  <option value="">—</option>
+                  {modelOptions.map((mid) => (
+                    <option key={mid} value={mid}>
+                      {mid}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </section>
+
+          {usesInputLayers(endpointKey) ? (
             <GuardrailsValidatorsPanel
-              guardrailsAi={cfg.guardrails_ai}
-              onChange={(next) =>
-                setCfg((c) => syncFrameworkStackFlags({ ...c, guardrails_ai: next }))
-              }
+              scope="route"
+              validators={grInput}
+              onChange={(validators) => patchSelection({ guardrails_input_validators: validators })}
+              heading="Guardrails AI — input stage"
+              subheading="Runs on user text, chunks, or context for this route (same layer as the pipeline’s input-side checks)."
             />
-          </section>
+          ) : null}
+
+          {usesOutputLayers(endpointKey) ? (
+            <GuardrailsValidatorsPanel
+              scope="route"
+              validators={grOut}
+              onChange={(validators) => patchSelection({ guardrails_output_validators: validators })}
+              heading="Guardrails AI — output stage"
+              subheading="Runs on model output for this route."
+            />
+          ) : null}
+
+          {usesInputLayers(endpointKey) ? (
+            <LlmGuardScannerListPane
+              stage="input"
+              scanners={lgIn}
+              onChange={(llm_guard_input_items) => patchSelection({ llm_guard_input_items })}
+              title="LLM Guard — input scanners"
+              hint="Runs on input-side text for this route (order top → bottom)."
+            />
+          ) : null}
+
+          {usesOutputLayers(endpointKey) ? (
+            <LlmGuardScannerListPane
+              stage="output"
+              scanners={lgOut}
+              onChange={(llm_guard_output_items) => patchSelection({ llm_guard_output_items })}
+              title="LLM Guard — output scanners"
+              hint="Runs on model output for this route."
+            />
+          ) : null}
 
           <section className="space-y-4">
-            <h2 className="font-display text-lg font-semibold text-ink">LLM Guard — library</h2>
+            <h2 className="font-display text-lg font-semibold text-ink">LLM Guard — shared settings</h2>
             <p className="text-sm text-ink-muted leading-relaxed max-w-3xl">
-              Add input and output scanners the same way. Quick thresholds and pipeline switches apply to configured
-              scanners below.
+              Run flags and threshold presets apply to the profile. Scanner rows for this HTTP route are configured above.
             </p>
             <LlmGuardConfigPanel
               llmGuard={cfg.llm_guard}
-              onChange={(llm_guard) =>
-                setCfg((c) => syncFrameworkStackFlags({ ...c, llm_guard }))
-              }
+              omitScannerLists
+              onChange={(llm_guard) => setCfg((c) => syncFrameworkStackFlags({ ...c, llm_guard }))}
             />
           </section>
 
@@ -262,12 +335,9 @@ export const EndpointFrameworkPage = () => {
                 >
                   {saving ? "Saving…" : "Save"}
                 </button>
-                <Link to={`/profiles/${id}/models`} className="pg-btn-secondary text-sm py-2 inline-flex items-center">
-                  Models & publish →
-                </Link>
               </div>
               <p className="text-xs text-ink-muted hidden sm:block max-w-md">
-                Saves route bindings and both libraries on this profile.
+                Saves this route&apos;s validators and scanners plus shared LLM Guard settings.
               </p>
             </div>
           </div>
