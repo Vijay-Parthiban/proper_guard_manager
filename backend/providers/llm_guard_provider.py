@@ -1,4 +1,8 @@
-"""Protect AI LLM Guard: input/output scanners via scan_prompt / scan_output."""
+"""Protect AI LLM Guard: input/output scanners via ``scan_prompt`` / ``scan_output``.
+
+Scanner catalog and behavior follow the upstream project:
+https://github.com/protectai/llm-guard — docs: https://protectai.github.io/llm-guard/
+"""
 
 from __future__ import annotations
 
@@ -13,6 +17,9 @@ from providers.llm_guard_scanner_build import (
 from schemas.profile import LlmGuardConfig
 from schemas.validation import ExecutionCheck, ValidationScores, ViolationItem
 from services.litellm_service import LiteLLMClient
+
+# Stages that use input scanners + ``scan_prompt`` (not output / ``scan_output``).
+_LLM_GUARD_PROMPT_STAGES = frozenset({"input", "context", "document_ingestion"})
 
 
 class LlmGuardProvider:
@@ -92,14 +99,14 @@ class LlmGuardProvider:
 
         vault = self._vault_for_ctx(ctx)
 
-        if stage_label == "input":
+        if stage_label in _LLM_GUARD_PROMPT_STAGES:
             try:
                 scanners = build_input_scanner_list(cfg, vault)
             except Exception as exc:  # noqa: BLE001
                 trace.append(
                     ExecutionCheck(
                         layer="llm_guard",
-                        step="input",
+                        step=stage_label,
                         outcome="skipped",
                         detail=f"scanner build error: {exc!s}",
                     )
@@ -115,7 +122,7 @@ class LlmGuardProvider:
                 trace.append(
                     ExecutionCheck(
                         layer="llm_guard",
-                        step="input",
+                        step=stage_label,
                         outcome="skipped",
                         detail=f"scan error: {exc!s}",
                     )
@@ -141,7 +148,7 @@ class LlmGuardProvider:
             trace.append(
                 ExecutionCheck(
                     layer="llm_guard",
-                    step="input",
+                    step=stage_label,
                     outcome="passed" if allowed else "blocked",
                     detail=None if allowed else violations[-1].detail,
                 )

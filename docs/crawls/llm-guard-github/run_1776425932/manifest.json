@@ -1,0 +1,3180 @@
+{
+  "schema_version": "1.0",
+  "mode": "local_bfs",
+  "target": {
+    "name": "llm-guard",
+    "entry_url": "https://github.com/protectai/llm-guard",
+    "output_dir": "C:\\Users\\2782234\\CursorProjects\\proper-guardrails-manager\\docs\\crawls\\llm-guard-github",
+    "max_depth": 4,
+    "max_pages": 800,
+    "same_domain_only": true,
+    "include_patterns": [
+      "github\\.com/protectai/llm-guard$",
+      "github\\.com/protectai/llm-guard/blob/",
+      "github\\.com/protectai/llm-guard/tree/"
+    ],
+    "exclude_patterns": [
+      "/issues",
+      "/pulls?",
+      "/commit(s)?/",
+      "/actions",
+      "/releases",
+      "/tags",
+      "/contributors",
+      "/graphs",
+      "/network",
+      "/security",
+      "/branches",
+      "/watchers",
+      "/stargazers",
+      "/forks",
+      "/sponsors",
+      "/compare",
+      "/search"
+    ],
+    "politeness_delay_sec": 0.5,
+    "max_concurrent": 2,
+    "timeout_sec": 60
+  },
+  "run_dir": "C:\\Users\\2782234\\CursorProjects\\proper-guardrails-manager\\docs\\crawls\\llm-guard-github\\run_1776425932",
+  "started_from": "https://github.com/protectai/llm-guard",
+  "totals": {
+    "pages_ok": 347,
+    "pages_failed": 1,
+    "pages_total": 348
+  },
+  "pages": [
+    {
+      "url": "https://github.com/protectai/llm-guard",
+      "depth": 0,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard.md",
+      "title": "GitHub - protectai/llm-guard: The Security Toolkit for LLM Interactions \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 163
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/benchmarks",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__benchmarks.md",
+      "title": "llm-guard/benchmarks at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 85
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/docs",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__docs.md",
+      "title": "llm-guard/docs at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 98
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/examples",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__examples.md",
+      "title": "llm-guard/examples at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 93
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/llm_guard",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__llm_guard.md",
+      "title": "llm-guard/llm_guard at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 99
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/.github",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__.github.md",
+      "title": "llm-guard/.github at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 88
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/tests",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__tests.md",
+      "title": "llm-guard/tests at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 92
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.editorconfig",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.editorconfig.md",
+      "title": "llm-guard/.editorconfig at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.gitignore",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.gitignore.md",
+      "title": "llm-guard/.gitignore at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 80
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/llm_guard_api",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__llm_guard_api.md",
+      "title": "llm-guard/llm_guard_api at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 98
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.markdownlint.yml",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.markdownlint.yml.md",
+      "title": "llm-guard/.markdownlint.yml at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.pre-commit-config.yaml",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.pre-commit-config.yaml.md",
+      "title": "llm-guard/.pre-commit-config.yaml at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 80
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.ruff.toml",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.ruff.toml.md",
+      "title": "llm-guard/.ruff.toml at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 80
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/CONTRIBUTING.md",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__CONTRIBUTING.md.md",
+      "title": "llm-guard/CONTRIBUTING.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.gitleaks.toml",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.gitleaks.toml.md",
+      "title": "llm-guard/.gitleaks.toml at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 80
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/Makefile",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__Makefile.md",
+      "title": "llm-guard/Makefile at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/README.md",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__README.md.md",
+      "title": "llm-guard/README.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 87
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/LICENSE",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__LICENSE.md",
+      "title": "llm-guard/LICENSE at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/mkdocs.yml",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__mkdocs.yml.md",
+      "title": "llm-guard/mkdocs.yml at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 80
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/pyproject.toml",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__pyproject.toml.md",
+      "title": "llm-guard/pyproject.toml at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 80
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/pyrightconfig.json",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__pyrightconfig.json.md",
+      "title": "llm-guard/pyrightconfig.json at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/SECURITY.md",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__SECURITY.md.md",
+      "title": "llm-guard/SECURITY.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/examples/openai_api.py",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__examples__openai_api.py.md",
+      "title": "llm-guard/examples/openai_api.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/ban_code.md",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__ban_code.md.md",
+      "title": "llm-guard/docs/input_scanners/ban_code.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/ban_code.md",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__ban_code.md.md",
+      "title": "llm-guard/docs/output_scanners/ban_code.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main.md",
+      "title": "GitHub - protectai/llm-guard: The Security Toolkit for LLM Interactions \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 164
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/benchmarks/input_examples.json",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__benchmarks__input_examples.json.md",
+      "title": "llm-guard/benchmarks/input_examples.json at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/benchmarks/output_examples.json",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__benchmarks__output_examples.json.md",
+      "title": "llm-guard/benchmarks/output_examples.json at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/assets/flow.png?raw=true",
+      "depth": 1,
+      "ok": false,
+      "file": null,
+      "title": null,
+      "error": "Blocked by anti-bot protection: Structural: minimal_text, no_content_elements (547 bytes, 0 chars visible)",
+      "discovered_internal_links": 0
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/docs/api",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__docs__api.md",
+      "title": "llm-guard/docs/api at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 88
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/benchmarks/run.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__benchmarks__run.py.md",
+      "title": "llm-guard/benchmarks/run.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/docs/assets",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__docs__assets.md",
+      "title": "llm-guard/docs/assets at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 90
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/docs/get_started",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__docs__get_started.md",
+      "title": "llm-guard/docs/get_started at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 90
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/docs/customization",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__docs__customization.md",
+      "title": "llm-guard/docs/customization at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/docs/input_scanners",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__docs__input_scanners.md",
+      "title": "llm-guard/docs/input_scanners at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 109
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/docs/overrides",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__docs__overrides.md",
+      "title": "llm-guard/docs/overrides at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/docs/tutorials",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__docs__tutorials.md",
+      "title": "llm-guard/docs/tutorials at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 92
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/changelog.md",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__changelog.md.md",
+      "title": "llm-guard/docs/changelog.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 155
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/index.md",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__index.md.md",
+      "title": "llm-guard/docs/index.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 85
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/docs/output_scanners",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__docs__output_scanners.md",
+      "title": "llm-guard/docs/output_scanners at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 114
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/examples/emotion_detection_example.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__examples__emotion_detection_example.py.md",
+      "title": "llm-guard/examples/emotion_detection_example.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/examples/google_gemini.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__examples__google_gemini.py.md",
+      "title": "llm-guard/examples/google_gemini.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/examples/langchain.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__examples__langchain.py.md",
+      "title": "llm-guard/examples/langchain.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/examples/openai_streaming.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__examples__openai_streaming.py.md",
+      "title": "llm-guard/examples/openai_streaming.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/examples/amazon_bedrock.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__examples__amazon_bedrock.py.md",
+      "title": "llm-guard/examples/amazon_bedrock.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/llm_guard/output_scanners",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__llm_guard__output_scanners.md",
+      "title": "llm-guard/llm_guard/output_scanners at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 113
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/__init__.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard____init__.py.md",
+      "title": "llm-guard/llm_guard/__init__.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/evaluate.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__evaluate.py.md",
+      "title": "llm-guard/llm_guard/evaluate.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/llm_guard/input_scanners",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__llm_guard__input_scanners.md",
+      "title": "llm-guard/llm_guard/input_scanners at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 115
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/model.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__model.py.md",
+      "title": "llm-guard/llm_guard/model.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/transformers_helpers.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__transformers_helpers.py.md",
+      "title": "llm-guard/llm_guard/transformers_helpers.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/util.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__util.py.md",
+      "title": "llm-guard/llm_guard/util.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/vault.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__vault.py.md",
+      "title": "llm-guard/llm_guard/vault.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 80
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/exception.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__exception.py.md",
+      "title": "llm-guard/llm_guard/exception.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/.github/workflows",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__.github__workflows.md",
+      "title": "llm-guard/.github/workflows at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 92
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.github/CODEOWNERS",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.github__CODEOWNERS.md",
+      "title": "llm-guard/.github/CODEOWNERS at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.github/PULL_REQUEST_TEMPLATE.md",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.github__PULL_REQUEST_TEMPLATE.md.md",
+      "title": "llm-guard/.github/PULL_REQUEST_TEMPLATE.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/.github/ISSUE_TEMPLATE",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__.github__ISSUE_TEMPLATE.md",
+      "title": "llm-guard/.github/ISSUE_TEMPLATE at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 85
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/tests/input_scanners",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__tests__input_scanners.md",
+      "title": "llm-guard/tests/input_scanners at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 107
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/tests/output_scanners",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__tests__output_scanners.md",
+      "title": "llm-guard/tests/output_scanners at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 108
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/__init__.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests____init__.py.md",
+      "title": "llm-guard/tests/__init__.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.github/dependabot.yml",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.github__dependabot.yml.md",
+      "title": "llm-guard/.github/dependabot.yml at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/test_util.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__test_util.py.md",
+      "title": "llm-guard/tests/test_util.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/llm_guard_api/app",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__llm_guard_api__app.md",
+      "title": "llm-guard/llm_guard_api/app at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 97
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/llm_guard_api/config",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__llm_guard_api__config.md",
+      "title": "llm-guard/llm_guard_api/config at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/Dockerfile",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__Dockerfile.md",
+      "title": "llm-guard/llm_guard_api/Dockerfile at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/test_evaluate.py",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__test_evaluate.py.md",
+      "title": "llm-guard/tests/test_evaluate.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/Makefile",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__Makefile.md",
+      "title": "llm-guard/llm_guard_api/Makefile at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/README.md",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__README.md.md",
+      "title": "llm-guard/llm_guard_api/README.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/docker-compose.yml",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__docker-compose.yml.md",
+      "title": "llm-guard/llm_guard_api/docker-compose.yml at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/Dockerfile-cuda",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__Dockerfile-cuda.md",
+      "title": "llm-guard/llm_guard_api/Dockerfile-cuda at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/openapi.json",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__openapi.json.md",
+      "title": "llm-guard/llm_guard_api/openapi.json at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/pyproject.toml",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__pyproject.toml.md",
+      "title": "llm-guard/llm_guard_api/pyproject.toml at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/tutorials/optimization.md",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__tutorials__optimization.md.md",
+      "title": "llm-guard/docs/tutorials/optimization.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/api/client.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__api__client.md.md",
+      "title": "llm-guard/docs/api/client.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/entrypoint.sh",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__entrypoint.sh.md",
+      "title": "llm-guard/llm_guard_api/entrypoint.sh at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 81
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/api/overview.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__api__overview.md.md",
+      "title": "llm-guard/docs/api/overview.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/api/reference.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__api__reference.md.md",
+      "title": "llm-guard/docs/api/reference.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/assets/extra.css",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__assets__extra.css.md",
+      "title": "llm-guard/docs/assets/extra.css at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/assets/favicon.ico",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__assets__favicon.ico.md",
+      "title": "llm-guard/docs/assets/favicon.ico at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/api/deployment.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__api__deployment.md.md",
+      "title": "llm-guard/docs/api/deployment.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/assets/join-our-slack-community.png",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__assets__join-our-slack-community.png.md",
+      "title": "llm-guard/docs/assets/join-our-slack-community.png at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/assets/logo.png",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__assets__logo.png.md",
+      "title": "llm-guard/docs/assets/logo.png at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/assets/playground_screenshot.png",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__assets__playground_screenshot.png.md",
+      "title": "llm-guard/docs/assets/playground_screenshot.png at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/get_started/attacks.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__get_started__attacks.md.md",
+      "title": "llm-guard/docs/get_started/attacks.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 99
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/assets/flow.png",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__assets__flow.png.md",
+      "title": "llm-guard/docs/assets/flow.png at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/get_started/installation.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__get_started__installation.md.md",
+      "title": "llm-guard/docs/get_started/installation.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/get_started/playground.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__get_started__playground.md.md",
+      "title": "llm-guard/docs/get_started/playground.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/get_started/quickstart.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__get_started__quickstart.md.md",
+      "title": "llm-guard/docs/get_started/quickstart.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/customization/add_scanner.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__customization__add_scanner.md.md",
+      "title": "llm-guard/docs/customization/add_scanner.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/get_started/best_practices.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__get_started__best_practices.md.md",
+      "title": "llm-guard/docs/get_started/best_practices.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/ban_competitors.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__ban_competitors.md.md",
+      "title": "llm-guard/docs/input_scanners/ban_competitors.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/anonymize.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__anonymize.md.md",
+      "title": "llm-guard/docs/input_scanners/anonymize.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 88
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/ban_substrings.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__ban_substrings.md.md",
+      "title": "llm-guard/docs/input_scanners/ban_substrings.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/code.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__code.md.md",
+      "title": "llm-guard/docs/input_scanners/code.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/ban_topics.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__ban_topics.md.md",
+      "title": "llm-guard/docs/input_scanners/ban_topics.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/emotion_detection.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__emotion_detection.md.md",
+      "title": "llm-guard/docs/input_scanners/emotion_detection.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/gibberish.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__gibberish.md.md",
+      "title": "llm-guard/docs/input_scanners/gibberish.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/invisible_text.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__invisible_text.md.md",
+      "title": "llm-guard/docs/input_scanners/invisible_text.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/language.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__language.md.md",
+      "title": "llm-guard/docs/input_scanners/language.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/prompt_injection.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__prompt_injection.md.md",
+      "title": "llm-guard/docs/input_scanners/prompt_injection.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/regex.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__regex.md.md",
+      "title": "llm-guard/docs/input_scanners/regex.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/secrets.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__secrets.md.md",
+      "title": "llm-guard/docs/input_scanners/secrets.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/sentiment.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__sentiment.md.md",
+      "title": "llm-guard/docs/input_scanners/sentiment.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/token_limit.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__token_limit.md.md",
+      "title": "llm-guard/docs/input_scanners/token_limit.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/overrides/main.html",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__overrides__main.html.md",
+      "title": "llm-guard/docs/overrides/main.html at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/input_scanners/toxicity.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__input_scanners__toxicity.md.md",
+      "title": "llm-guard/docs/input_scanners/toxicity.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/docs/tutorials/attacks",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__docs__tutorials__attacks.md",
+      "title": "llm-guard/docs/tutorials/attacks at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/docs/tutorials/notebooks",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__docs__tutorials__notebooks.md",
+      "title": "llm-guard/docs/tutorials/notebooks at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 91
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/tutorials/openai.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__tutorials__openai.md.md",
+      "title": "llm-guard/docs/tutorials/openai.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/tutorials/rag.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__tutorials__rag.md.md",
+      "title": "llm-guard/docs/tutorials/rag.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/url_reachability.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__url_reachability.md.md",
+      "title": "llm-guard/docs/output_scanners/url_reachability.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/reading_time.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__reading_time.md.md",
+      "title": "llm-guard/docs/output_scanners/reading_time.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/tutorials/litellm.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__tutorials__litellm.md.md",
+      "title": "llm-guard/docs/tutorials/litellm.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/tutorials/notebooks/langchain_agents.ipynb",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__tutorials__notebooks__langchain_agents.ipynb.md",
+      "title": "llm-guard/docs/tutorials/notebooks/langchain_agents.ipynb at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/tutorials/notebooks/langchain_rag.ipynb",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__tutorials__notebooks__langchain_rag.ipynb.md",
+      "title": "llm-guard/docs/tutorials/notebooks/langchain_rag.ipynb at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/tutorials/attacks/invisible_prompt.ipynb",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__tutorials__attacks__invisible_prompt.ipynb.md",
+      "title": "llm-guard/docs/tutorials/attacks/invisible_prompt.ipynb at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/tutorials/notebooks/llama_index_rag.ipynb",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__tutorials__notebooks__llama_index_rag.ipynb.md",
+      "title": "llm-guard/docs/tutorials/notebooks/llama_index_rag.ipynb at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/examples/langchain_lcel.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__examples__langchain_lcel.py.md",
+      "title": "File not found \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 75
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/bias.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__bias.md.md",
+      "title": "llm-guard/docs/output_scanners/bias.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/sentiment.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__sentiment.md.md",
+      "title": "llm-guard/docs/output_scanners/sentiment.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/factual_consistency.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__factual_consistency.md.md",
+      "title": "llm-guard/docs/output_scanners/factual_consistency.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/ban_substrings.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__ban_substrings.md.md",
+      "title": "llm-guard/docs/output_scanners/ban_substrings.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/ban_topics.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__ban_topics.md.md",
+      "title": "llm-guard/docs/output_scanners/ban_topics.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/code.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__code.md.md",
+      "title": "llm-guard/docs/output_scanners/code.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/deanonymize.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__deanonymize.md.md",
+      "title": "llm-guard/docs/output_scanners/deanonymize.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/malicious_urls.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__malicious_urls.md.md",
+      "title": "llm-guard/docs/output_scanners/malicious_urls.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/regex.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__regex.md.md",
+      "title": "llm-guard/docs/output_scanners/regex.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/relevance.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__relevance.md.md",
+      "title": "llm-guard/docs/output_scanners/relevance.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/sensitive.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__sensitive.md.md",
+      "title": "llm-guard/docs/output_scanners/sensitive.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/toxicity.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__toxicity.md.md",
+      "title": "llm-guard/docs/output_scanners/toxicity.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/no_refusal.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__no_refusal.md.md",
+      "title": "llm-guard/docs/output_scanners/no_refusal.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/emotion_detection.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__emotion_detection.md.md",
+      "title": "llm-guard/docs/output_scanners/emotion_detection.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/gibberish.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__gibberish.md.md",
+      "title": "llm-guard/docs/output_scanners/gibberish.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/json.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__json.md.md",
+      "title": "llm-guard/docs/output_scanners/json.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/language.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__language.md.md",
+      "title": "llm-guard/docs/output_scanners/language.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/ban_competitors.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__ban_competitors.md.md",
+      "title": "llm-guard/docs/output_scanners/ban_competitors.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/__init__.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners____init__.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/__init__.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/ban_code.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__ban_code.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/ban_code.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/output_scanners/language_same.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__output_scanners__language_same.md.md",
+      "title": "llm-guard/docs/output_scanners/language_same.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/ban_substrings.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__ban_substrings.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/ban_substrings.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/ban_topics.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__ban_topics.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/ban_topics.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/base.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__base.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/base.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/bias.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__bias.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/bias.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/ban_competitors.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__ban_competitors.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/ban_competitors.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/deanonymize.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__deanonymize.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/deanonymize.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/emotion_detection.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__emotion_detection.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/emotion_detection.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/factual_consistency.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__factual_consistency.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/factual_consistency.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/code.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__code.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/code.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/json.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__json.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/json.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/language.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__language.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/language.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/language_same.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__language_same.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/language_same.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/gibberish.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__gibberish.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/gibberish.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/no_refusal.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__no_refusal.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/no_refusal.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/reading_time.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__reading_time.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/reading_time.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/regex.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__regex.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/regex.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/relevance.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__relevance.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/relevance.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/malicious_urls.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__malicious_urls.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/malicious_urls.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/sentiment.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__sentiment.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/sentiment.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/toxicity.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__toxicity.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/toxicity.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/url_reachabitlity.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__url_reachabitlity.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/url_reachabitlity.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/util.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__util.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/util.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 79
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/llm_guard/input_scanners/anonymize_helpers",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__llm_guard__input_scanners__anonymize_helpers.md",
+      "title": "llm-guard/llm_guard/input_scanners/anonymize_helpers at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 96
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/output_scanners/sensitive.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__output_scanners__sensitive.py.md",
+      "title": "llm-guard/llm_guard/output_scanners/sensitive.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/__init__.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners____init__.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/__init__.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/anonymize.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__anonymize.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/anonymize.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/ban_code.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__ban_code.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/ban_code.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/llm_guard/input_scanners/secrets_plugins",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__llm_guard__input_scanners__secrets_plugins.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 179
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/ban_competitors.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__ban_competitors.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/ban_competitors.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/ban_substrings.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__ban_substrings.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/ban_substrings.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/ban_topics.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__ban_topics.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/ban_topics.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/base.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__base.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/base.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/code.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__code.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/code.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/gibberish.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__gibberish.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/gibberish.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/emotion_detection.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__emotion_detection.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/emotion_detection.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/invisible_text.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__invisible_text.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/invisible_text.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/prompt_injection.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__prompt_injection.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/prompt_injection.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/regex.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__regex.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/regex.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/sentiment.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__sentiment.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/sentiment.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/language.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__language.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/language.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/toxicity.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__toxicity.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/toxicity.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/util.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__util.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/util.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.github/workflows/codeql.yml",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.github__workflows__codeql.yml.md",
+      "title": "llm-guard/.github/workflows/codeql.yml at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.github/workflows/docs.yml",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.github__workflows__docs.yml.md",
+      "title": "llm-guard/.github/workflows/docs.yml at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.github/workflows/lint.yml",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.github__workflows__lint.yml.md",
+      "title": "llm-guard/.github/workflows/lint.yml at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/token_limit.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__token_limit.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/token_limit.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.github/ISSUE_TEMPLATE/bug_report.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.github__ISSUE_TEMPLATE__bug_report.md.md",
+      "title": "llm-guard/.github/ISSUE_TEMPLATE/bug_report.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.github/ISSUE_TEMPLATE/feature-request.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.github__ISSUE_TEMPLATE__feature-request.md.md",
+      "title": "llm-guard/.github/ISSUE_TEMPLATE/feature-request.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.github/ISSUE_TEMPLATE/general-questions.md",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.github__ISSUE_TEMPLATE__general-questions.md.md",
+      "title": "llm-guard/.github/ISSUE_TEMPLATE/general-questions.md at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/__init__.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners____init__.py.md",
+      "title": "llm-guard/tests/input_scanners/__init__.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_anonymize.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_anonymize.py.md",
+      "title": "llm-guard/tests/input_scanners/test_anonymize.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/.github/workflows/test.yml",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__.github__workflows__test.yml.md",
+      "title": "llm-guard/.github/workflows/test.yml at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_ban_competitors.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_ban_competitors.py.md",
+      "title": "llm-guard/tests/input_scanners/test_ban_competitors.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_ban_substrings.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_ban_substrings.py.md",
+      "title": "llm-guard/tests/input_scanners/test_ban_substrings.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_ban_topics.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_ban_topics.py.md",
+      "title": "llm-guard/tests/input_scanners/test_ban_topics.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_code.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_code.py.md",
+      "title": "llm-guard/tests/input_scanners/test_code.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_ban_code.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_ban_code.py.md",
+      "title": "llm-guard/tests/input_scanners/test_ban_code.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_gibberish.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_gibberish.py.md",
+      "title": "llm-guard/tests/input_scanners/test_gibberish.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_invisible_text.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_invisible_text.py.md",
+      "title": "llm-guard/tests/input_scanners/test_invisible_text.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_language.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_language.py.md",
+      "title": "llm-guard/tests/input_scanners/test_language.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_prompt_injection.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_prompt_injection.py.md",
+      "title": "llm-guard/tests/input_scanners/test_prompt_injection.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_emotion_detection.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_emotion_detection.py.md",
+      "title": "llm-guard/tests/input_scanners/test_emotion_detection.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_secrets.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_secrets.py.md",
+      "title": "llm-guard/tests/input_scanners/test_secrets.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_sentiment.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_sentiment.py.md",
+      "title": "llm-guard/tests/input_scanners/test_sentiment.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_token_limit.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_token_limit.py.md",
+      "title": "llm-guard/tests/input_scanners/test_token_limit.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_toxicity.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_toxicity.py.md",
+      "title": "llm-guard/tests/input_scanners/test_toxicity.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/input_scanners/test_regex.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__input_scanners__test_regex.py.md",
+      "title": "llm-guard/tests/input_scanners/test_regex.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_ban_code.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_ban_code.py.md",
+      "title": "llm-guard/tests/output_scanners/test_ban_code.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_ban_competitors.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_ban_competitors.py.md",
+      "title": "llm-guard/tests/output_scanners/test_ban_competitors.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_ban_substrings.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_ban_substrings.py.md",
+      "title": "llm-guard/tests/output_scanners/test_ban_substrings.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/__init__.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners____init__.py.md",
+      "title": "llm-guard/tests/output_scanners/__init__.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_bias.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_bias.py.md",
+      "title": "llm-guard/tests/output_scanners/test_bias.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_code.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_code.py.md",
+      "title": "llm-guard/tests/output_scanners/test_code.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_deanonymize.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_deanonymize.py.md",
+      "title": "llm-guard/tests/output_scanners/test_deanonymize.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_emotion_detection.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_emotion_detection.py.md",
+      "title": "llm-guard/tests/output_scanners/test_emotion_detection.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_factual_consistency.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_factual_consistency.py.md",
+      "title": "llm-guard/tests/output_scanners/test_factual_consistency.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_ban_topics.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_ban_topics.py.md",
+      "title": "llm-guard/tests/output_scanners/test_ban_topics.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_json.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_json.py.md",
+      "title": "llm-guard/tests/output_scanners/test_json.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_language.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_language.py.md",
+      "title": "llm-guard/tests/output_scanners/test_language.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_language_same.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_language_same.py.md",
+      "title": "llm-guard/tests/output_scanners/test_language_same.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_malicious_urls.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_malicious_urls.py.md",
+      "title": "llm-guard/tests/output_scanners/test_malicious_urls.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_no_refusal.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_no_refusal.py.md",
+      "title": "llm-guard/tests/output_scanners/test_no_refusal.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_gibberish.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_gibberish.py.md",
+      "title": "llm-guard/tests/output_scanners/test_gibberish.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_regex.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_regex.py.md",
+      "title": "llm-guard/tests/output_scanners/test_regex.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_relevance.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_relevance.py.md",
+      "title": "llm-guard/tests/output_scanners/test_relevance.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_sensitive.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_sensitive.py.md",
+      "title": "llm-guard/tests/output_scanners/test_sensitive.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_reading_time.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_reading_time.py.md",
+      "title": "llm-guard/tests/output_scanners/test_reading_time.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_toxicity.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_toxicity.py.md",
+      "title": "llm-guard/tests/output_scanners/test_toxicity.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_url_reachability.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_url_reachability.py.md",
+      "title": "llm-guard/tests/output_scanners/test_url_reachability.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/app/__init__.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__app____init__.py.md",
+      "title": "llm-guard/llm_guard_api/app/__init__.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/tests/output_scanners/test_sentiment.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__tests__output_scanners__test_sentiment.py.md",
+      "title": "llm-guard/tests/output_scanners/test_sentiment.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/app/config.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__app__config.py.md",
+      "title": "llm-guard/llm_guard_api/app/config.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/app/app.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__app__app.py.md",
+      "title": "llm-guard/llm_guard_api/app/app.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/app/otel.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__app__otel.py.md",
+      "title": "llm-guard/llm_guard_api/app/otel.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/app/schemas.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__app__schemas.py.md",
+      "title": "llm-guard/llm_guard_api/app/schemas.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/app/scanner.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__app__scanner.py.md",
+      "title": "llm-guard/llm_guard_api/app/scanner.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/app/util.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__app__util.py.md",
+      "title": "llm-guard/llm_guard_api/app/util.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/app/version.py",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__app__version.py.md",
+      "title": "llm-guard/llm_guard_api/app/version.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 82
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard_api/config/scanners.yml",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard_api__config__scanners.yml.md",
+      "title": "llm-guard/llm_guard_api/config/scanners.yml at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/tutorials/notebooks/local_models.ipynb",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__tutorials__notebooks__local_models.ipynb.md",
+      "title": "llm-guard/docs/tutorials/notebooks/local_models.ipynb at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/resources/prompt_stop_substrings.json",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__resources__prompt_stop_substrings.json.md",
+      "title": "File not found \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 75
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/tutorials/notebooks/langchain.ipynb",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__tutorials__notebooks__langchain.ipynb.md",
+      "title": "llm-guard/docs/tutorials/notebooks/langchain.ipynb at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/docs/tutorials/notebooks/resumes.pdf",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__docs__tutorials__notebooks__resumes.pdf.md",
+      "title": "llm-guard/docs/tutorials/notebooks/resumes.pdf at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/resources/output_stop_substrings.json",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__resources__output_stop_substrings.json.md",
+      "title": "File not found \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 75
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/resources/sensisitive_patterns.json",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__resources__sensisitive_patterns.json.md",
+      "title": "File not found \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 75
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/anonymize_helpers/__init__.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__anonymize_helpers____init__.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/anonymize_helpers/__init__.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/anonymize_helpers/analyzer.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__anonymize_helpers__analyzer.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/anonymize_helpers/analyzer.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/anonymize_helpers/faker.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__anonymize_helpers__faker.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/anonymize_helpers/faker.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/anonymize_helpers/ner_mapping.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__anonymize_helpers__ner_mapping.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/anonymize_helpers/ner_mapping.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/tree/main/llm_guard/input_scanners/anonymize_helpers/predefined_recognizers",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__tree__main__llm_guard__input_scanners__anonymize_helpers__predefined_recognizers.md",
+      "title": "llm-guard/llm_guard/input_scanners/anonymize_helpers/predefined_recognizers at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 89
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/anonymize_helpers/transformers_recognizer.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__anonymize_helpers__transformers_recognizer.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/anonymize_helpers/transformers_recognizer.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/__init__.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins____init__.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/__init__.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 83
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/adafruit.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__adafruit.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/adafruit.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/adobe.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__adobe.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/adobe.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/age_secret_key.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__age_secret_key.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/age_secret_key.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/anonymize_helpers/regex_patterns.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__anonymize_helpers__regex_patterns.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/anonymize_helpers/regex_patterns.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/algolia_api_key.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__algolia_api_key.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/algolia_api_key.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/alibaba.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__alibaba.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/alibaba.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/asana.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__asana.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/asana.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/airtable_api_key.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__airtable_api_key.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/airtable_api_key.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/authress_access_key.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__authress_access_key.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/authress_access_key.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/beamer_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__beamer_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/beamer_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/bitbucket.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__bitbucket.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/bitbucket.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/bittrex.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__bittrex.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/bittrex.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/atlassian_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__atlassian_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/atlassian_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/codecov_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__codecov_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/codecov_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/coinbase_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__coinbase_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/coinbase_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/confluent.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__confluent.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/confluent.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/clojars_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__clojars_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/clojars_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/databricks_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__databricks_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/databricks_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/datadog_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__datadog_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/datadog_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/defined_networking_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__defined_networking_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/defined_networking_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/digitalocean.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__digitalocean.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/digitalocean.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/contentful_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__contentful_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/contentful_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/doppler_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__doppler_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/doppler_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/droneci_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__droneci_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/droneci_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/dropbox.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__dropbox.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/dropbox.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/duffel_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__duffel_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/duffel_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/discord.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__discord.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/discord.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/easypost.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__easypost.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/easypost.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/etsy_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__etsy_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/etsy_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/facebook_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__facebook_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/facebook_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/fastly_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__fastly_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/fastly_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/dynatrace_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__dynatrace_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/dynatrace_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/finnhub_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__finnhub_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/finnhub_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/finicity.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__finicity.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/finicity.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/flickr_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__flickr_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/flickr_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/frameio_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__frameio_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/frameio_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/flutterwave.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__flutterwave.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/flutterwave.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/freshbooks_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__freshbooks_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/freshbooks_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/github_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__github_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/github_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/gcp_api_key.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__gcp_api_key.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/gcp_api_key.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/gitlab.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__gitlab.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/gitlab.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/gocardless_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__gocardless_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/gocardless_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/gitter_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__gitter_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/gitter_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/grafana.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__grafana.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/grafana.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/heroku_api_key.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__heroku_api_key.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/heroku_api_key.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/hubspot_api_key.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__hubspot_api_key.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/hubspot_api_key.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/huggingface.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__huggingface.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/huggingface.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/intercom_api_key.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__intercom_api_key.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/intercom_api_key.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/jfrog.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__jfrog.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/jfrog.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/hashicorp_tf_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__hashicorp_tf_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/hashicorp_tf_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/kraken_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__kraken_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/kraken_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/kucoin.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__kucoin.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/kucoin.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/launchdarkly_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__launchdarkly_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/launchdarkly_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/linear.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__linear.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/linear.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/jwt.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__jwt.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/jwt.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/linkedin.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__linkedin.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/linkedin.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/mailgun.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__mailgun.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/mailgun.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/lob.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__lob.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/lob.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/mapbox_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__mapbox_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/mapbox_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/messagebird.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__messagebird.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/messagebird.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/microsoft_teams_webhook.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__microsoft_teams_webhook.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/microsoft_teams_webhook.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/netlify_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__netlify_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/netlify_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/new_relic.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__new_relic.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/new_relic.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 80
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/nytimes_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__nytimes_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/nytimes_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/mattermost_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__mattermost_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/mattermost_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/openai_api_key.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__openai_api_key.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/openai_api_key.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/planetscale.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__planetscale.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/planetscale.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/postman_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__postman_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/postman_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/prefect_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__prefect_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/prefect_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/pulumi_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__pulumi_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/pulumi_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/okta_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__okta_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/okta_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/rapidapi_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__rapidapi_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/rapidapi_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/readme_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__readme_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/readme_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/rubygems_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__rubygems_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/rubygems_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/scalingo_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__scalingo_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/scalingo_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/pypi_upload_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__pypi_upload_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/pypi_upload_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/sendgrid_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__sendgrid_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/sendgrid_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/sendinblue_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__sendinblue_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/sendinblue_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/sentry_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__sentry_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/sentry_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/shippo_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__shippo_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/shippo_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/sendbird.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__sendbird.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/sendbird.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/shopify.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__shopify.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/shopify.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/sidekiq.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__sidekiq.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/sidekiq.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/slack.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__slack.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/slack.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/snyk_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__snyk_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/snyk_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/squarespace_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__squarespace_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/squarespace_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/sumologic.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__sumologic.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/sumologic.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/telegram_bot_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__telegram_bot_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/telegram_bot_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/travisci_access_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__travisci_access_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/travisci_access_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/twitch_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__twitch_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/twitch_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/typeform_api_token.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__typeform_api_token.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/typeform_api_token.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/twitter.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__twitter.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/twitter.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/vault.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__vault.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/vault.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/yandex.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__yandex.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/yandex.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    },
+    {
+      "url": "https://github.com/protectai/llm-guard/blob/main/llm_guard/input_scanners/secrets_plugins/zendesk_secret_key.py",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/github.com__protectai__llm-guard__blob__main__llm_guard__input_scanners__secrets_plugins__zendesk_secret_key.py.md",
+      "title": "llm-guard/llm_guard/input_scanners/secrets_plugins/zendesk_secret_key.py at main \u00b7 protectai/llm-guard \u00b7 GitHub",
+      "error": null,
+      "discovered_internal_links": 84
+    }
+  ]
+}

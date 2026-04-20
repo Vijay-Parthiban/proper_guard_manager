@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { Link, useParams } from "react-router-dom"
-import { apiBaseUrl, apiGet, apiPost, apiPut } from "../api/client"
+import { apiDocsCurlBaseUrl, apiGet, apiPost, apiPut } from "../api/client"
 import { PROFILE_VALIDATE_ROUTE_KEYS } from "../constants/validate-routes"
 import { cloneEndpointFrameworkConfig, cloneEndpointFrameworkSelection } from "../lib/endpoint-framework-clone"
 import { PageHeader } from "../components/PageHeader"
@@ -109,7 +109,7 @@ export const EndpointDashboard = () => {
     if (!profile) {
       return null
     }
-    const base = apiBaseUrl.replace(/\/$/, "")
+    const base = apiDocsCurlBaseUrl.replace(/\/$/, "")
     const tok = profile?.endpoint_token ?? null
     const pid = profile.id
 
@@ -421,7 +421,7 @@ export const EndpointDashboard = () => {
 
           <p className="text-sm text-ink-muted leading-relaxed">
             Base URL:{" "}
-            <code className="font-mono text-xs text-ink">{apiBaseUrl.replace(/\/$/, "")}</code>. Paths are under{" "}
+            <code className="font-mono text-xs text-ink">{apiDocsCurlBaseUrl.replace(/\/$/, "")}</code>. Paths are under{" "}
             <code className="font-mono text-xs text-aegean">/validate/…</code>. See{" "}
             <code className="font-mono text-xs">/docs</code> on the API server for OpenAPI.
           </p>

@@ -6,9 +6,15 @@ alembic>=1.14.0
 pydantic-settings>=2.6.0
 httpx>=0.28.0
 python-multipart>=0.0.9
-# After install, add hub validators with: guardrails hub install hub://<org>/<validator>
-# so `import guardrails.hub` exposes e.g. ToxicLanguage, DetectPII (see https://hub.guardrailsai.com/).
+# Guardrails Hub validators used by the app (PyPI ``guardrails-grhub-*`` / ``tryolabs-grhub-*``).
+# See https://hub.guardrailsai.com/ — also installable via ``guardrails hub install hub://...``.
 guardrails-ai>=0.5.0
+guardrails-grhub-ban-list>=0.1.0
+guardrails-grhub-competitor-check>=0.0.2
+guardrails-grhub-detect-pii>=0.0.6
+guardrails-grhub-toxic-language>=0.0.2
+guardrails-grhub-valid-length>=0.0.0
+tryolabs-grhub-restricttotopic>=0.1.0
 openai>=1.40.0
 # LLM Guard scanners: HF/tiktoken locally; ONNX path needs optimum + onnxruntime (extra).
 # Install: pip install -r requirements.txt  (includes llm-guard[onnxruntime])
@@ -19,7 +25,6 @@ numpy>=2.0.0
 pytest>=8.0.0
 pytest-asyncio>=0.24.0
 aiosqlite>=0.20.0
-fuzzysearch>=0.7.3
 
 # Optional NeMo Guardrails SDK: install peer deps from requirements-nemo.txt, then nemoguardrails
 # (see docs/superpowers/specs/2026-04-06-nemo-sdk-composition-design.md for Windows annoy-mm steps).

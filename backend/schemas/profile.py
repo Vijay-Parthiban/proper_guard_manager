@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Any
+from typing import Any, Self
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -192,6 +192,36 @@ class ProfileConfig(BaseModel):
             else:
                 out["llm_guard"] = {}
         return out
+
+    @model_validator(mode="after")
+    def _llm_guard_default_scanners_when_enabled_but_empty(self) -> Self:
+        """Older profiles set ``llm_guard.enabled`` with no scanner rows, which skips all checks and breaks automation.
+
+        Fill with lightweight scanners (InvisibleText + TokenLimit on input; BanSubstrings with an empty list on output —
+        InvisibleText exists only under input scanners in llm-guard).
+        """
+        lg = self.llm_guard
+        if not lg.enabled:
+            return self
+        if any(s.enabled for s in lg.input_scanners) or any(s.enabled for s in lg.output_scanners):
+            return self
+        lim = max(64, min(int(lg.token_limit), 200_000))
+        new_lg = lg.model_copy(
+            update={
+                "input_scanners": [
+                    LlmGuardScannerItem(name="InvisibleText", enabled=True, params={}),
+                    LlmGuardScannerItem(
+                        name="TokenLimit",
+                        enabled=True,
+                        params={"limit": lim, "encoding_name": "cl100k_base"},
+                    ),
+                ],
+                "output_scanners": [
+                    LlmGuardScannerItem(name="BanSubstrings", enabled=True, params={"substrings": []}),
+                ],
+            },
+        )
+        return self.model_copy(update={"llm_guard": new_lg})
 
 
 class ProfileDelete(BaseModel):

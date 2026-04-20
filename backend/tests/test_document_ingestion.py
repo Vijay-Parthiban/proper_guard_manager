@@ -8,6 +8,7 @@ from core.endpoint_framework import (
 from providers.document_ingestion_check import check_document_bytes, merge_document_format_params_from_profile
 from schemas.profile import (
     EndpointFrameworkConfig,
+    EndpointFrameworkSelection,
     GuardrailsAIConfig,
     GuardrailsValidatorItem,
     LlmGuardConfig,
@@ -68,7 +69,7 @@ def test_narrow_document_ingestion_defaults() -> None:
     assert n.guardrails_ai.validators[0].params.get("max_bytes") == 5000
 
 
-def test_narrow_document_ingestion_no_llm_scanners_by_default() -> None:
+def test_narrow_document_ingestion_llm_scanners_match_profile_when_unrestricted() -> None:
     cfg = ProfileConfig(
         guardrails_ai=GuardrailsAIConfig(
             enabled=True,
@@ -79,6 +80,25 @@ def test_narrow_document_ingestion_no_llm_scanners_by_default() -> None:
             input_scanners=[LlmGuardScannerItem(name="PromptInjection", enabled=True, params={})],
         ),
         endpoint_framework=EndpointFrameworkConfig(),
+    )
+    sel = get_endpoint_selection(cfg, "document_ingestion")
+    n = narrow_for_document_ingestion(cfg, sel)
+    assert [s.name for s in n.llm_guard.input_scanners] == ["PromptInjection"]
+
+
+def test_narrow_document_ingestion_empty_llm_scanner_list_runs_none() -> None:
+    cfg = ProfileConfig(
+        guardrails_ai=GuardrailsAIConfig(
+            enabled=True,
+            validators=[GuardrailsValidatorItem(name="DocumentFormat", enabled=True, params={}, on_fail="block")],
+        ),
+        llm_guard=LlmGuardConfig(
+            enabled=True,
+            input_scanners=[LlmGuardScannerItem(name="PromptInjection", enabled=True, params={})],
+        ),
+        endpoint_framework=EndpointFrameworkConfig(
+            document_ingestion=EndpointFrameworkSelection(llm_guard_input_scanners=[]),
+        ),
     )
     sel = get_endpoint_selection(cfg, "document_ingestion")
     n = narrow_for_document_ingestion(cfg, sel)

@@ -126,6 +126,8 @@ export const EndpointFrameworkPage = () => {
     void load()
   }, [])
 
+  const modelOptions = useMemo(() => modelCatalog.map((m) => m.id), [modelCatalog])
+
   const selection = useMemo(() => {
     if (!endpointKey || !isProfileValidateRouteKey(endpointKey)) {
       return cloneEndpointFrameworkSelection(normalizeSelection(undefined))
@@ -202,7 +204,6 @@ export const EndpointFrameworkPage = () => {
     judge_model_id: null,
     llm_guard_model_id: null,
   }
-  const modelOptions = useMemo(() => modelCatalog.map((m) => m.id), [modelCatalog])
 
   return (
     <div className="space-y-10 max-w-5xl pb-28 md:pb-8">

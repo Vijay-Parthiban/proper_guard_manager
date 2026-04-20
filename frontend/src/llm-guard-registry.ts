@@ -122,7 +122,7 @@ export const LLM_GUARD_INPUT_SCANNERS: LlmScannerMeta[] = [
     name: "BanCompetitors",
     title: "Ban competitors",
     description:
-      "Detect organization names (NER) and block if they match your list. Matching is case-insensitive (Infosys = INFOSYS).",
+      "NER org entities vs your list (exact token match). The API adds case variants from your entries. The model must surface the brand as an organization (e.g. Microsoft works; odd spellings may not).",
     fields: [
       { kind: "strings", key: "competitors", label: "Competitor / brand names" },
       { kind: "number", key: "threshold", label: "Threshold", min: 0, max: 1, step: 0.01 },
@@ -208,8 +208,11 @@ export const LLM_GUARD_INPUT_SCANNERS: LlmScannerMeta[] = [
   {
     name: "Anonymize",
     title: "Anonymize",
-    description: "Redact PII into placeholders; uses an in-memory vault per request.",
+    description:
+      "Redact PII into placeholders (Presidio-based). Matches llm-guard Anonymize: vault is injected server-side. Optional hidden_names / allowed_names per official docs.",
     fields: [
+      { kind: "strings", key: "hidden_names", label: "Hidden names (redact these literals)", hint: "Optional" },
+      { kind: "strings", key: "allowed_names", label: "Allowed names (never redact)", hint: "Optional" },
       { kind: "strings", key: "entity_types", label: "Entity types (optional)" },
       { kind: "string", key: "preamble", label: "Preamble prefix", placeholder: "" },
       { kind: "boolean", key: "use_faker", label: "Use faker values" },
@@ -275,7 +278,7 @@ export const LLM_GUARD_OUTPUT_SCANNERS: LlmScannerMeta[] = [
     name: "BanCompetitors",
     title: "Ban competitors",
     description:
-      "Detect organization names in model output. Matching is case-insensitive (Infosys = INFOSYS).",
+      "NER org entities in the model reply vs your list; the API adds case variants. Short or ambiguous phrases may not yield an org hit.",
     fields: [
       { kind: "strings", key: "competitors", label: "Competitor / brand names" },
       { kind: "number", key: "threshold", label: "Threshold", min: 0, max: 1, step: 0.01 },
@@ -415,7 +418,8 @@ export const LLM_GUARD_OUTPUT_SCANNERS: LlmScannerMeta[] = [
   {
     name: "Sensitive",
     title: "Sensitive",
-    description: "Detect sensitive entities in output.",
+    description:
+      "PII/sensitive entities in model output (same family as Anonymize). Advanced: regex_patterns / recognizer_conf are supported in Python but not exposed here—use custom profiles or code if needed.",
     fields: [
       { kind: "strings", key: "entity_types", label: "Entity types (optional)" },
       { kind: "boolean", key: "redact", label: "Redact" },
@@ -435,8 +439,15 @@ export const LLM_GUARD_OUTPUT_SCANNERS: LlmScannerMeta[] = [
   {
     name: "URLReachability",
     title: "URL reachability",
-    description: "HTTP check URLs found in output (network I/O).",
+    description:
+      "Extract URLs from output and GET each one; pass if status is in success_status_codes (default 200/201/202 if omitted). See llm-guard URLReachability.",
     fields: [
+      {
+        kind: "strings",
+        key: "success_status_codes",
+        label: "HTTP status codes treated as success",
+        hint: "e.g. 200, 201, 301 (integers as strings)",
+      },
       { kind: "number", key: "timeout", label: "Timeout (seconds)", min: 1, max: 120, step: 1 },
     ],
   },
@@ -486,6 +497,13 @@ export const defaultParamsForScanner = (name: string, stage: "input" | "output")
   if (name === "Sentiment" && typeof out.threshold === "number") {
     out.threshold = stage === "input" ? -0.3 : -0.1
   }
+  if (
+    name === "URLReachability" &&
+    Array.isArray(out.success_status_codes) &&
+    out.success_status_codes.length === 0
+  ) {
+    delete out.success_status_codes
+  }
   return out
 }
 
@@ -494,3 +512,8 @@ export const makeScannerItem = (name: string, stage: "input" | "output"): LlmGua
   enabled: true,
   params: defaultParamsForScanner(name, stage),
 })
+
+/** Scanner class names from the packaged llm-guard (must match ``providers/llm_guard_scanner_catalog.py``). */
+export const LLM_GUARD_INPUT_SCANNER_NAMES: readonly string[] = LLM_GUARD_INPUT_SCANNERS.map((s) => s.name)
+
+export const LLM_GUARD_OUTPUT_SCANNER_NAMES: readonly string[] = LLM_GUARD_OUTPUT_SCANNERS.map((s) => s.name)

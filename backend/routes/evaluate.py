@@ -5,6 +5,7 @@ from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
 from sqlalchemy import select
 
 from deps import SessionDep, get_profile_by_id
+from evaluation.route_policy import evaluation_routes_for_job
 from evaluation.runner import run_evaluation_job
 from models.evaluation import EvaluationJob, EvaluationReport
 from schemas.evaluation import EvaluateJobStatus, EvaluateRunRequest, EvaluationReportRead
@@ -26,10 +27,18 @@ async def start_eval(
     if p.status != "published":
         raise HTTPException(status_code=400, detail="Profile must be published to evaluate")
 
+    try:
+        resolved_routes = evaluation_routes_for_job(body.stage, body.routes)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+
     job = EvaluationJob(
         profile_id=body.profile_id,
         stage=body.stage,
         dataset_split=body.dataset_split,
+        dataset_name=body.dataset_name,
+        max_samples=body.max_samples,
+        evaluation_routes=list(resolved_routes),
         category_filters=body.category_filters,
         status="pending",
         error_message=None,
@@ -69,8 +78,10 @@ async def get_report(profile_id: UUID, stage: str, session: SessionDep) -> Evalu
         stage=rep.stage,
         profile_version=rep.profile_version,
         dataset_split=rep.dataset_split,
+        dataset_name=rep.dataset_name,
         metrics=rep.metrics,
         per_category=rep.per_category,
+        per_endpoint=rep.per_endpoint,
         latency_ms=rep.latency_ms,
         confusion_matrix=rep.confusion_matrix,
         created_at=rep.created_at,

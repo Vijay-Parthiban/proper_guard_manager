@@ -41,7 +41,7 @@ const templates: Record<string, () => GuardrailsValidatorItem> = {
   ToxicLanguage: () => ({
     name: "ToxicLanguage",
     enabled: true,
-    params: { threshold: 0.5, validation_method: "full_text" },
+    params: { threshold: 0.5, validation_method: "sentence" },
     on_fail: "block",
   }),
   CompetitorCheck: () => ({
@@ -49,15 +49,13 @@ const templates: Record<string, () => GuardrailsValidatorItem> = {
     enabled: true,
     params: {
       competitors: [] as string[],
-      substring_match: true,
-      use_llm_judge: false,
     },
     on_fail: "block",
   }),
   RestrictToTopic: () => ({
     name: "RestrictToTopic",
     enabled: true,
-    params: { topics: [] as string[] },
+    params: { topics: [] as string[], disable_classifier: true, disable_llm: false },
     on_fail: "block",
   }),
   NoRefusal: () => ({

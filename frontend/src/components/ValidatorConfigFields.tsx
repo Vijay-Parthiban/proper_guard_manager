@@ -115,20 +115,20 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
 
   if (v.name === "ToxicLanguage") {
     const thr = typeof v.params.threshold === "number" ? v.params.threshold : 0.5
-    const method = typeof v.params.validation_method === "string" ? v.params.validation_method : "full_text"
+    const method = typeof v.params.validation_method === "string" ? v.params.validation_method : "sentence"
     return (
       <div className="space-y-2 pl-6 border-l border-line">
         <p className="text-xs text-ink-muted">
-          Uses your judge model; scores above the threshold fail (see hub{" "}
+          Hub Detoxify classifier (local inference, no LiteLLM). See{" "}
           <a
             className="text-aegean hover:underline"
-            href="https://github.com/guardrails-ai/guardrails/blob/main/docs/src/examples/toxic_language.ipynb"
+            href="https://hub.guardrailsai.com/validator/guardrails/toxic_language"
             target="_blank"
             rel="noreferrer"
           >
             ToxicLanguage
           </a>
-          ).
+          .
         </p>
         <label className="block text-xs text-ink-muted">
           Toxicity threshold (0–1)
@@ -149,8 +149,9 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
             onChange={(e) => onParamsChange({ validation_method: e.target.value })}
             className="mt-1 w-full max-w-xs rounded border border-line bg-surface-0 px-2 py-1"
           >
-            <option value="full_text">full_text (single pass)</option>
-            <option value="sentence">sentence (hint for judge)</option>
+            <option value="full">full (entire text if toxic)</option>
+            <option value="sentence">sentence (strip toxic sentences)</option>
+            <option value="full_text">full_text (alias → full)</option>
           </select>
         </label>
       </div>
@@ -158,21 +159,19 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
   }
 
   if (v.name === "CompetitorCheck") {
-    const subMatch = v.params.substring_match !== false
-    const useLlm = v.params.use_llm_judge === true
     return (
       <div className="space-y-2 pl-6 border-l border-line">
         <p className="text-xs text-ink-muted">
-          Flags mentions of competitor brands (hub{" "}
+          Hub{" "}
           <a
             className="text-aegean hover:underline"
-            href="https://github.com/guardrails-ai/guardrails"
+            href="https://hub.guardrailsai.com/validator/guardrails/competitor_check"
             target="_blank"
             rel="noreferrer"
           >
             CompetitorCheck
-          </a>
-          ). Substring matching is case-insensitive and runs first; enable the LLM for indirect mentions only.
+          </a>{" "}
+          (NLTK-based). Pass competitor names to block; optional on_fail fix removes offending sentences per hub docs.
         </p>
         <TagChipInput
           label="Competitor names"
@@ -181,29 +180,28 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
           placeholder="e.g. Contoso — press Enter"
           hint="Enter adds each competitor as a chip. × removes. Paste a comma-separated list to add several at once."
         />
-        <label className="flex items-center gap-2 text-xs text-ink-muted">
-          <input
-            type="checkbox"
-            checked={subMatch}
-            onChange={(e) => onParamsChange({ substring_match: e.target.checked })}
-          />
-          Case-insensitive substring match (recommended)
-        </label>
-        <label className="flex items-center gap-2 text-xs text-ink-muted">
-          <input
-            type="checkbox"
-            checked={useLlm}
-            onChange={(e) => onParamsChange({ use_llm_judge: e.target.checked })}
-          />
-          Also run LLM judge when substring does not match (slower, catches indirect references)
-        </label>
       </div>
     )
   }
 
   if (v.name === "RestrictToTopic") {
+    const disableClassifier = v.params.disable_classifier !== false
+    const disableLlm = v.params.disable_llm === true
     return (
       <div className="space-y-2 pl-6 border-l border-line">
+        <p className="text-xs text-ink-muted">
+          Hub{" "}
+          <a
+            className="text-aegean hover:underline"
+            href="https://hub.guardrailsai.com/validator/tryolabs/restricttotopic"
+            target="_blank"
+            rel="noreferrer"
+          >
+            RestrictToTopic
+          </a>
+          . This app wires the LLM leg to your LiteLLM models (main or judge). Default: zero-shot classifier off, LLM
+          on (see hub docs for ensemble vs LLM-only).
+        </p>
         <TagChipInput
           label="Permitted topics"
           items={normalizeToStringArray(v.params.topics)}
@@ -211,6 +209,22 @@ export const ValidatorConfigFields = ({ v, onParamsChange }: ValidatorConfigFiel
           placeholder="Type a topic, press Enter"
           hint="Enter adds each permitted topic as a chip. × removes. Paste comma- or newline-separated topics to add many at once."
         />
+        <label className="flex items-center gap-2 text-xs text-ink-muted">
+          <input
+            type="checkbox"
+            checked={disableClassifier}
+            onChange={(e) => onParamsChange({ disable_classifier: e.target.checked })}
+          />
+          Disable zero-shot classifier (recommended: use LiteLLM only)
+        </label>
+        <label className="flex items-center gap-2 text-xs text-ink-muted">
+          <input
+            type="checkbox"
+            checked={disableLlm}
+            onChange={(e) => onParamsChange({ disable_llm: e.target.checked })}
+          />
+          Disable LLM leg (requires classifier unless you also allow invalid_topics-only mode in hub)
+        </label>
       </div>
     )
   }

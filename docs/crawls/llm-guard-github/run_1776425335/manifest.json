@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "mode": "local_bfs",
+  "target": {
+    "name": "llm-guard",
+    "entry_url": "https://github.com/protectai/llm-guard",
+    "output_dir": "C:\\Users\\2782234\\CursorProjects\\proper-guardrails-manager\\docs\\crawls\\llm-guard-github",
+    "max_depth": 4,
+    "max_pages": 800,
+    "same_domain_only": true,
+    "include_patterns": [
+      "github\\.com/protectai/llm-guard$",
+      "github\\.com/protectai/llm-guard/blob/",
+      "github\\.com/protectai/llm-guard/tree/"
+    ],
+    "exclude_patterns": [
+      "/issues",
+      "/pulls?",
+      "/commit(s)?/",
+      "/actions",
+      "/releases",
+      "/tags",
+      "/contributors",
+      "/graphs",
+      "/network",
+      "/security",
+      "/branches",
+      "/watchers",
+      "/stargazers",
+      "/forks",
+      "/sponsors",
+      "/compare",
+      "/search"
+    ],
+    "politeness_delay_sec": 0.5,
+    "max_concurrent": 2,
+    "timeout_sec": 60
+  },
+  "run_dir": "C:\\Users\\2782234\\CursorProjects\\proper-guardrails-manager\\docs\\crawls\\llm-guard-github\\run_1776425335",
+  "started_from": "https://github.com/protectai/llm-guard",
+  "totals": {
+    "pages_ok": 0,
+    "pages_failed": 1,
+    "pages_total": 1
+  },
+  "pages": [
+    {
+      "url": "https://github.com/protectai/llm-guard",
+      "depth": 0,
+      "ok": false,
+      "file": null,
+      "title": null,
+      "error": "'dict' object has no attribute 'strip'",
+      "discovered_internal_links": 0
+    }
+  ]
+}

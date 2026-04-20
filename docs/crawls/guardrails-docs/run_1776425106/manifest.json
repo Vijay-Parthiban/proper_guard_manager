@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "mode": "local_bfs",
+  "target": {
+    "name": "guardrails",
+    "entry_url": "https://guardrailsai.com/guardrails/docs",
+    "output_dir": "C:\\Users\\2782234\\CursorProjects\\proper-guardrails-manager\\docs\\crawls\\guardrails-docs",
+    "max_depth": 5,
+    "max_pages": 1500,
+    "same_domain_only": true,
+    "include_patterns": [
+      "guardrailsai\\.com/guardrails/docs",
+      "guardrailsai\\.com/guardrails/hub",
+      "guardrailsai\\.com/guardrails/validators",
+      "guardrailsai\\.com/guardrails/integrations",
+      "guardrailsai\\.com/guardrails/api",
+      "guardrailsai\\.com/guardrails/concepts"
+    ],
+    "exclude_patterns": [
+      "/blog",
+      "/pricing",
+      "/careers",
+      "/privacy",
+      "/terms",
+      "/press",
+      "/community",
+      "/events"
+    ],
+    "politeness_delay_sec": 0.75,
+    "max_concurrent": 2,
+    "timeout_sec": 60
+  },
+  "run_dir": "C:\\Users\\2782234\\CursorProjects\\proper-guardrails-manager\\docs\\crawls\\guardrails-docs\\run_1776425106",
+  "started_from": "https://guardrailsai.com/guardrails/docs",
+  "totals": {
+    "pages_ok": 0,
+    "pages_failed": 1,
+    "pages_total": 1
+  },
+  "pages": [
+    {
+      "url": "https://guardrailsai.com/guardrails/docs",
+      "depth": 0,
+      "ok": false,
+      "file": null,
+      "title": null,
+      "error": "'charmap' codec can't encode character '\\u2193' in position 1: character maps to <undefined>",
+      "discovered_internal_links": 0
+    }
+  ]
+}

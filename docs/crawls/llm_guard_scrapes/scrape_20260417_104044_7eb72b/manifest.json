@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "run_id": "scrape_20260417_104044_7eb72b",
+  "entry": "https://protectai.github.io/llm-guard/",
+  "mode": "scrape",
+  "started_at": "2026-04-17T10:40:44.352890+00:00",
+  "finished_at": "2026-04-17T10:41:10.418374+00:00",
+  "pages": [
+    {
+      "url": "https://protectai.github.io/llm-guard/",
+      "status": "ok",
+      "path": "C:\\Users\\2782234\\CursorProjects\\proper-guardrails-manager\\docs\\crawls\\llm_guard_scrapes\\scrape_20260417_104044_7eb72b\\pages\\protectai.github.io_llm-guard.md",
+      "content_bytes": 9974,
+      "error": null,
+      "duration_ms": 0
+    }
+  ],
+  "totals": {
+    "pages_ok": 1,
+    "pages_failed": 0,
+    "bytes_written": 9974
+  },
+  "config": {
+    "url": "https://protectai.github.io/llm-guard/",
+    "crawler": {},
+    "browser": {},
+    "script": null,
+    "timeout_sec": 60,
+    "output_dir": "C:\\Users\\2782234\\CursorProjects\\proper-guardrails-manager\\docs\\crawls\\llm_guard_scrapes"
+  }
+}

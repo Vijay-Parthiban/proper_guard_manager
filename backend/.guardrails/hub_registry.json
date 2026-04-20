@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "validators": {
+    "guardrails/valid_length": {
+      "import_path": "guardrails_grhub_valid_length",
+      "exports": [
+        "ValidLength"
+      ],
+      "installed_at": "2026-04-16T12:39:39.630440+00:00",
+      "package_name": "guardrails-grhub-valid-length"
+    },
+    "tryolabs/restricttotopic": {
+      "import_path": "tryolabs_grhub_restricttotopic",
+      "exports": [
+        "RestrictToTopic"
+      ],
+      "installed_at": "2026-04-16T12:40:13.651278+00:00",
+      "package_name": "tryolabs-grhub-restricttotopic"
+    }
+  }
+}

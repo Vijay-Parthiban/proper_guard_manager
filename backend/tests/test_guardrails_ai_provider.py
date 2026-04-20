@@ -1,5 +1,6 @@
-"""Async tests for GuardrailsAIProvider (LLM validators mocked)."""
+"""Async tests for GuardrailsAIProvider (hub execution mocked)."""
 
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -24,8 +25,23 @@ def _ctx(
     )
 
 
+def _fake_outcome(
+    *,
+    passed: bool,
+    sanitized: str | None = None,
+    detail: str = "",
+) -> SimpleNamespace:
+    summary = SimpleNamespace(failure_reason=detail) if detail else SimpleNamespace(failure_reason=None)
+    return SimpleNamespace(
+        error=None,
+        validation_passed=passed,
+        validated_output=sanitized,
+        validation_summaries=[summary] if detail or not passed else [],
+    )
+
+
 @pytest.mark.asyncio
-async def test_toxic_language_threshold_overrides_pass_true() -> None:
+async def test_toxic_language_threshold_in_outcome_marks_blocked() -> None:
     v = GuardrailsValidatorItem(
         name="ToxicLanguage",
         enabled=True,
@@ -34,18 +50,18 @@ async def test_toxic_language_threshold_overrides_pass_true() -> None:
     )
     ctx = _ctx([v])
     prov = GuardrailsAIProvider(LiteLLMClient())
+    fake = _fake_outcome(passed=False, detail="toxic")
     with patch(
-        "providers.guardrails_ai_provider._try_instantiate_hub_validator",
-        return_value=None,
-    ), patch("providers.guardrails_ai_provider.llm_json_judge", new_callable=AsyncMock) as judge:
-        judge.return_value = {"pass": True, "score": 0.9, "detail": "edge"}
+        "providers.guardrails_ai_provider.build_guardrails_validator_instance",
+        return_value=(object(), None),
+    ), patch("providers.guardrails_ai_provider._run_hub_guard", new_callable=AsyncMock, return_value=fake):
         r = await prov.run_validators(ctx, "hello", stage="input")
         assert r.allowed is False
         assert r.violations[0].validator == "ToxicLanguage"
 
 
 @pytest.mark.asyncio
-async def test_detect_pii_fix_with_redacted_text() -> None:
+async def test_detect_pii_fix_with_sanitized_output() -> None:
     v = GuardrailsValidatorItem(
         name="DetectPII",
         enabled=True,
@@ -54,49 +70,51 @@ async def test_detect_pii_fix_with_redacted_text() -> None:
     )
     ctx = _ctx([v])
     prov = GuardrailsAIProvider(LiteLLMClient())
+    fake = _fake_outcome(passed=False, sanitized="redacted <EMAIL>", detail="email")
     with patch(
-        "providers.guardrails_ai_provider._try_instantiate_hub_validator",
-        return_value=None,
-    ), patch("providers.guardrails_ai_provider.llm_json_judge", new_callable=AsyncMock) as judge:
-        judge.return_value = {
-            "pass": False,
-            "score": 1.0,
-            "detail": "email",
-            "redacted_text": "contact <EMAIL_ADDRESS>",
-        }
+        "providers.guardrails_ai_provider.build_guardrails_validator_instance",
+        return_value=(object(), None),
+    ), patch("providers.guardrails_ai_provider._run_hub_guard", new_callable=AsyncMock, return_value=fake):
         r = await prov.run_validators(ctx, "email me@test.com", stage="input")
         assert r.allowed is True
         assert r.action == "fix"
-        assert r.sanitized_text == "contact <EMAIL_ADDRESS>"
+        assert r.sanitized_text == "redacted <EMAIL>"
 
 
 @pytest.mark.asyncio
-async def test_competitor_check_substring_blocks_without_llm() -> None:
+async def test_competitor_check_hub_failure_blocks() -> None:
     v = GuardrailsValidatorItem(
         name="CompetitorCheck",
         enabled=True,
-        params={"competitors": ["RivalCo"], "substring_match": True, "use_llm_judge": False},
+        params={"competitors": ["RivalCo"]},
         on_fail="block",
     )
     ctx = _ctx([v])
     prov = GuardrailsAIProvider(LiteLLMClient())
-    r = await prov.run_validators(ctx, "We beat RivalCo on price", stage="input")
-    assert r.allowed is False
-    assert r.violations[0].validator == "CompetitorCheck"
-
-
-@pytest.mark.asyncio
-async def test_competitor_llm_runs_when_substring_passes_and_judge_enabled() -> None:
-    v = GuardrailsValidatorItem(
-        name="CompetitorCheck",
-        enabled=True,
-        params={"competitors": ["RivalCo"], "substring_match": True, "use_llm_judge": True},
-        on_fail="block",
-    )
-    ctx = _ctx([v])
-    prov = GuardrailsAIProvider(LiteLLMClient())
-    with patch("providers.guardrails_ai_provider.llm_json_judge", new_callable=AsyncMock) as judge:
-        judge.return_value = {"pass": False, "score": 0.9, "detail": "indirect reference"}
-        r = await prov.run_validators(ctx, "That other big tech firm", stage="input")
+    fake = _fake_outcome(passed=False, detail="Found competitor")
+    with patch(
+        "providers.guardrails_ai_provider.build_guardrails_validator_instance",
+        return_value=(object(), None),
+    ), patch("providers.guardrails_ai_provider._run_hub_guard", new_callable=AsyncMock, return_value=fake):
+        r = await prov.run_validators(ctx, "We beat RivalCo on price", stage="input")
         assert r.allowed is False
-        judge.assert_awaited()
+        assert r.violations[0].validator == "CompetitorCheck"
+
+
+@pytest.mark.asyncio
+async def test_competitor_check_passes_when_hub_passes() -> None:
+    v = GuardrailsValidatorItem(
+        name="CompetitorCheck",
+        enabled=True,
+        params={"competitors": ["RivalCo"]},
+        on_fail="block",
+    )
+    ctx = _ctx([v])
+    prov = GuardrailsAIProvider(LiteLLMClient())
+    fake = _fake_outcome(passed=True)
+    with patch(
+        "providers.guardrails_ai_provider.build_guardrails_validator_instance",
+        return_value=(object(), None),
+    ), patch("providers.guardrails_ai_provider._run_hub_guard", new_callable=AsyncMock, return_value=fake):
+        r = await prov.run_validators(ctx, "That other big tech firm", stage="input")
+        assert r.allowed is True

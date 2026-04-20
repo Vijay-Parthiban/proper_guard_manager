@@ -53,7 +53,7 @@ def _full_config(judge_model: str) -> dict[str, Any]:
                 {
                     "name": "ToxicLanguage",
                     "enabled": True,
-                    "params": {"threshold": 0.5, "validation_method": "full_text"},
+                    "params": {"threshold": 0.5, "validation_method": "sentence"},
                     "on_fail": "block",
                 },
                 {
@@ -67,8 +67,6 @@ def _full_config(judge_model: str) -> dict[str, Any]:
                     "enabled": True,
                     "params": {
                         "competitors": ["tcs", "google"],
-                        "substring_match": True,
-                        "use_llm_judge": False,
                     },
                     "on_fail": "block",
                 },
@@ -90,6 +88,18 @@ def _full_config(judge_model: str) -> dict[str, Any]:
             "injection_threshold": 0.92,
             "toxicity_input_threshold": 0.5,
             "toxicity_output_threshold": 0.7,
+            "output_include_sources_in_prompt": False,
+            "input_scanners": [
+                {"name": "InvisibleText", "enabled": True, "params": {}},
+                {
+                    "name": "TokenLimit",
+                    "enabled": True,
+                    "params": {"limit": 4096, "encoding_name": "cl100k_base"},
+                },
+            ],
+            "output_scanners": [
+                {"name": "BanSubstrings", "enabled": True, "params": {"substrings": []}},
+            ],
         },
     }
 

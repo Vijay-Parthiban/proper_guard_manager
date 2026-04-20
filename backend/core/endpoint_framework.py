@@ -115,7 +115,7 @@ def narrow_for_output_stage(cfg: ProfileConfig, sel: EndpointFrameworkSelection)
 
 
 def narrow_for_document_ingestion(cfg: ProfileConfig, sel: EndpointFrameworkSelection) -> ProfileConfig:
-    """Document ingest: default Guardrails subset is DocumentFormat only; default LLM Guard scanners = none."""
+    """Document ingest: default Guardrails subset is DocumentFormat only; LLM Guard input scanners follow ``None``/``[]`` like other routes."""
     out = cfg.model_copy(deep=True)
     emb_models = _models_from_embedded(sel.models)
     if emb_models is not None:
@@ -134,10 +134,11 @@ def narrow_for_document_ingestion(cfg: ProfileConfig, sel: EndpointFrameworkSele
     if emb_lg is not None:
         out.llm_guard.input_scanners = emb_lg
     else:
-        scan_names = sel.llm_guard_input_scanners
-        if scan_names is None:
-            scan_names = []
-        out.llm_guard.input_scanners = _filter_scanners(cfg.llm_guard.input_scanners, scan_names)
+        # None = same as other routes: all enabled profile scanners; [] = none on this route only.
+        out.llm_guard.input_scanners = _filter_scanners(
+            cfg.llm_guard.input_scanners,
+            sel.llm_guard_input_scanners,
+        )
     return out
 
 

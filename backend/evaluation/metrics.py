@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from typing import Any
 
+import numpy as np
+
 
 @dataclass
 class BinaryMetrics:
@@ -35,14 +37,12 @@ def compute_binary_metrics(
 def latency_percentiles(latencies_ms: list[float]) -> dict[str, float]:
     if not latencies_ms:
         return {"p50": 0.0, "p90": 0.0, "p95": 0.0}
-    s = sorted(latencies_ms)
-    n = len(s)
-
-    def pct(p: float) -> float:
-        idx = min(n - 1, max(0, int(p * n) - 1))
-        return s[idx]
-
-    return {"p50": pct(0.5), "p90": pct(0.9), "p95": pct(0.95)}
+    a = np.asarray(latencies_ms, dtype=float)
+    return {
+        "p50": float(np.percentile(a, 50)),
+        "p90": float(np.percentile(a, 90)),
+        "p95": float(np.percentile(a, 95)),
+    }
 
 
 def confusion_matrix_counts(y_true: list[bool], y_pred: list[bool]) -> dict[str, Any]:

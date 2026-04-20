@@ -115,3 +115,15 @@ def check_document_base64_payload(
     except Exception as exc:  # noqa: BLE001
         return False, f"Invalid base64 document body: {exc!s}"
     return check_document_bytes(filename, mime_type, raw, params)
+
+
+def decode_document_base64_payload(content_base64: str) -> bytes:
+    """Decode validated base64 body (call after format checks pass)."""
+    return base64.b64decode(content_base64, validate=True)
+
+
+def text_for_llm_guard_document_scan(raw: bytes) -> str:
+    """Turn document bytes into a string for ``scan_prompt`` (UTF-8 with replacement)."""
+    if not raw:
+        return ""
+    return raw.decode("utf-8", errors="replace")

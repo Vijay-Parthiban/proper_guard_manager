@@ -13,7 +13,13 @@ from schemas.profile import (
     ModelSelection,
     ProfileConfig,
 )
-from core.endpoint_framework import get_endpoint_selection, narrow_for_input_stages, narrow_for_output_stage
+from core.endpoint_framework import (
+    get_endpoint_selection,
+    narrow_for_context_endpoint,
+    narrow_for_input_stages,
+    narrow_for_output_stage,
+)
+from profile_templates.full_stack import build_full_stack_profile_config
 
 
 def _sample_profile() -> ProfileConfig:
@@ -57,6 +63,17 @@ def test_narrow_input_default_all() -> None:
     n = narrow_for_input_stages(cfg, sel)
     assert len(n.guardrails_ai.validators) == 2
     assert len(n.llm_guard.input_scanners) == 2
+
+
+def test_full_route_context_narrowing_matches_standalone_context() -> None:
+    """Regression: /validate/full context step must not fall back to legacy context-only Guardrails."""
+    cfg = build_full_stack_profile_config(main_model_id="gpt-4o-mini")
+    sel_ctx = get_endpoint_selection(cfg, "context")
+    sel_full = get_endpoint_selection(cfg, "full")
+    n_ctx = narrow_for_context_endpoint(cfg, sel_ctx)
+    n_full = narrow_for_context_endpoint(cfg, sel_full)
+    assert [v.name for v in n_ctx.guardrails_ai.validators] == [v.name for v in n_full.guardrails_ai.validators]
+    assert [s.name for s in n_ctx.llm_guard.input_scanners] == [s.name for s in n_full.llm_guard.input_scanners]
 
 
 def test_narrow_output_stage() -> None:

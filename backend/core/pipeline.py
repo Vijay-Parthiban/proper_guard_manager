@@ -17,7 +17,9 @@ from providers.guardrails_ai_provider import GuardrailsAIProvider
 from providers.llm_guard_provider import LlmGuardProvider
 from providers.document_ingestion_check import (
     check_document_base64_payload,
+    decode_document_base64_payload,
     merge_document_format_params_from_profile,
+    text_for_llm_guard_document_scan,
 )
 from providers.llm_guard_scanner_build import needs_shared_vault
 from schemas.profile import ProfileConfig
@@ -100,6 +102,7 @@ class ValidationPipeline:
         sanitized: str | None = None
         combined_trace: list[ExecutionCheck] = []
 
+        combined_ok = True
         if cfg_run.guardrails_ai.enabled:
             gr = await self._gr.run_validators(ctx, text, stage="input")
             violations.extend(gr.violations)
@@ -107,6 +110,7 @@ class ValidationPipeline:
             combined_trace.extend(gr.execution_trace or [])
             if gr.sanitized_text:
                 sanitized = gr.sanitized_text
+            combined_ok = combined_ok and gr.allowed
             if not gr.allowed and cfg_run.short_circuit:
                 return build_validation_response(
                     allowed=False,
@@ -131,11 +135,15 @@ class ValidationPipeline:
                 )
             )
 
+        text_for_llm = sanitized if sanitized is not None else text
         if cfg_run.llm_guard.enabled and cfg_run.llm_guard.run_on_input:
-            lr = await self._lg.check_text(ctx, text, "input")
+            lr = await self._lg.check_text(ctx, text_for_llm, "input")
             violations.extend(lr.violations)
             scores = merge_scores(scores, lr.scores.model_dump(exclude_none=True))
             combined_trace.extend(lr.execution_trace or [])
+            if lr.sanitized_text:
+                sanitized = lr.sanitized_text
+            combined_ok = combined_ok and lr.allowed
             if not lr.allowed and cfg_run.short_circuit:
                 return build_validation_response(
                     allowed=False,
@@ -161,8 +169,8 @@ class ValidationPipeline:
             )
 
         return build_validation_response(
-            allowed=True,
-            action="pass",
+            allowed=combined_ok,
+            action="pass" if combined_ok else "block",
             sanitized_text=sanitized,
             violations=violations,
             scores=scores,
@@ -228,10 +236,47 @@ class ValidationPipeline:
                 execution_trace=combined_trace,
             )
 
+        raw_doc = decode_document_base64_payload(body.content_base64)
+        scan_text = text_for_llm_guard_document_scan(raw_doc)
+        ctx = _ctx_from_profile(narrow)
+        combined_ok = True
+        sanitized: str | None = None
+        if narrow.llm_guard.enabled and narrow.llm_guard.run_on_input:
+            lr = await self._lg.check_text(ctx, scan_text, "document_ingestion")
+            violations.extend(lr.violations)
+            scores = merge_scores(scores, lr.scores.model_dump(exclude_none=True))
+            combined_trace.extend(lr.execution_trace or [])
+            if lr.sanitized_text is not None:
+                sanitized = lr.sanitized_text
+            combined_ok = combined_ok and lr.allowed
+            if not lr.allowed and narrow.short_circuit:
+                return build_validation_response(
+                    allowed=False,
+                    action="block",
+                    sanitized_text=sanitized,
+                    violations=violations,
+                    scores=scores,
+                    profile_id=profile.id,
+                    profile_version=profile.version,
+                    stage="document_ingestion",
+                    trace_id=trace_id,
+                    start=start,
+                    execution_trace=combined_trace,
+                )
+        else:
+            combined_trace.append(
+                ExecutionCheck(
+                    layer="llm_guard",
+                    step="document_ingestion",
+                    outcome="skipped",
+                    detail="disabled or run_on_input is false",
+                )
+            )
+
         return build_validation_response(
-            allowed=True,
-            action="pass",
-            sanitized_text=None,
+            allowed=combined_ok,
+            action="pass" if combined_ok else "block",
+            sanitized_text=sanitized,
             violations=violations,
             scores=scores,
             profile_id=profile.id,
@@ -349,6 +394,7 @@ class ValidationPipeline:
         combined_trace: list[ExecutionCheck] = []
         sanitized: str | None = None
 
+        combined_ok = True
         if cfg_run.guardrails_ai.enabled:
             gr = await self._gr.run_validators(ctx, context_text, stage="context")
             violations.extend(gr.violations)
@@ -356,6 +402,7 @@ class ValidationPipeline:
             combined_trace.extend(gr.execution_trace or [])
             if gr.sanitized_text:
                 sanitized = gr.sanitized_text
+            combined_ok = combined_ok and gr.allowed
             if not gr.allowed and cfg_run.short_circuit:
                 return build_validation_response(
                     allowed=False,
@@ -380,11 +427,15 @@ class ValidationPipeline:
                 )
             )
 
+        ctx_for_llm = sanitized if sanitized is not None else context_text
         if cfg_run.llm_guard.enabled and cfg_run.llm_guard.run_on_input:
-            lr = await self._lg.check_text(ctx, context_text, "input")
+            lr = await self._lg.check_text(ctx, ctx_for_llm, "context")
             violations.extend(lr.violations)
             scores = merge_scores(scores, lr.scores.model_dump(exclude_none=True))
             combined_trace.extend(lr.execution_trace or [])
+            if lr.sanitized_text:
+                sanitized = lr.sanitized_text
+            combined_ok = combined_ok and lr.allowed
             if not lr.allowed and cfg_run.short_circuit:
                 return build_validation_response(
                     allowed=False,
@@ -410,8 +461,8 @@ class ValidationPipeline:
             )
 
         return build_validation_response(
-            allowed=True,
-            action="pass",
+            allowed=combined_ok,
+            action="pass" if combined_ok else "block",
             sanitized_text=sanitized,
             violations=violations,
             scores=scores,
@@ -444,6 +495,8 @@ class ValidationPipeline:
         scores = empty_scores()
         sanitized: str | None = None
         combined_trace: list[ExecutionCheck] = []
+        combined_ok = True
+        text_for_guardrails = llm_response
 
         if cfg_run.llm_guard.enabled and cfg_run.llm_guard.run_on_output:
             lr = await self._lg.check_text(
@@ -456,6 +509,10 @@ class ValidationPipeline:
             violations.extend(lr.violations)
             scores = merge_scores(scores, lr.scores.model_dump(exclude_none=True))
             combined_trace.extend(lr.execution_trace or [])
+            if lr.sanitized_text is not None:
+                sanitized = lr.sanitized_text
+                text_for_guardrails = lr.sanitized_text
+            combined_ok = combined_ok and lr.allowed
             if not lr.allowed and cfg_run.short_circuit:
                 return build_validation_response(
                     allowed=False,
@@ -481,12 +538,13 @@ class ValidationPipeline:
             )
 
         if cfg_run.guardrails_ai.enabled:
-            gr = await self._gr.run_validators(ctx, llm_response, stage="output")
+            gr = await self._gr.run_validators(ctx, text_for_guardrails, stage="output")
             violations.extend(gr.violations)
             scores = merge_scores(scores, gr.scores.model_dump(exclude_none=True))
             combined_trace.extend(gr.execution_trace or [])
             if gr.sanitized_text:
                 sanitized = gr.sanitized_text
+            combined_ok = combined_ok and gr.allowed
             if not gr.allowed and cfg_run.short_circuit:
                 return build_validation_response(
                     allowed=False,
@@ -512,8 +570,8 @@ class ValidationPipeline:
             )
 
         return build_validation_response(
-            allowed=True,
-            action="pass",
+            allowed=combined_ok,
+            action="pass" if combined_ok else "block",
             sanitized_text=sanitized,
             violations=violations,
             scores=scores,

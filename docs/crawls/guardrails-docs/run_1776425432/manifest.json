@@ -1,0 +1,492 @@
+{
+  "schema_version": "1.0",
+  "mode": "local_bfs",
+  "target": {
+    "name": "guardrails",
+    "entry_url": "https://guardrailsai.com/guardrails/docs",
+    "output_dir": "C:\\Users\\2782234\\CursorProjects\\proper-guardrails-manager\\docs\\crawls\\guardrails-docs",
+    "max_depth": 5,
+    "max_pages": 1500,
+    "same_domain_only": true,
+    "include_patterns": [
+      "guardrailsai\\.com/guardrails/docs",
+      "guardrailsai\\.com/guardrails/hub",
+      "guardrailsai\\.com/guardrails/validators",
+      "guardrailsai\\.com/guardrails/integrations",
+      "guardrailsai\\.com/guardrails/api",
+      "guardrailsai\\.com/guardrails/concepts"
+    ],
+    "exclude_patterns": [
+      "/blog",
+      "/pricing",
+      "/careers",
+      "/privacy",
+      "/terms",
+      "/press",
+      "/community",
+      "/events"
+    ],
+    "politeness_delay_sec": 0.75,
+    "max_concurrent": 2,
+    "timeout_sec": 60
+  },
+  "run_dir": "C:\\Users\\2782234\\CursorProjects\\proper-guardrails-manager\\docs\\crawls\\guardrails-docs\\run_1776425432",
+  "started_from": "https://guardrailsai.com/guardrails/docs",
+  "totals": {
+    "pages_ok": 50,
+    "pages_failed": 0,
+    "pages_total": 50
+  },
+  "pages": [
+    {
+      "url": "https://guardrailsai.com/guardrails/docs",
+      "depth": 0,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs.md",
+      "title": "Introduction - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 2
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/quickstart/guardrails_server",
+      "depth": 1,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__quickstart__guardrails_server.md",
+      "title": "Guardrails Server - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 8
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/remote_validation_inference",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__remote_validation_inference.md",
+      "title": "Remote Validation Inference - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 8
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/getting_started/quickstart",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__getting_started__quickstart.md",
+      "title": "In-Application - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 4
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/guard",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__guard.md",
+      "title": "The Guard - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 2
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/concepts/streaming/streaming",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__concepts__streaming__streaming.md",
+      "title": "Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 7
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/deploying",
+      "depth": 2,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__deploying.md",
+      "title": "Deploying Guardrails - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 5
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/how-to-guides/custom_validators",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__how-to-guides__custom_validators.md",
+      "title": "Custom validators - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 3
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/streaming/streaming",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__streaming__streaming.md",
+      "title": "Streaming - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 21
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/why-use-guardrails",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__why-use-guardrails.md",
+      "title": "Why use Guardrails AI? - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 7
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/concepts/error_remediation",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__concepts__error_remediation.md",
+      "title": "Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 7
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/how-to-guides/hosting_validator_models",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__how-to-guides__hosting_validator_models.md",
+      "title": "Host remote validator models - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 5
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/concepts/remote_validation_inference",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__concepts__remote_validation_inference.md",
+      "title": "Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 7
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/how-to-guides/continuous_integration_continuous_deployment",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__how-to-guides__continuous_integration_continuous_deployment.md",
+      "title": "Continuous integration and deployment - AWS - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 6
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/performance",
+      "depth": 3,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__performance.md",
+      "title": "Performance - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 7
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/validators",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__validators.md",
+      "title": "Validators - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 24
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/how-to-guides/generate_structured_data",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__how-to-guides__generate_structured_data.md",
+      "title": "Generate structured data - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 3
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/how-to-guides/use_on_fail_actions",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__how-to-guides__use_on_fail_actions.md",
+      "title": "Use on_fail actions - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 3
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/how-to-guides/use-on-fail-actions",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__how-to-guides__use-on-fail-actions.md",
+      "title": "Page Not Found",
+      "error": null,
+      "discovered_internal_links": 0
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/integrations/langchain",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__integrations__langchain.md",
+      "title": "LangChain - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 1
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/how-to-guides/using_llms",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__how-to-guides__using_llms.md",
+      "title": "Use supported LLMs - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 1
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/api_reference_markdown/actions",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__api_reference_markdown__actions.md",
+      "title": "Actions - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 1
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/hub",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__hub.md",
+      "title": "Guardrails Hub - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 21
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/validator_on_fail_actions",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__validator_on_fail_actions.md",
+      "title": "Validator OnFail Actions - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 3
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/streaming/async_streaming",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__streaming__async_streaming.md",
+      "title": "Async stream-validate LLM responses - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 3
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/streaming/streaming_structured_data",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__streaming__streaming_structured_data.md",
+      "title": "Streaming Structured Data - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 2
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/streaming/streaming_fixes",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__streaming__streaming_fixes.md",
+      "title": "Handling Fix Results for Streaming in Guardrails - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 2
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/concurrency",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__concurrency.md",
+      "title": "Concurrency - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 4
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/logs",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__logs.md",
+      "title": "Logs and History - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 3
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/telemetry",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__telemetry.md",
+      "title": "Telemetry - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 3
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/error_remediation",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__error_remediation.md",
+      "title": "Error and Remediation - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 2
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/concepts/streaming/async_streaming",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__concepts__streaming__async_streaming.md",
+      "title": "Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 7
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/contributing",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__contributing.md",
+      "title": "Contributing - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 2
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/concepts/remote-validation-inference",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__concepts__remote-validation-inference.md",
+      "title": "Page Not Found",
+      "error": null,
+      "discovered_internal_links": 0
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/how-to-guides/hosting_with_docker",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__how-to-guides__hosting_with_docker.md",
+      "title": "Hosting Guardrails with Docker - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 5
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/getting-started/guardrails-server",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__getting-started__guardrails-server.md",
+      "title": "Page Not Found",
+      "error": null,
+      "discovered_internal_links": 0
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/how-to-guides/llm-api-wrappers",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__how-to-guides__llm-api-wrappers.md",
+      "title": "Use Guardrails with any LLM - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 1
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/sample_apps/chatbot",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__sample_apps__chatbot.md",
+      "title": "Chatbot - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 2
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/concepts/telemetry",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__concepts__telemetry.md",
+      "title": "Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 7
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/concepts/deploying",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__concepts__deploying.md",
+      "title": "Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 7
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/how-to-guides/host-remote-validator-models",
+      "depth": 4,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__how-to-guides__host-remote-validator-models.md",
+      "title": "Page Not Found",
+      "error": null,
+      "discovered_internal_links": 0
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/concepts/validator_on_fail_actions",
+      "depth": 5,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__concepts__validator_on_fail_actions.md",
+      "title": "Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 8
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/how-to-guides/enable_streaming",
+      "depth": 5,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__how-to-guides__enable_streaming.md",
+      "title": "Stream validated output - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 6
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/integrations/llamaindex",
+      "depth": 5,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__integrations__llamaindex.md",
+      "title": "LlamaIndex - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 17
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/api_reference_markdown/history_and_logs",
+      "depth": 5,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__api_reference_markdown__history_and_logs.md",
+      "title": "Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 8
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/api_reference_markdown/errors",
+      "depth": 5,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__api_reference_markdown__errors.md",
+      "title": "Errors - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 2
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/faqs",
+      "depth": 5,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__faqs.md",
+      "title": "FAQs - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 7
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/how-to-guides/using-llms",
+      "depth": 5,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__how-to-guides__using-llms.md",
+      "title": "Use supported LLMs - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 0
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/integrations/telemetry/grafana",
+      "depth": 5,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__integrations__telemetry__grafana.md",
+      "title": "Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 8
+    },
+    {
+      "url": "https://guardrailsai.com/guardrails/docs/sample_apps/summarizer",
+      "depth": 5,
+      "ok": true,
+      "file": "pages/guardrailsai.com__guardrails__docs__sample_apps__summarizer.md",
+      "title": "Summarizer - Guardrails AI",
+      "error": null,
+      "discovered_internal_links": 15
+    }
+  ]
+}

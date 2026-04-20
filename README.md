@@ -60,12 +60,12 @@ uvicorn main:app --reload --host 0.0.0.0 --port 8000
 
 ```bash
 cd frontend
-copy ..\.env.example .env   # set VITE_API_BASE_URL=http://localhost:8000
+copy ..\.env.example .env   # optional: set VITE_API_BASE_URL only if you want cross-origin API calls in dev
 npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open the URL Vite prints (often `http://localhost:5173`; the next free port is used if 5173 is busy). With the default **empty** `VITE_API_BASE_URL`, API requests go through **Vite’s proxy** to `http://127.0.0.1:8000`, so you do not need matching CORS origins for your dev port.
 
 ## Tests
 

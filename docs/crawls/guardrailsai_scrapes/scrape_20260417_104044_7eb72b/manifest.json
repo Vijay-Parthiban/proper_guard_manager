@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "run_id": "scrape_20260417_104044_7eb72b",
+  "entry": "https://www.guardrailsai.com/docs",
+  "mode": "scrape",
+  "started_at": "2026-04-17T10:40:44.153954+00:00",
+  "finished_at": "2026-04-17T10:41:10.830924+00:00",
+  "pages": [
+    {
+      "url": "https://www.guardrailsai.com/docs",
+      "status": "ok",
+      "path": "C:\\Users\\2782234\\CursorProjects\\proper-guardrails-manager\\docs\\crawls\\guardrailsai_scrapes\\scrape_20260417_104044_7eb72b\\pages\\www.guardrailsai.com_docs.md",
+      "content_bytes": 2840,
+      "error": null,
+      "duration_ms": 0
+    }
+  ],
+  "totals": {
+    "pages_ok": 1,
+    "pages_failed": 0,
+    "bytes_written": 2840
+  },
+  "config": {
+    "url": "https://www.guardrailsai.com/docs",
+    "crawler": {},
+    "browser": {},
+    "script": null,
+    "timeout_sec": 60,
+    "output_dir": "C:\\Users\\2782234\\CursorProjects\\proper-guardrails-manager\\docs\\crawls\\guardrailsai_scrapes"
+  }
+}

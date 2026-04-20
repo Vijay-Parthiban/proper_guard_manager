@@ -1,17 +1,24 @@
 /**
- * Empty string in .env (`VITE_API_BASE_URL=`) is not nullish, so `??` would leave base ""
- * and produce relative URLs → browser calls the Vite dev server (405 on DELETE).
+ * - Non-empty ``VITE_API_BASE_URL``: call that origin (cross-origin in dev → backend CORS must allow the UI origin).
+ * - Dev + unset/empty: same-origin relative paths → Vite ``server.proxy`` forwards to FastAPI (no CORS).
+ * - Production build + unset: fall back to localhost (override via env for real deploys).
  */
 const apiBase = (() => {
   const raw = import.meta.env.VITE_API_BASE_URL
   if (typeof raw === "string" && raw.trim() !== "") {
     return raw.trim().replace(/\/$/, "")
   }
+  if (import.meta.env.DEV) {
+    return ""
+  }
   return "http://localhost:8000"
 })()
 
-/** Resolved backend origin (always absolute) for display and fetch helpers. */
+/** Base URL used by ``fetch`` (empty in dev = same-origin + Vite proxy). */
 export const apiBaseUrl = apiBase
+
+/** Shown in curl snippets and operator docs when ``apiBaseUrl`` is empty (dev proxy). */
+export const apiDocsCurlBaseUrl = apiBase !== "" ? apiBase : "http://127.0.0.1:8000"
 
 export const apiUrl = (path: string) => `${apiBase}${path.startsWith("/") ? path : `/${path}`}`
 
@@ -21,6 +28,23 @@ export const apiGet = async <T>(path: string, init?: RequestInit): Promise<T> =>
     cache: "no-store",
     headers: { Accept: "application/json", ...init?.headers },
   })
+  if (!r.ok) {
+    const t = await r.text()
+    throw new Error(t || r.statusText)
+  }
+  return r.json() as Promise<T>
+}
+
+/** GET that returns ``null`` on 404 (no resource yet). Other errors still throw. */
+export const apiGetOptional = async <T>(path: string, init?: RequestInit): Promise<T | null> => {
+  const r = await fetch(apiUrl(path), {
+    ...init,
+    cache: "no-store",
+    headers: { Accept: "application/json", ...init?.headers },
+  })
+  if (r.status === 404) {
+    return null
+  }
   if (!r.ok) {
     const t = await r.text()
     throw new Error(t || r.statusText)
