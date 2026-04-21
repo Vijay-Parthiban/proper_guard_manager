@@ -60,7 +60,10 @@ class LlmGuardConfig(BaseModel):
     enabled: bool = False
     run_on_input: bool = True
     run_on_output: bool = True
-    fail_fast: bool = True
+    fail_fast: bool = Field(
+        default=False,
+        description="Passed to llm_guard.scan_prompt / scan_output (library default is False).",
+    )
     token_limit: int = Field(4096, ge=64, le=200_000)
     injection_threshold: float = Field(0.92, ge=0.0, le=1.0)
     toxicity_input_threshold: float = Field(0.5, ge=0.0, le=1.0)
@@ -80,19 +83,9 @@ class LlmGuardConfig(BaseModel):
             return data
         out = dict(data)
         if "input_scanners" not in out:
-            inj = float(out.get("injection_threshold", 0.92))
-            tox_in = float(out.get("toxicity_input_threshold", 0.5))
-            limit = int(out.get("token_limit", 4096))
-            out["input_scanners"] = [
-                {"name": "PromptInjection", "enabled": True, "params": {"threshold": inj}},
-                {"name": "Toxicity", "enabled": True, "params": {"threshold": tox_in}},
-                {"name": "TokenLimit", "enabled": True, "params": {"limit": limit}},
-            ]
+            out["input_scanners"] = []
         if "output_scanners" not in out:
-            tox_out = float(out.get("toxicity_output_threshold", 0.7))
-            out["output_scanners"] = [
-                {"name": "Toxicity", "enabled": True, "params": {"threshold": tox_out}},
-            ]
+            out["output_scanners"] = []
         return out
 
 
@@ -102,7 +95,7 @@ def _migrate_llama_guard_dict(lg: dict[str, Any]) -> dict[str, Any]:
         "enabled": bool(lg.get("enabled", False)),
         "run_on_input": bool(lg.get("run_on_input", True)),
         "run_on_output": bool(lg.get("run_on_output", True)),
-        "fail_fast": True,
+        "fail_fast": bool(lg.get("fail_fast", False)),
         "token_limit": 4096,
         "injection_threshold": 0.92,
         "toxicity_input_threshold": 0.5,

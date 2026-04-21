@@ -6,15 +6,6 @@ from config import get_settings
 from litellm_model_allowlist import provider_label_for_model
 
 
-def _allowed_model_id(model_id: str, extra_aliases: frozenset[str]) -> bool:
-    mid = model_id.lower()
-    if mid.startswith("groq/") or mid.startswith("nvidia_nim/"):
-        return True
-    if model_id in extra_aliases:
-        return True
-    return False
-
-
 class LiteLLMClient:
     def __init__(self) -> None:
         self._settings = get_settings()
@@ -32,12 +23,9 @@ class LiteLLMClient:
 
     async def list_filtered_models(self) -> list[dict[str, Any]]:
         data = await self.fetch_models_raw()
-        extra = self._settings.litellm_extra_allowed_ids_set
         out: list[dict[str, Any]] = []
         for item in data.get("data", []):
             mid = item.get("id", "")
-            if not _allowed_model_id(mid, extra):
-                continue
             provider = provider_label_for_model(mid)
             out.append(
                 {

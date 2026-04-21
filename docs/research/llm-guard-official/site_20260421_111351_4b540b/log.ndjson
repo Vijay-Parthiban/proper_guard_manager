@@ -1,0 +1,800 @@
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/", "depth": 0, "ts": 1776770033.3564515}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/", "bytes": 9977, "links": 80, "ts": 1776770036.4120638}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/internal", "depth": 1, "ts": 1776770036.7421138}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/internal", "bytes": 5912, "links": 68, "ts": 1776770039.199251}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/external", "depth": 1, "ts": 1776770039.523915}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/external", "bytes": 5912, "links": 68, "ts": 1776770061.7941797}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/#llm-guard-the-security-toolkit-for-llm-interactions", "depth": 1, "ts": 1776770062.1123226}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/#llm-guard-the-security-toolkit-for-llm-interactions", "bytes": 9977, "links": 80, "ts": 1776770064.5086966}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/assets/logo.png", "depth": 1, "ts": 1776770064.8236628}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/assets/logo.png", "bytes": 59, "links": 3, "ts": 1776770088.5317087}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/", "depth": 1, "ts": 1776770088.8459618}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/", "bytes": 9722, "links": 77, "ts": 1776770090.6518202}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/", "depth": 1, "ts": 1776770091.0127854}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/", "bytes": 13681, "links": 87, "ts": 1776770093.9248617}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/", "depth": 1, "ts": 1776770094.2374854}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/", "bytes": 10447, "links": 76, "ts": 1776770095.9328582}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/overview/", "depth": 1, "ts": 1776770096.256742}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/overview/", "bytes": 10627, "links": 82, "ts": 1776770098.3876576}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/", "depth": 1, "ts": 1776770098.7583716}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/", "bytes": 37154, "links": 223, "ts": 1776770122.5027497}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/customization/add_scanner/", "depth": 1, "ts": 1776770123.0360548}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/customization/add_scanner/", "bytes": 8552, "links": 72, "ts": 1776770124.9249017}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/#what-is-llm-guard", "depth": 1, "ts": 1776770125.2523992}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/#what-is-llm-guard", "bytes": 9974, "links": 80, "ts": 1776770148.5550115}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/#installation", "depth": 1, "ts": 1776770148.88096}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/#installation", "bytes": 9977, "links": 80, "ts": 1776770150.449898}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/#getting-started", "depth": 1, "ts": 1776770150.7721326}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/#getting-started", "bytes": 9974, "links": 80, "ts": 1776770152.623991}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/#community-contributing-docs-support", "depth": 1, "ts": 1776770153.0067084}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/#community-contributing-docs-support", "bytes": 9977, "links": 80, "ts": 1776770154.9184937}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/installation/", "depth": 1, "ts": 1776770155.2437172}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/installation/", "bytes": 7981, "links": 73, "ts": 1776770157.0217566}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/quickstart/", "depth": 1, "ts": 1776770157.3518355}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/quickstart/", "bytes": 8823, "links": 71, "ts": 1776770159.5520215}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/playground/", "depth": 1, "ts": 1776770159.876978}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/playground/", "bytes": 6888, "links": 70, "ts": 1776770161.8307247}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/attacks/", "depth": 1, "ts": 1776770162.2245786}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/attacks/", "bytes": 10196, "links": 75, "ts": 1776770164.3727105}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/", "depth": 1, "ts": 1776770164.6834319}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/", "bytes": 9680, "links": 75, "ts": 1776770166.5047603}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/local_models/", "depth": 1, "ts": 1776770166.8218093}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/local_models/", "bytes": 21521, "links": 73, "ts": 1776770168.958009}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/openai/", "depth": 1, "ts": 1776770169.2876725}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/openai/", "bytes": 7805, "links": 73, "ts": 1776770171.2059376}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/", "depth": 1, "ts": 1776770171.5221355}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/", "bytes": 11967, "links": 85, "ts": 1776770175.11577}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain/", "depth": 1, "ts": 1776770175.4438114}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain/", "bytes": 33477, "links": 75, "ts": 1776770177.6898835}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/rag/", "depth": 1, "ts": 1776770177.9988468}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/rag/", "bytes": 7974, "links": 71, "ts": 1776770179.5770316}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_rag/", "depth": 1, "ts": 1776770179.9043198}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_rag/", "bytes": 17846, "links": 71, "ts": 1776770203.0691905}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/llama_index_rag/", "depth": 1, "ts": 1776770203.3901906}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/llama_index_rag/", "bytes": 115215, "links": 76, "ts": 1776770205.5734277}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_agents/", "depth": 1, "ts": 1776770205.910794}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_agents/", "bytes": 25709, "links": 71, "ts": 1776770207.5472794}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/attacks/invisible_prompt/", "depth": 1, "ts": 1776770207.8683171}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/attacks/invisible_prompt/", "bytes": 11356, "links": 71, "ts": 1776770209.6190355}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/", "depth": 1, "ts": 1776770209.9388554}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/", "bytes": 8541, "links": 76, "ts": 1776770211.5981846}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/", "depth": 1, "ts": 1776770211.9063506}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/", "bytes": 10450, "links": 76, "ts": 1776770234.5770245}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/", "depth": 1, "ts": 1776770234.8993025}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/", "bytes": 9289, "links": 74, "ts": 1776770236.2625425}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/", "depth": 1, "ts": 1776770236.5745747}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/", "bytes": 9965, "links": 78, "ts": 1776770238.4133434}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/code/", "depth": 1, "ts": 1776770238.733563}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/code/", "bytes": 9832, "links": 75, "ts": 1776770240.0549922}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/", "depth": 1, "ts": 1776770240.3720787}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/", "bytes": 9582, "links": 75, "ts": 1776770241.7576284}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/", "depth": 1, "ts": 1776770242.082305}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/", "bytes": 9353, "links": 75, "ts": 1776770243.7081695}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/language/", "depth": 1, "ts": 1776770244.0184634}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/language/", "bytes": 10160, "links": 76, "ts": 1776770266.701106}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/prompt_injection/", "depth": 1, "ts": 1776770267.0198927}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/prompt_injection/", "bytes": 11444, "links": 76, "ts": 1776770268.4751198}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/regex/", "depth": 1, "ts": 1776770268.7904458}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/regex/", "bytes": 8674, "links": 72, "ts": 1776770270.3664355}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/secrets/", "depth": 1, "ts": 1776770270.6863644}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/secrets/", "bytes": 9535, "links": 76, "ts": 1776770272.3064117}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/sentiment/", "depth": 1, "ts": 1776770272.643658}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/sentiment/", "bytes": 9008, "links": 74, "ts": 1776770274.2819645}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/token_limit/", "depth": 1, "ts": 1776770274.6114638}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/token_limit/", "bytes": 9317, "links": 77, "ts": 1776770276.089801}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/toxicity/", "depth": 1, "ts": 1776770276.4102187}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/toxicity/", "bytes": 10015, "links": 75, "ts": 1776770277.8572013}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_substrings/", "depth": 1, "ts": 1776770278.1750093}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_substrings/", "bytes": 10419, "links": 78, "ts": 1776770279.632101}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_topics/", "depth": 1, "ts": 1776770279.9419718}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_topics/", "bytes": 9798, "links": 78, "ts": 1776770281.6371484}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/bias/", "depth": 1, "ts": 1776770281.9473007}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/bias/", "bytes": 9505, "links": 75, "ts": 1776770283.568939}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/code/", "depth": 1, "ts": 1776770283.8868616}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/code/", "bytes": 9647, "links": 76, "ts": 1776770285.156395}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/deanonymize/", "depth": 1, "ts": 1776770285.4714656}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/deanonymize/", "bytes": 8238, "links": 71, "ts": 1776770287.1365156}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/json/", "depth": 1, "ts": 1776770287.4621592}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/json/", "bytes": 8654, "links": 74, "ts": 1776770288.9150715}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/language/", "depth": 1, "ts": 1776770289.2348926}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/language/", "bytes": 9592, "links": 75, "ts": 1776770290.7128794}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/language_same/", "depth": 1, "ts": 1776770291.0225525}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/language_same/", "bytes": 9713, "links": 75, "ts": 1776770292.8896694}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/malicious_urls/", "depth": 1, "ts": 1776770293.2170005}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/malicious_urls/", "bytes": 9495, "links": 75, "ts": 1776770294.7940705}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/no_refusal/", "depth": 1, "ts": 1776770295.1163697}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/no_refusal/", "bytes": 9969, "links": 75, "ts": 1776770296.6896677}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/reading_time/", "depth": 1, "ts": 1776770297.0087693}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/reading_time/", "bytes": 8621, "links": 73, "ts": 1776770298.4304416}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/factual_consistency/", "depth": 1, "ts": 1776770298.7478647}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/factual_consistency/", "bytes": 9852, "links": 75, "ts": 1776770321.415005}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/gibberish/", "depth": 1, "ts": 1776770321.7467086}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/gibberish/", "bytes": 9062, "links": 75, "ts": 1776770344.720078}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/regex/", "depth": 1, "ts": 1776770345.0603588}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/regex/", "bytes": 8689, "links": 72, "ts": 1776770346.6997766}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/relevance/", "depth": 1, "ts": 1776770347.017376}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/relevance/", "bytes": 9392, "links": 75, "ts": 1776770349.144758}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/sensitive/", "depth": 1, "ts": 1776770349.4552763}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/sensitive/", "bytes": 10906, "links": 75, "ts": 1776770351.0336964}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/sentiment/", "depth": 1, "ts": 1776770351.347913}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/sentiment/", "bytes": 8979, "links": 74, "ts": 1776770353.1056092}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/toxicity/", "depth": 1, "ts": 1776770353.4154084}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/toxicity/", "bytes": 9777, "links": 75, "ts": 1776770355.274261}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/url_reachability/", "depth": 1, "ts": 1776770355.585719}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/url_reachability/", "bytes": 8936, "links": 74, "ts": 1776770378.2381608}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/deployment/", "depth": 1, "ts": 1776770378.5596406}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/deployment/", "bytes": 9823, "links": 79, "ts": 1776770380.4865263}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/reference/", "depth": 1, "ts": 1776770380.8002548}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/reference/", "bytes": 6709, "links": 69, "ts": 1776770384.0937774}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/client/", "depth": 1, "ts": 1776770384.4000282}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/client/", "bytes": 11058, "links": 72, "ts": 1776770385.9706097}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/assets/join-our-slack-community.png", "depth": 1, "ts": 1776770386.2999377}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/assets/join-our-slack-community.png", "bytes": 79, "links": 3, "ts": 1776770387.0812085}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/assets/flow.png", "depth": 1, "ts": 1776770387.39432}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/assets/flow.png", "bytes": 59, "links": 3, "ts": 1776770388.1284106}
+{"event": "fetch_start", "url": "https://protectai.github.io/assets/logo.png", "depth": 2, "ts": 1776770388.4401367}
+{"event": "fetch_ok", "url": "https://protectai.github.io/assets/logo.png", "bytes": 498, "links": 7, "ts": 1776770389.1752594}
+{"event": "fetch_start", "url": "https://protectai.github.io/", "depth": 2, "ts": 1776770389.4903278}
+{"event": "fetch_ok", "url": "https://protectai.github.io/", "bytes": 468, "links": 6, "ts": 1776770390.2250001}
+{"event": "fetch_start", "url": "https://protectai.github.io/tutorials/optimization/", "depth": 2, "ts": 1776770390.5414803}
+{"event": "fetch_ok", "url": "https://protectai.github.io/tutorials/optimization/", "bytes": 514, "links": 7, "ts": 1776770394.746177}
+{"event": "fetch_start", "url": "https://protectai.github.io/input_scanners/anonymize/", "depth": 2, "ts": 1776770395.0659676}
+{"event": "fetch_ok", "url": "https://protectai.github.io/input_scanners/anonymize/", "bytes": 518, "links": 7, "ts": 1776770417.0823355}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/ban_competitors/", "depth": 2, "ts": 1776770417.4039326}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/ban_competitors/", "bytes": 532, "links": 7, "ts": 1776770439.3981202}
+{"event": "fetch_start", "url": "https://protectai.github.io/api/overview/", "depth": 2, "ts": 1776770439.7132971}
+{"event": "fetch_ok", "url": "https://protectai.github.io/api/overview/", "bytes": 494, "links": 7, "ts": 1776770440.728128}
+{"event": "fetch_start", "url": "https://protectai.github.io/changelog/", "depth": 2, "ts": 1776770441.0413814}
+{"event": "fetch_ok", "url": "https://protectai.github.io/changelog/", "bytes": 488, "links": 7, "ts": 1776770442.0837023}
+{"event": "fetch_start", "url": "https://protectai.github.io/customization/add_scanner/", "depth": 2, "ts": 1776770442.406491}
+{"event": "fetch_ok", "url": "https://protectai.github.io/customization/add_scanner/", "bytes": 520, "links": 7, "ts": 1776770443.5292542}
+{"event": "fetch_start", "url": "https://protectai.github.io/get_started/installation/", "depth": 2, "ts": 1776770443.8395972}
+{"event": "fetch_ok", "url": "https://protectai.github.io/get_started/installation/", "bytes": 518, "links": 7, "ts": 1776770444.8760014}
+{"event": "fetch_start", "url": "https://protectai.github.io/get_started/quickstart/", "depth": 2, "ts": 1776770445.197692}
+{"event": "fetch_ok", "url": "https://protectai.github.io/get_started/quickstart/", "bytes": 514, "links": 7, "ts": 1776770446.28186}
+{"event": "fetch_start", "url": "https://protectai.github.io/get_started/playground/", "depth": 2, "ts": 1776770446.6008227}
+{"event": "fetch_ok", "url": "https://protectai.github.io/get_started/playground/", "bytes": 514, "links": 7, "ts": 1776770447.6309724}
+{"event": "fetch_start", "url": "https://protectai.github.io/get_started/attacks/", "depth": 2, "ts": 1776770447.9474344}
+{"event": "fetch_ok", "url": "https://protectai.github.io/get_started/attacks/", "bytes": 508, "links": 7, "ts": 1776770469.94212}
+{"event": "fetch_start", "url": "https://protectai.github.io/get_started/best_practices/", "depth": 2, "ts": 1776770470.2647662}
+{"event": "fetch_ok", "url": "https://protectai.github.io/get_started/best_practices/", "bytes": 522, "links": 7, "ts": 1776770471.325794}
+{"event": "fetch_start", "url": "https://protectai.github.io/tutorials/notebooks/local_models/", "depth": 2, "ts": 1776770471.643317}
+{"event": "fetch_ok", "url": "https://protectai.github.io/tutorials/notebooks/local_models/", "bytes": 534, "links": 7, "ts": 1776770472.5907238}
+{"event": "fetch_start", "url": "https://protectai.github.io/tutorials/openai/", "depth": 2, "ts": 1776770472.9084446}
+{"event": "fetch_ok", "url": "https://protectai.github.io/tutorials/openai/", "bytes": 502, "links": 7, "ts": 1776770473.9297826}
+{"event": "fetch_start", "url": "https://protectai.github.io/tutorials/litellm/", "depth": 2, "ts": 1776770474.2531633}
+{"event": "fetch_ok", "url": "https://protectai.github.io/tutorials/litellm/", "bytes": 504, "links": 7, "ts": 1776770475.3139522}
+{"event": "fetch_start", "url": "https://protectai.github.io/tutorials/notebooks/langchain/", "depth": 2, "ts": 1776770475.6283724}
+{"event": "fetch_ok", "url": "https://protectai.github.io/tutorials/notebooks/langchain/", "bytes": 528, "links": 7, "ts": 1776770476.6624808}
+{"event": "fetch_start", "url": "https://protectai.github.io/tutorials/rag/", "depth": 2, "ts": 1776770476.979705}
+{"event": "fetch_ok", "url": "https://protectai.github.io/tutorials/rag/", "bytes": 496, "links": 7, "ts": 1776770477.8892531}
+{"event": "fetch_start", "url": "https://protectai.github.io/tutorials/notebooks/langchain_rag/", "depth": 2, "ts": 1776770478.2133281}
+{"event": "fetch_ok", "url": "https://protectai.github.io/tutorials/notebooks/langchain_rag/", "bytes": 536, "links": 7, "ts": 1776770479.203557}
+{"event": "fetch_start", "url": "https://protectai.github.io/tutorials/notebooks/llama_index_rag/", "depth": 2, "ts": 1776770479.522048}
+{"event": "fetch_ok", "url": "https://protectai.github.io/tutorials/notebooks/llama_index_rag/", "bytes": 540, "links": 7, "ts": 1776770480.4564352}
+{"event": "fetch_start", "url": "https://protectai.github.io/tutorials/notebooks/langchain_agents/", "depth": 2, "ts": 1776770480.7790775}
+{"event": "fetch_ok", "url": "https://protectai.github.io/tutorials/notebooks/langchain_agents/", "bytes": 542, "links": 7, "ts": 1776770481.8035429}
+{"event": "fetch_start", "url": "https://protectai.github.io/tutorials/attacks/invisible_prompt/", "depth": 2, "ts": 1776770482.1304}
+{"event": "fetch_ok", "url": "https://protectai.github.io/tutorials/attacks/invisible_prompt/", "bytes": 538, "links": 7, "ts": 1776770483.1268117}
+{"event": "fetch_start", "url": "https://protectai.github.io/input_scanners/ban_code/", "depth": 2, "ts": 1776770483.4446967}
+{"event": "fetch_ok", "url": "https://protectai.github.io/input_scanners/ban_code/", "bytes": 516, "links": 7, "ts": 1776770484.398879}
+{"event": "fetch_start", "url": "https://protectai.github.io/input_scanners/ban_competitors/", "depth": 2, "ts": 1776770484.7226906}
+{"event": "fetch_ok", "url": "https://protectai.github.io/input_scanners/ban_competitors/", "bytes": 530, "links": 7, "ts": 1776770485.7196653}
+{"event": "fetch_start", "url": "https://protectai.github.io/input_scanners/ban_substrings/", "depth": 2, "ts": 1776770486.0368433}
+{"event": "fetch_ok", "url": "https://protectai.github.io/input_scanners/ban_substrings/", "bytes": 528, "links": 7, "ts": 1776770487.0658705}
+{"event": "fetch_start", "url": "https://protectai.github.io/input_scanners/ban_topics/", "depth": 2, "ts": 1776770487.4027493}
+{"event": "fetch_ok", "url": "https://protectai.github.io/input_scanners/ban_topics/", "bytes": 520, "links": 7, "ts": 1776770488.4142275}
+{"event": "fetch_start", "url": "https://protectai.github.io/input_scanners/code/", "depth": 2, "ts": 1776770488.7284615}
+{"event": "fetch_ok", "url": "https://protectai.github.io/input_scanners/code/", "bytes": 508, "links": 7, "ts": 1776770489.7776139}
+{"event": "fetch_start", "url": "https://protectai.github.io/input_scanners/gibberish/", "depth": 2, "ts": 1776770490.0960085}
+{"event": "fetch_ok", "url": "https://protectai.github.io/input_scanners/gibberish/", "bytes": 518, "links": 7, "ts": 1776770491.030453}
+{"event": "fetch_start", "url": "https://protectai.github.io/input_scanners/invisible_text/", "depth": 2, "ts": 1776770491.3430061}
+{"event": "fetch_ok", "url": "https://protectai.github.io/input_scanners/invisible_text/", "bytes": 528, "links": 7, "ts": 1776770492.2806244}
+{"event": "fetch_start", "url": "https://protectai.github.io/input_scanners/language/", "depth": 2, "ts": 1776770492.6025062}
+{"event": "fetch_ok", "url": "https://protectai.github.io/input_scanners/language/", "bytes": 516, "links": 7, "ts": 1776770493.624344}
+{"event": "fetch_start", "url": "https://protectai.github.io/input_scanners/prompt_injection/", "depth": 2, "ts": 1776770493.945066}
+{"event": "fetch_ok", "url": "https://protectai.github.io/input_scanners/prompt_injection/", "bytes": 532, "links": 7, "ts": 1776770495.0430896}
+{"event": "fetch_start", "url": "https://protectai.github.io/input_scanners/regex/", "depth": 2, "ts": 1776770495.3799942}
+{"event": "fetch_ok", "url": "https://protectai.github.io/input_scanners/regex/", "bytes": 510, "links": 7, "ts": 1776770496.3653884}
+{"event": "fetch_start", "url": "https://protectai.github.io/input_scanners/secrets/", "depth": 2, "ts": 1776770496.684872}
+{"event": "fetch_ok", "url": "https://protectai.github.io/input_scanners/secrets/", "bytes": 514, "links": 7, "ts": 1776770498.5077074}
+{"event": "fetch_start", "url": "https://protectai.github.io/input_scanners/sentiment/", "depth": 2, "ts": 1776770498.8246603}
+{"event": "fetch_ok", "url": "https://protectai.github.io/input_scanners/sentiment/", "bytes": 518, "links": 7, "ts": 1776770499.8586721}
+{"event": "fetch_start", "url": "https://protectai.github.io/input_scanners/token_limit/", "depth": 2, "ts": 1776770500.1784012}
+{"event": "fetch_ok", "url": "https://protectai.github.io/input_scanners/token_limit/", "bytes": 522, "links": 7, "ts": 1776770501.2055}
+{"event": "fetch_start", "url": "https://protectai.github.io/input_scanners/toxicity/", "depth": 2, "ts": 1776770501.5358105}
+{"event": "fetch_ok", "url": "https://protectai.github.io/input_scanners/toxicity/", "bytes": 516, "links": 7, "ts": 1776770502.546282}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/ban_substrings/", "depth": 2, "ts": 1776770502.8626616}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/ban_substrings/", "bytes": 530, "links": 7, "ts": 1776770503.845472}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/ban_topics/", "depth": 2, "ts": 1776770504.1686475}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/ban_topics/", "bytes": 522, "links": 7, "ts": 1776770505.2785437}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/bias/", "depth": 2, "ts": 1776770505.5959191}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/bias/", "bytes": 510, "links": 7, "ts": 1776770506.6714034}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/code/", "depth": 2, "ts": 1776770506.994674}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/code/", "bytes": 510, "links": 7, "ts": 1776770507.9504378}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/deanonymize/", "depth": 2, "ts": 1776770508.2591612}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/deanonymize/", "bytes": 524, "links": 7, "ts": 1776770531.377078}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/json/", "depth": 2, "ts": 1776770531.6927636}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/json/", "bytes": 510, "links": 7, "ts": 1776770532.735015}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/language/", "depth": 2, "ts": 1776770533.0511224}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/language/", "bytes": 518, "links": 7, "ts": 1776770534.0400877}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/language_same/", "depth": 2, "ts": 1776770534.3596084}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/language_same/", "bytes": 528, "links": 7, "ts": 1776770535.4869611}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/malicious_urls/", "depth": 2, "ts": 1776770535.808326}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/malicious_urls/", "bytes": 530, "links": 7, "ts": 1776770536.7785778}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/no_refusal/", "depth": 2, "ts": 1776770537.095349}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/no_refusal/", "bytes": 522, "links": 7, "ts": 1776770538.2491343}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/reading_time/", "depth": 2, "ts": 1776770538.5651262}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/reading_time/", "bytes": 526, "links": 7, "ts": 1776770539.5984244}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/factual_consistency/", "depth": 2, "ts": 1776770539.9198902}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/factual_consistency/", "bytes": 540, "links": 7, "ts": 1776770540.8928845}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/gibberish/", "depth": 2, "ts": 1776770541.208934}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/gibberish/", "bytes": 520, "links": 7, "ts": 1776770542.3047385}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/regex/", "depth": 2, "ts": 1776770542.6252444}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/regex/", "bytes": 512, "links": 7, "ts": 1776770564.6109314}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/relevance/", "depth": 2, "ts": 1776770564.9397292}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/relevance/", "bytes": 520, "links": 7, "ts": 1776770565.9216738}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/sensitive/", "depth": 2, "ts": 1776770566.2407854}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/sensitive/", "bytes": 520, "links": 7, "ts": 1776770567.2389276}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/sentiment/", "depth": 2, "ts": 1776770567.5680988}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/sentiment/", "bytes": 520, "links": 7, "ts": 1776770568.4542127}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/toxicity/", "depth": 2, "ts": 1776770568.7698717}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/toxicity/", "bytes": 518, "links": 7, "ts": 1776770569.7008128}
+{"event": "fetch_start", "url": "https://protectai.github.io/output_scanners/url_reachability/", "depth": 2, "ts": 1776770570.012092}
+{"event": "fetch_ok", "url": "https://protectai.github.io/output_scanners/url_reachability/", "bytes": 534, "links": 7, "ts": 1776770591.9341986}
+{"event": "fetch_start", "url": "https://protectai.github.io/api/deployment/", "depth": 2, "ts": 1776770592.256705}
+{"event": "fetch_ok", "url": "https://protectai.github.io/api/deployment/", "bytes": 498, "links": 7, "ts": 1776770593.4196527}
+{"event": "fetch_start", "url": "https://protectai.github.io/api/reference/", "depth": 2, "ts": 1776770593.732233}
+{"event": "fetch_ok", "url": "https://protectai.github.io/api/reference/", "bytes": 496, "links": 7, "ts": 1776770594.8556435}
+{"event": "fetch_start", "url": "https://protectai.github.io/api/client/", "depth": 2, "ts": 1776770595.1648393}
+{"event": "fetch_ok", "url": "https://protectai.github.io/api/client/", "bytes": 490, "links": 7, "ts": 1776770596.0541213}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/assets/internal", "depth": 2, "ts": 1776770596.3723145}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/assets/internal", "bytes": 5912, "links": 68, "ts": 1776770618.6106844}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/assets/external", "depth": 2, "ts": 1776770618.9209483}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/assets/external", "bytes": 5912, "links": 68, "ts": 1776770641.199489}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/internal", "depth": 2, "ts": 1776770641.5097432}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/internal", "bytes": 5912, "links": 68, "ts": 1776770643.3195837}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/external", "depth": 2, "ts": 1776770643.656183}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/external", "bytes": 5912, "links": 68, "ts": 1776770644.9581442}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/#optimization-strategies", "depth": 2, "ts": 1776770645.2752132}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/#optimization-strategies", "bytes": 9686, "links": 77, "ts": 1776770667.697409}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/#onnx-runtime", "depth": 2, "ts": 1776770668.0146954}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/#onnx-runtime", "bytes": 9689, "links": 77, "ts": 1776770669.7311213}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/#onnx-runtime-with-quantization", "depth": 2, "ts": 1776770670.0518346}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/#onnx-runtime-with-quantization", "bytes": 9686, "links": 77, "ts": 1776770692.923974}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/#enabling-low-cpumemory-usage", "depth": 2, "ts": 1776770693.2384338}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/#enabling-low-cpumemory-usage", "bytes": 9686, "links": 77, "ts": 1776770715.6700964}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/#use-smaller-models", "depth": 2, "ts": 1776770715.989421}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/#use-smaller-models", "bytes": 9686, "links": 77, "ts": 1776770717.2388942}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/#pytorch-hacks", "depth": 2, "ts": 1776770717.5547166}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/#pytorch-hacks", "bytes": 9689, "links": 77, "ts": 1776770718.7226899}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/#streaming-mode", "depth": 2, "ts": 1776770719.0359766}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/optimization/#streaming-mode", "bytes": 9689, "links": 77, "ts": 1776770741.1956832}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/internal", "depth": 2, "ts": 1776770741.51766}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/internal", "bytes": 5912, "links": 68, "ts": 1776770742.7825105}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/external", "depth": 2, "ts": 1776770743.0965073}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/external", "bytes": 5912, "links": 68, "ts": 1776770765.9161963}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#anonymize-scanner", "depth": 2, "ts": 1776770766.2303345}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#anonymize-scanner", "bytes": 13645, "links": 87, "ts": 1776770788.715001}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#what-is-pii", "depth": 2, "ts": 1776770789.0448134}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#what-is-pii", "bytes": 13648, "links": 87, "ts": 1776770790.326244}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#attack-scenario", "depth": 2, "ts": 1776770790.6380074}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#attack-scenario", "bytes": 13645, "links": 87, "ts": 1776770813.190021}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#pii-entities", "depth": 2, "ts": 1776770813.5087967}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#pii-entities", "bytes": 13645, "links": 87, "ts": 1776770814.926354}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#features", "depth": 2, "ts": 1776770815.2554135}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#features", "bytes": 13648, "links": 87, "ts": 1776770816.4838822}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#get-started", "depth": 2, "ts": 1776770816.7941923}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#get-started", "bytes": 13648, "links": 87, "ts": 1776770818.022524}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#optimization-strategies", "depth": 2, "ts": 1776770818.336962}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#optimization-strategies", "bytes": 13648, "links": 87, "ts": 1776770819.7120373}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#benchmarks", "depth": 2, "ts": 1776770820.0204356}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/anonymize/#benchmarks", "bytes": 13648, "links": 87, "ts": 1776770821.2488663}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/internal", "depth": 2, "ts": 1776770821.5621443}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/internal", "bytes": 5912, "links": 68, "ts": 1776770822.8278136}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/external", "depth": 2, "ts": 1776770823.1463392}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/external", "bytes": 5912, "links": 68, "ts": 1776770824.3815157}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/#ban-competitors-scanner", "depth": 2, "ts": 1776770824.7061732}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/#ban-competitors-scanner", "bytes": 10414, "links": 76, "ts": 1776770826.1907256}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/#motivation", "depth": 2, "ts": 1776770826.5139246}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/#motivation", "bytes": 10414, "links": 76, "ts": 1776770827.5815809}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/#how-it-works", "depth": 2, "ts": 1776770827.9015083}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/#how-it-works", "bytes": 10414, "links": 76, "ts": 1776770829.1585438}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/#usage", "depth": 2, "ts": 1776770829.471062}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/#usage", "bytes": 10414, "links": 76, "ts": 1776770830.801241}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/#considerations-and-limitations", "depth": 2, "ts": 1776770831.119852}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/#considerations-and-limitations", "bytes": 10414, "links": 76, "ts": 1776770832.4365635}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/#optimization-strategies", "depth": 2, "ts": 1776770832.7576566}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/#optimization-strategies", "bytes": 10414, "links": 76, "ts": 1776770834.013002}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/#benchmark", "depth": 2, "ts": 1776770834.3297677}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/output_scanners/ban_competitors/#benchmark", "bytes": 10411, "links": 76, "ts": 1776770836.0477452}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/overview/internal", "depth": 2, "ts": 1776770836.3980012}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/overview/internal", "bytes": 5912, "links": 68, "ts": 1776770858.522442}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/overview/external", "depth": 2, "ts": 1776770858.8418088}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/overview/external", "bytes": 5912, "links": 68, "ts": 1776770881.1560442}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/overview/#api", "depth": 2, "ts": 1776770881.4811497}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/overview/#api", "bytes": 10588, "links": 82, "ts": 1776770904.237269}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/overview/#configuration", "depth": 2, "ts": 1776770904.557693}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/overview/#configuration", "bytes": 10591, "links": 82, "ts": 1776770905.932679}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/overview/#default-environment-variables", "depth": 2, "ts": 1776770906.242573}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/overview/#default-environment-variables", "bytes": 10588, "links": 82, "ts": 1776770907.4946601}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/overview/#best-practices", "depth": 2, "ts": 1776770907.8126366}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/overview/#best-practices", "bytes": 10588, "links": 82, "ts": 1776770909.2103033}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/overview/#load-models-from-a-directory", "depth": 2, "ts": 1776770909.5263479}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/overview/#load-models-from-a-directory", "bytes": 10591, "links": 82, "ts": 1776770931.7883985}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/overview/#lazy-loading", "depth": 2, "ts": 1776770932.1078942}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/overview/#lazy-loading", "bytes": 10591, "links": 82, "ts": 1776770933.5156314}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/overview/#observability", "depth": 2, "ts": 1776770933.836445}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/overview/#observability", "bytes": 10588, "links": 82, "ts": 1776770956.1021626}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/overview/#logging", "depth": 2, "ts": 1776770956.4229102}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/overview/#logging", "bytes": 10588, "links": 82, "ts": 1776770957.6798427}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/overview/#metrics", "depth": 2, "ts": 1776770957.995429}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/overview/#metrics", "bytes": 10588, "links": 82, "ts": 1776770959.0728164}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/api/overview/#tracing", "depth": 2, "ts": 1776770959.39639}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/api/overview/#tracing", "bytes": 10591, "links": 82, "ts": 1776770960.5535927}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/internal", "depth": 2, "ts": 1776770960.8737674}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/internal", "bytes": 5912, "links": 68, "ts": 1776770962.129715}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/external", "depth": 2, "ts": 1776770962.4447734}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/external", "bytes": 5912, "links": 68, "ts": 1776770963.6808693}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changelog", "depth": 2, "ts": 1776770963.987944}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changelog", "bytes": 37121, "links": 223, "ts": 1776770965.6896124}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#unreleased-0317", "depth": 2, "ts": 1776770965.9998343}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#unreleased-0317", "bytes": 37121, "links": 223, "ts": 1776770967.505634}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added", "depth": 2, "ts": 1776770967.8243878}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added", "bytes": 37121, "links": 223, "ts": 1776770990.2407446}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#fixed", "depth": 2, "ts": 1776770990.5677953}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#fixed", "bytes": 37121, "links": 223, "ts": 1776770992.1805115}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed", "depth": 2, "ts": 1776770992.5066895}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed", "bytes": 37118, "links": 223, "ts": 1776771015.1744826}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#removed", "depth": 2, "ts": 1776771015.501598}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#removed", "bytes": 37121, "links": 223, "ts": 1776771016.8963075}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#0316-2025-05-19", "depth": 2, "ts": 1776771017.2125454}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#0316-2025-05-19", "bytes": 37121, "links": 223, "ts": 1776771018.613316}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_1", "depth": 2, "ts": 1776771018.9308228}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_1", "bytes": 37121, "links": 223, "ts": 1776771020.2749789}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_1", "depth": 2, "ts": 1776771020.598247}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_1", "bytes": 37118, "links": 223, "ts": 1776771022.1661973}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#0315-2024-08-22", "depth": 2, "ts": 1776771022.4957254}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#0315-2024-08-22", "bytes": 37121, "links": 223, "ts": 1776771023.9743323}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_2", "depth": 2, "ts": 1776771024.2889495}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_2", "bytes": 37121, "links": 223, "ts": 1776771046.706805}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#0314-2024-06-17", "depth": 2, "ts": 1776771047.0216947}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#0314-2024-06-17", "bytes": 37121, "links": 223, "ts": 1776771048.4799335}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_1", "depth": 2, "ts": 1776771048.8002493}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_1", "bytes": 37121, "links": 223, "ts": 1776771050.3577561}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_3", "depth": 2, "ts": 1776771050.6749346}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_3", "bytes": 37118, "links": 223, "ts": 1776771073.2321072}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#removed_1", "depth": 2, "ts": 1776771073.5459454}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#removed_1", "bytes": 37121, "links": 223, "ts": 1776771075.0907168}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#0313-2024-05-10", "depth": 2, "ts": 1776771075.4179661}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#0313-2024-05-10", "bytes": 37121, "links": 223, "ts": 1776771076.7435963}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_2", "depth": 2, "ts": 1776771077.064096}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_2", "bytes": 37121, "links": 223, "ts": 1776771078.5153177}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_4", "depth": 2, "ts": 1776771078.8326979}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_4", "bytes": 37121, "links": 223, "ts": 1776771080.2302723}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#0312-2024-04-23", "depth": 2, "ts": 1776771080.547771}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#0312-2024-04-23", "bytes": 37118, "links": 223, "ts": 1776771082.1097136}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_2", "depth": 2, "ts": 1776771082.4344761}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_2", "bytes": 37118, "links": 223, "ts": 1776771105.3297791}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_3", "depth": 2, "ts": 1776771105.6498284}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_3", "bytes": 37121, "links": 223, "ts": 1776771107.0665312}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_5", "depth": 2, "ts": 1776771107.3911011}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_5", "bytes": 37121, "links": 223, "ts": 1776771109.06472}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#removed_2", "depth": 2, "ts": 1776771109.4267857}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#removed_2", "bytes": 37121, "links": 223, "ts": 1776771110.9800282}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#0310-2024-03-14", "depth": 2, "ts": 1776771111.3053067}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#0310-2024-03-14", "bytes": 37121, "links": 223, "ts": 1776771133.8084908}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_3", "depth": 2, "ts": 1776771134.1336703}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_3", "bytes": 37121, "links": 223, "ts": 1776771135.7597504}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_4", "depth": 2, "ts": 1776771136.0712016}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_4", "bytes": 37121, "links": 223, "ts": 1776771137.4772084}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_6", "depth": 2, "ts": 1776771137.7977946}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_6", "bytes": 37121, "links": 223, "ts": 1776771139.2971754}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#removed_3", "depth": 2, "ts": 1776771139.6223688}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#removed_3", "bytes": 37121, "links": 223, "ts": 1776771140.9894176}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#039-2024-02-08", "depth": 2, "ts": 1776771141.3135827}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#039-2024-02-08", "bytes": 37121, "links": 223, "ts": 1776771142.9619424}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_4", "depth": 2, "ts": 1776771143.3084364}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_4", "bytes": 37118, "links": 223, "ts": 1776771167.105275}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_5", "depth": 2, "ts": 1776771167.5192165}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_5", "bytes": 37118, "links": 223, "ts": 1776771170.2996693}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_7", "depth": 2, "ts": 1776771170.6642227}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_7", "bytes": 37118, "links": 223, "ts": 1776771172.1617558}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#removed_4", "depth": 2, "ts": 1776771172.4713159}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#removed_4", "bytes": 37121, "links": 223, "ts": 1776771174.13611}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#037-2023-01-15", "depth": 2, "ts": 1776771174.4763377}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#037-2023-01-15", "bytes": 37118, "links": 223, "ts": 1776771177.0395744}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_5", "depth": 2, "ts": 1776771177.559268}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_5", "bytes": 37118, "links": 223, "ts": 1776771180.1847663}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_6", "depth": 2, "ts": 1776771180.532562}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_6", "bytes": 37121, "links": 223, "ts": 1776771203.0966914}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_8", "depth": 2, "ts": 1776771203.435728}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_8", "bytes": 37121, "links": 223, "ts": 1776771204.7835903}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#034-2023-12-21", "depth": 2, "ts": 1776771205.107928}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#034-2023-12-21", "bytes": 37121, "links": 223, "ts": 1776771206.5242186}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_6", "depth": 2, "ts": 1776771206.8369222}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_6", "bytes": 37121, "links": 223, "ts": 1776771208.3733454}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_9", "depth": 2, "ts": 1776771208.6861353}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_9", "bytes": 37121, "links": 223, "ts": 1776771210.3515863}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#removed_5", "depth": 2, "ts": 1776771210.6643035}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#removed_5", "bytes": 37121, "links": 223, "ts": 1776771212.234425}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#033-2023-11-25", "depth": 2, "ts": 1776771212.5489173}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#033-2023-11-25", "bytes": 37121, "links": 223, "ts": 1776771214.326692}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_7", "depth": 2, "ts": 1776771214.6465497}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_7", "bytes": 37121, "links": 223, "ts": 1776771237.150537}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_10", "depth": 2, "ts": 1776771237.466341}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_10", "bytes": 37121, "links": 223, "ts": 1776771238.789834}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#032-2023-11-15", "depth": 2, "ts": 1776771239.1126833}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#032-2023-11-15", "bytes": 37121, "links": 223, "ts": 1776771240.5125148}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_11", "depth": 2, "ts": 1776771240.8242462}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_11", "bytes": 37118, "links": 223, "ts": 1776771242.5224848}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#removed_6", "depth": 2, "ts": 1776771242.8470814}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#removed_6", "bytes": 37121, "links": 223, "ts": 1776771244.3060615}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#031-2023-11-09", "depth": 2, "ts": 1776771244.6231897}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#031-2023-11-09", "bytes": 37121, "links": 223, "ts": 1776771267.1224449}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_7", "depth": 2, "ts": 1776771267.4439068}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_7", "bytes": 37121, "links": 223, "ts": 1776771289.92741}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_12", "depth": 2, "ts": 1776771290.237723}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_12", "bytes": 37121, "links": 223, "ts": 1776771291.7704067}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#removed_7", "depth": 2, "ts": 1776771292.0947442}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#removed_7", "bytes": 37118, "links": 223, "ts": 1776771293.7048717}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#030-2023-10-14", "depth": 2, "ts": 1776771294.0261533}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#030-2023-10-14", "bytes": 37121, "links": 223, "ts": 1776771295.9173982}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_8", "depth": 2, "ts": 1776771296.2391853}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_8", "bytes": 37121, "links": 223, "ts": 1776771297.6976912}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_13", "depth": 2, "ts": 1776771298.0187035}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_13", "bytes": 37121, "links": 223, "ts": 1776771320.4801402}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#removed_8", "depth": 2, "ts": 1776771320.7996845}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#removed_8", "bytes": 37118, "links": 223, "ts": 1776771322.5045748}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#024-2023-10-07", "depth": 2, "ts": 1776771322.8330743}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#024-2023-10-07", "bytes": 37121, "links": 223, "ts": 1776771324.4672103}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_9", "depth": 2, "ts": 1776771324.7879188}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_9", "bytes": 37121, "links": 223, "ts": 1776771347.2621493}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_14", "depth": 2, "ts": 1776771347.5889325}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_14", "bytes": 37121, "links": 223, "ts": 1776771348.9731858}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#removed_9", "depth": 2, "ts": 1776771349.288355}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#removed_9", "bytes": 37121, "links": 223, "ts": 1776771350.7786615}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#023-2023-09-23", "depth": 2, "ts": 1776771351.0991786}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#023-2023-09-23", "bytes": 37118, "links": 223, "ts": 1776771352.6983945}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_15", "depth": 2, "ts": 1776771353.0131125}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_15", "bytes": 37121, "links": 223, "ts": 1776771354.566273}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#022-2023-09-21", "depth": 2, "ts": 1776771354.9085076}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#022-2023-09-21", "bytes": 37121, "links": 223, "ts": 1776771377.4416764}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_8", "depth": 2, "ts": 1776771377.7653527}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_8", "bytes": 37121, "links": 223, "ts": 1776771379.1352487}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#021-2023-09-21", "depth": 2, "ts": 1776771379.4625142}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#021-2023-09-21", "bytes": 37121, "links": 223, "ts": 1776771401.9490845}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_10", "depth": 2, "ts": 1776771402.2785618}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_10", "bytes": 37121, "links": 223, "ts": 1776771403.8610356}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_16", "depth": 2, "ts": 1776771404.1745865}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_16", "bytes": 37121, "links": 223, "ts": 1776771426.5747519}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#020-2023-09-15", "depth": 2, "ts": 1776771426.900829}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#020-2023-09-15", "bytes": 37121, "links": 223, "ts": 1776771428.3305864}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_11", "depth": 2, "ts": 1776771428.6884022}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_11", "bytes": 37121, "links": 223, "ts": 1776771430.1169305}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_9", "depth": 2, "ts": 1776771430.4416206}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_9", "bytes": 37121, "links": 223, "ts": 1776771431.8287125}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_17", "depth": 2, "ts": 1776771432.152763}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_17", "bytes": 37121, "links": 223, "ts": 1776771433.8271194}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#removed_10", "depth": 2, "ts": 1776771434.1509137}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#removed_10", "bytes": 37118, "links": 223, "ts": 1776771435.7809381}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#013-2023-09-02", "depth": 2, "ts": 1776771436.106214}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#013-2023-09-02", "bytes": 37121, "links": 223, "ts": 1776771437.571504}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_18", "depth": 2, "ts": 1776771437.88407}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_18", "bytes": 37121, "links": 223, "ts": 1776771460.3692853}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#removed_11", "depth": 2, "ts": 1776771460.681341}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#removed_11", "bytes": 37121, "links": 223, "ts": 1776771483.198855}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#012-2023-08-26", "depth": 2, "ts": 1776771483.5417106}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#012-2023-08-26", "bytes": 37118, "links": 223, "ts": 1776771506.2102811}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_12", "depth": 2, "ts": 1776771506.5273285}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_12", "bytes": 37121, "links": 223, "ts": 1776771528.9157493}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_19", "depth": 2, "ts": 1776771529.2363212}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_19", "bytes": 37121, "links": 223, "ts": 1776771530.540195}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#011-2023-08-20", "depth": 2, "ts": 1776771530.8653939}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#011-2023-08-20", "bytes": 37121, "links": 223, "ts": 1776771532.486023}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_13", "depth": 2, "ts": 1776771532.7996695}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_13", "bytes": 37121, "links": 223, "ts": 1776771534.5211458}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_20", "depth": 2, "ts": 1776771534.8330684}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_20", "bytes": 37121, "links": 223, "ts": 1776771536.48945}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#010-2023-08-12", "depth": 2, "ts": 1776771536.8057296}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#010-2023-08-12", "bytes": 37121, "links": 223, "ts": 1776771538.216815}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_14", "depth": 2, "ts": 1776771538.5384955}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_14", "bytes": 37121, "links": 223, "ts": 1776771561.0588708}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#changed_21", "depth": 2, "ts": 1776771561.373505}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#changed_21", "bytes": 37121, "links": 223, "ts": 1776771563.0016208}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#removed_12", "depth": 2, "ts": 1776771563.3175259}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#removed_12", "bytes": 37118, "links": 223, "ts": 1776771564.8825784}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#003-2023-08-10", "depth": 2, "ts": 1776771565.2013478}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#003-2023-08-10", "bytes": 37121, "links": 223, "ts": 1776771568.1402144}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_15", "depth": 2, "ts": 1776771568.4568741}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_15", "bytes": 37121, "links": 223, "ts": 1776771570.0531466}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_10", "depth": 2, "ts": 1776771570.3814285}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_10", "bytes": 37121, "links": 223, "ts": 1776771571.8179474}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#002-2023-08-07", "depth": 2, "ts": 1776771572.1332817}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#002-2023-08-07", "bytes": 37121, "links": 223, "ts": 1776771573.6869454}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_11", "depth": 2, "ts": 1776771574.016355}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#fixed_11", "bytes": 37121, "links": 223, "ts": 1776771575.7798607}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#001-2023-08-07", "depth": 2, "ts": 1776771576.111829}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#001-2023-08-07", "bytes": 37121, "links": 223, "ts": 1776771577.5233839}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/changelog/#added_16", "depth": 2, "ts": 1776771577.8447065}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/changelog/#added_16", "bytes": 37121, "links": 223, "ts": 1776771579.4113383}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/customization/add_scanner/internal", "depth": 2, "ts": 1776771579.725109}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/customization/add_scanner/internal", "bytes": 5912, "links": 68, "ts": 1776771601.9608502}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/customization/add_scanner/external", "depth": 2, "ts": 1776771602.2999125}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/customization/add_scanner/external", "bytes": 5912, "links": 68, "ts": 1776771603.5363169}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/customization/add_scanner/#adding-a-new-scanner", "depth": 2, "ts": 1776771603.8616703}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/customization/add_scanner/#adding-a-new-scanner", "bytes": 8516, "links": 72, "ts": 1776771605.0779572}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/customization/add_scanner/#extending-the-input-prompt-scanners", "depth": 2, "ts": 1776771605.41341}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/customization/add_scanner/#extending-the-input-prompt-scanners", "bytes": 8516, "links": 72, "ts": 1776771606.7244349}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/customization/add_scanner/#extending-the-output-scanners", "depth": 2, "ts": 1776771607.0496068}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/customization/add_scanner/#extending-the-output-scanners", "bytes": 8516, "links": 72, "ts": 1776771608.3347032}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/installation/internal", "depth": 2, "ts": 1776771608.657114}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/installation/internal", "bytes": 5912, "links": 68, "ts": 1776771609.768822}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/installation/external", "depth": 2, "ts": 1776771610.0837386}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/installation/external", "bytes": 5912, "links": 68, "ts": 1776771611.1729116}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/installation/#installing-llm-guard", "depth": 2, "ts": 1776771611.4904811}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/installation/#installing-llm-guard", "bytes": 7948, "links": 73, "ts": 1776771634.068885}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/installation/#prerequisites", "depth": 2, "ts": 1776771634.389421}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/installation/#prerequisites", "bytes": 7945, "links": 73, "ts": 1776771635.7354605}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/installation/#using-pip", "depth": 2, "ts": 1776771636.0597012}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/installation/#using-pip", "bytes": 7948, "links": 73, "ts": 1776771637.404503}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/installation/#install-from-source", "depth": 2, "ts": 1776771637.7300715}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/installation/#install-from-source", "bytes": 7948, "links": 73, "ts": 1776771659.8679626}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/quickstart/internal", "depth": 2, "ts": 1776771660.1847072}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/quickstart/internal", "bytes": 5912, "links": 68, "ts": 1776771661.2524655}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/quickstart/external", "depth": 2, "ts": 1776771661.563107}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/quickstart/external", "bytes": 5912, "links": 68, "ts": 1776771662.6316109}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/quickstart/#getting-started-with-llm-guard", "depth": 2, "ts": 1776771662.9432294}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/quickstart/#getting-started-with-llm-guard", "bytes": 8790, "links": 71, "ts": 1776771664.4617672}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/quickstart/#individual", "depth": 2, "ts": 1776771664.7783804}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/quickstart/#individual", "bytes": 8790, "links": 71, "ts": 1776771687.0325663}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/quickstart/#multiple", "depth": 2, "ts": 1776771687.3448281}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/quickstart/#multiple", "bytes": 8790, "links": 71, "ts": 1776771688.5569053}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/playground/internal", "depth": 2, "ts": 1776771688.8870838}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/playground/internal", "bytes": 5912, "links": 68, "ts": 1776771690.2276876}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/playground/external", "depth": 2, "ts": 1776771690.5285285}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/playground/external", "bytes": 5912, "links": 68, "ts": 1776771712.7430665}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/playground/#playground-of-llm-guard", "depth": 2, "ts": 1776771713.0866423}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/playground/#playground-of-llm-guard", "bytes": 6852, "links": 70, "ts": 1776771714.843487}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/attacks/internal", "depth": 2, "ts": 1776771715.2028687}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/attacks/internal", "bytes": 5912, "links": 68, "ts": 1776771716.8498316}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/attacks/external", "depth": 2, "ts": 1776771717.1692772}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/attacks/external", "bytes": 5912, "links": 68, "ts": 1776771718.439583}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/attacks/#attacks", "depth": 2, "ts": 1776771718.7593966}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/attacks/#attacks", "bytes": 10160, "links": 75, "ts": 1776771720.3880832}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/attacks/#nist-trustworthy-and-responsible-ai", "depth": 2, "ts": 1776771720.6971874}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/attacks/#nist-trustworthy-and-responsible-ai", "bytes": 10157, "links": 75, "ts": 1776771743.0210955}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/attacks/#1-availability-breakdowns", "depth": 2, "ts": 1776771743.3430011}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/attacks/#1-availability-breakdowns", "bytes": 10160, "links": 75, "ts": 1776771765.6444743}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/attacks/#2-integrity-violations", "depth": 2, "ts": 1776771765.9673913}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/attacks/#2-integrity-violations", "bytes": 10160, "links": 75, "ts": 1776771767.2387993}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/attacks/#3-privacy-compromise", "depth": 2, "ts": 1776771767.5546267}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/attacks/#3-privacy-compromise", "bytes": 10160, "links": 75, "ts": 1776771769.0849528}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/attacks/#4-abuse", "depth": 2, "ts": 1776771769.4190016}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/attacks/#4-abuse", "bytes": 10160, "links": 75, "ts": 1776771770.6513157}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/internal", "depth": 2, "ts": 1776771770.9669185}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/internal", "bytes": 5912, "links": 68, "ts": 1776771772.075663}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/external", "depth": 2, "ts": 1776771772.3875823}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/external", "bytes": 5912, "links": 68, "ts": 1776771794.6359656}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/#best-practices", "depth": 2, "ts": 1776771794.948019}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/#best-practices", "bytes": 9647, "links": 75, "ts": 1776771817.3441896}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/#performance-optimization", "depth": 2, "ts": 1776771817.6688142}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/#performance-optimization", "bytes": 9647, "links": 75, "ts": 1776771818.956733}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/#serving-configurations", "depth": 2, "ts": 1776771819.2784166}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/#serving-configurations", "bytes": 9644, "links": 75, "ts": 1776771820.686784}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/#observability-and-debugging", "depth": 2, "ts": 1776771821.012214}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/#observability-and-debugging", "bytes": 9644, "links": 75, "ts": 1776771822.2625327}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/#continuous-improvement", "depth": 2, "ts": 1776771822.586386}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/get_started/best_practices/#continuous-improvement", "bytes": 9647, "links": 75, "ts": 1776771823.75523}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/local_models/internal", "depth": 2, "ts": 1776771824.0668588}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/local_models/internal", "bytes": 5912, "links": 68, "ts": 1776771846.2412548}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/local_models/external", "depth": 2, "ts": 1776771846.5680647}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/local_models/external", "bytes": 5912, "links": 68, "ts": 1776771848.3402185}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/local_models/#loading-models-from-disk", "depth": 2, "ts": 1776771848.6564867}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/local_models/#loading-models-from-disk", "bytes": 21488, "links": 73, "ts": 1776771850.543568}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/local_models/#pull-models-from-huggingface", "depth": 2, "ts": 1776771850.8570964}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/local_models/#pull-models-from-huggingface", "bytes": 21485, "links": 73, "ts": 1776771873.926397}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/local_models/#use-local-models-in-llm-guard", "depth": 2, "ts": 1776771874.2605298}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/local_models/#use-local-models-in-llm-guard", "bytes": 21485, "links": 73, "ts": 1776771875.9362063}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/openai/internal", "depth": 2, "ts": 1776771876.2661724}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/openai/internal", "bytes": 5912, "links": 68, "ts": 1776771878.2968197}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/openai/external", "depth": 2, "ts": 1776771878.637561}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/openai/external", "bytes": 5912, "links": 68, "ts": 1776771881.7090352}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/openai/#openai-chatgpt", "depth": 2, "ts": 1776771882.0434792}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/openai/#openai-chatgpt", "bytes": 7772, "links": 73, "ts": 1776771904.4605858}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/openai/#simple-example", "depth": 2, "ts": 1776771904.785453}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/openai/#simple-example", "bytes": 7769, "links": 73, "ts": 1776771906.02474}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/openai/#advanced-example", "depth": 2, "ts": 1776771906.3560894}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/openai/#advanced-example", "bytes": 7769, "links": 73, "ts": 1776771929.9863553}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/internal", "depth": 2, "ts": 1776771930.3084667}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/internal", "bytes": 5912, "links": 68, "ts": 1776771931.9860265}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/external", "depth": 2, "ts": 1776771932.3040152}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/external", "bytes": 5912, "links": 68, "ts": 1776771933.7344656}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/#apply-llm-guard-content-mod-across-100-llms-w-litellm", "depth": 2, "ts": 1776771934.0959022}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/#apply-llm-guard-content-mod-across-100-llms-w-litellm", "bytes": 11934, "links": 85, "ts": 1776771937.301082}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/#pre-requisites", "depth": 2, "ts": 1776771937.8153024}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/#pre-requisites", "bytes": 11934, "links": 85, "ts": 1776771940.7280238}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/#quick-start", "depth": 2, "ts": 1776771941.080911}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/#quick-start", "bytes": 11931, "links": 85, "ts": 1776771942.7915347}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/#turn-onoff-per-key", "depth": 2, "ts": 1776771943.1169238}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/#turn-onoff-per-key", "bytes": 11934, "links": 85, "ts": 1776771944.8324664}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/#turn-onoff-per-request", "depth": 2, "ts": 1776771945.1564822}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/#turn-onoff-per-request", "bytes": 11931, "links": 85, "ts": 1776771967.8499186}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/#openai-sdk", "depth": 2, "ts": 1776771968.2306058}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/#openai-sdk", "bytes": 11931, "links": 85, "ts": 1776771970.4757917}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/#curl", "depth": 2, "ts": 1776771970.797572}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/litellm/#curl", "bytes": 11931, "links": 85, "ts": 1776771993.7964857}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain/internal", "depth": 2, "ts": 1776771994.2079604}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain/internal", "bytes": 5912, "links": 68, "ts": 1776771995.8413496}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain/external", "depth": 2, "ts": 1776771996.1677644}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain/external", "bytes": 5912, "links": 68, "ts": 1776772018.488943}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain/#langhain", "depth": 2, "ts": 1776772018.8226817}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain/#langhain", "bytes": 33480, "links": 75, "ts": 1776772020.839915}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain/#what-is-langchain", "depth": 2, "ts": 1776772021.1504862}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain/#what-is-langchain", "bytes": 33480, "links": 75, "ts": 1776772022.9087245}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain/#what-is-lcel", "depth": 2, "ts": 1776772023.230576}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain/#what-is-lcel", "bytes": 33477, "links": 75, "ts": 1776772025.4486442}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/rag/internal", "depth": 2, "ts": 1776772025.7633328}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/rag/internal", "bytes": 5912, "links": 68, "ts": 1776772027.2386837}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/rag/external", "depth": 2, "ts": 1776772027.5679548}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/rag/external", "bytes": 5912, "links": 68, "ts": 1776772028.9739487}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/rag/#retrieval-augmented-generation-rag", "depth": 2, "ts": 1776772029.3657668}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/rag/#retrieval-augmented-generation-rag", "bytes": 7974, "links": 71, "ts": 1776772051.9411252}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/rag/#what-is-rag", "depth": 2, "ts": 1776772052.2593298}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/rag/#what-is-rag", "bytes": 8013, "links": 71, "ts": 1776772074.5125244}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/rag/#why-rag-should-be-secure", "depth": 2, "ts": 1776772074.8293085}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/rag/#why-rag-should-be-secure", "bytes": 8010, "links": 71, "ts": 1776772075.8949904}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_rag/internal", "depth": 2, "ts": 1776772076.2119288}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_rag/internal", "bytes": 5912, "links": 68, "ts": 1776772077.2686286}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_rag/external", "depth": 2, "ts": 1776772077.5938509}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_rag/external", "bytes": 5912, "links": 68, "ts": 1776772099.8666904}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_rag/#secure-rag-with-langchain", "depth": 2, "ts": 1776772100.2209625}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_rag/#secure-rag-with-langchain", "bytes": 17885, "links": 71, "ts": 1776772102.4727077}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/llama_index_rag/internal", "depth": 2, "ts": 1776772102.7922552}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/llama_index_rag/internal", "bytes": 5912, "links": 68, "ts": 1776772103.7743747}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/llama_index_rag/external", "depth": 2, "ts": 1776772104.093462}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/llama_index_rag/external", "bytes": 5912, "links": 68, "ts": 1776772105.4045522}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/llama_index_rag/#secure-rag-with-llamaindex", "depth": 2, "ts": 1776772105.7300014}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/llama_index_rag/#secure-rag-with-llamaindex", "bytes": 115251, "links": 76, "ts": 1776772108.296134}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_agents/internal", "depth": 2, "ts": 1776772108.6209083}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_agents/internal", "bytes": 5912, "links": 68, "ts": 1776772110.0287158}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_agents/external", "depth": 2, "ts": 1776772110.3511393}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_agents/external", "bytes": 5912, "links": 68, "ts": 1776772111.5553842}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_agents/#secure-agents-with-langchain", "depth": 2, "ts": 1776772111.8841157}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/notebooks/langchain_agents/#secure-agents-with-langchain", "bytes": 25745, "links": 71, "ts": 1776772113.847527}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/attacks/invisible_prompt/internal", "depth": 2, "ts": 1776772114.167729}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/attacks/invisible_prompt/internal", "bytes": 5912, "links": 68, "ts": 1776772136.89171}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/attacks/invisible_prompt/external", "depth": 2, "ts": 1776772137.254617}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/attacks/invisible_prompt/external", "bytes": 5912, "links": 68, "ts": 1776772138.6672266}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/tutorials/attacks/invisible_prompt/#invisible-prompt-test-in-openai-gpt-4", "depth": 2, "ts": 1776772138.99102}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/tutorials/attacks/invisible_prompt/#invisible-prompt-test-in-openai-gpt-4", "bytes": 11392, "links": 71, "ts": 1776772140.775407}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/internal", "depth": 2, "ts": 1776772141.092846}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/internal", "bytes": 5912, "links": 68, "ts": 1776772142.3055954}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/external", "depth": 2, "ts": 1776772142.6340897}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/external", "bytes": 5912, "links": 68, "ts": 1776772143.7771277}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/#ban-code-scanner", "depth": 2, "ts": 1776772144.0900915}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/#ban-code-scanner", "bytes": 8574, "links": 76, "ts": 1776772145.5460358}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/#attack-scenario", "depth": 2, "ts": 1776772145.8675992}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/#attack-scenario", "bytes": 8574, "links": 76, "ts": 1776772148.1334229}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/#how-it-works", "depth": 2, "ts": 1776772148.4484363}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/#how-it-works", "bytes": 8577, "links": 76, "ts": 1776772149.793182}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/#usage", "depth": 2, "ts": 1776772150.1086643}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/#usage", "bytes": 8577, "links": 76, "ts": 1776772151.3353543}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/#optimization-strategies", "depth": 2, "ts": 1776772151.6578507}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/#optimization-strategies", "bytes": 8574, "links": 76, "ts": 1776772153.1877422}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/#benchmarks", "depth": 2, "ts": 1776772153.5118139}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_code/#benchmarks", "bytes": 8577, "links": 76, "ts": 1776772154.8123732}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/internal", "depth": 2, "ts": 1776772155.1348326}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/internal", "bytes": 5912, "links": 68, "ts": 1776772158.5202417}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/external", "depth": 2, "ts": 1776772158.8557923}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/external", "bytes": 5912, "links": 68, "ts": 1776772161.9722354}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/#ban-competitors-scanner", "depth": 2, "ts": 1776772162.2914486}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/#ban-competitors-scanner", "bytes": 10489, "links": 76, "ts": 1776772163.8054278}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/#motivation", "depth": 2, "ts": 1776772164.133881}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/#motivation", "bytes": 10489, "links": 76, "ts": 1776772165.4571545}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/#how-it-works", "depth": 2, "ts": 1776772165.779664}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/#how-it-works", "bytes": 10489, "links": 76, "ts": 1776772188.5493133}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/#usage", "depth": 2, "ts": 1776772188.873238}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/#usage", "bytes": 10486, "links": 76, "ts": 1776772190.6336737}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/#considerations-and-limitations", "depth": 2, "ts": 1776772190.9821343}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/#considerations-and-limitations", "bytes": 10489, "links": 76, "ts": 1776772192.3536131}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/#optimization-strategies", "depth": 2, "ts": 1776772192.6702583}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/#optimization-strategies", "bytes": 10486, "links": 76, "ts": 1776772193.9247715}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/#benchmark", "depth": 2, "ts": 1776772194.2459931}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_competitors/#benchmark", "bytes": 10489, "links": 76, "ts": 1776772195.7577326}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/internal", "depth": 2, "ts": 1776772196.074001}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/internal", "bytes": 5912, "links": 68, "ts": 1776772197.3483665}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/external", "depth": 2, "ts": 1776772197.6659617}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/external", "bytes": 5912, "links": 68, "ts": 1776772198.973176}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/#ban-substrings-scanner", "depth": 2, "ts": 1776772199.2906332}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/#ban-substrings-scanner", "bytes": 9328, "links": 74, "ts": 1776772222.2411103}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/#how-it-works", "depth": 2, "ts": 1776772222.555701}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/#how-it-works", "bytes": 9328, "links": 74, "ts": 1776772223.6566958}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/#use-cases", "depth": 2, "ts": 1776772223.9764752}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/#use-cases", "bytes": 9328, "links": 74, "ts": 1776772246.188469}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/#usage", "depth": 2, "ts": 1776772246.5090072}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/#usage", "bytes": 9328, "links": 74, "ts": 1776772247.706315}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/#benchmarks", "depth": 2, "ts": 1776772248.0255291}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_substrings/#benchmarks", "bytes": 9328, "links": 74, "ts": 1776772249.3454235}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/internal", "depth": 2, "ts": 1776772249.6810362}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/internal", "bytes": 5912, "links": 68, "ts": 1776772251.0412986}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/external", "depth": 2, "ts": 1776772251.355999}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/external", "bytes": 5912, "links": 68, "ts": 1776772273.863584}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/#ban-topics-scanner", "depth": 2, "ts": 1776772274.1810906}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/#ban-topics-scanner", "bytes": 10001, "links": 78, "ts": 1776772296.7128873}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/#attack-scenario", "depth": 2, "ts": 1776772297.0306413}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/#attack-scenario", "bytes": 10001, "links": 78, "ts": 1776772298.4447408}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/#how-it-works", "depth": 2, "ts": 1776772298.7766318}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/#how-it-works", "bytes": 10001, "links": 78, "ts": 1776772321.0380719}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/#usage", "depth": 2, "ts": 1776772321.3534923}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/#usage", "bytes": 10001, "links": 78, "ts": 1776772322.5955799}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/#how-to-configure-topics", "depth": 2, "ts": 1776772322.916422}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/#how-to-configure-topics", "bytes": 10001, "links": 78, "ts": 1776772324.2186193}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/#optimization-strategies", "depth": 2, "ts": 1776772324.5300677}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/#optimization-strategies", "bytes": 9965, "links": 78, "ts": 1776772325.7213469}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/#benchmarks", "depth": 2, "ts": 1776772326.0437253}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/ban_topics/#benchmarks", "bytes": 9962, "links": 78, "ts": 1776772327.2332702}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/code/internal", "depth": 2, "ts": 1776772327.5587792}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/code/internal", "bytes": 5912, "links": 68, "ts": 1776772349.9739327}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/code/external", "depth": 2, "ts": 1776772350.2934074}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/code/external", "bytes": 5912, "links": 68, "ts": 1776772351.7452796}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/code/#code-scanner", "depth": 2, "ts": 1776772352.0694563}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/code/#code-scanner", "bytes": 9835, "links": 75, "ts": 1776772353.566726}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/code/#attack-scenario", "depth": 2, "ts": 1776772353.8856163}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/code/#attack-scenario", "bytes": 9835, "links": 75, "ts": 1776772355.292192}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/code/#how-it-works", "depth": 2, "ts": 1776772355.6192439}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/code/#how-it-works", "bytes": 9835, "links": 75, "ts": 1776772356.8902664}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/code/#usage", "depth": 2, "ts": 1776772357.2226868}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/code/#usage", "bytes": 9832, "links": 75, "ts": 1776772358.4305081}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/code/#optimization-strategies", "depth": 2, "ts": 1776772358.7598026}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/code/#optimization-strategies", "bytes": 9835, "links": 75, "ts": 1776772360.1254222}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/code/#benchmarks", "depth": 2, "ts": 1776772360.4465678}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/code/#benchmarks", "bytes": 9835, "links": 75, "ts": 1776772383.0775833}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/internal", "depth": 2, "ts": 1776772383.4066346}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/internal", "bytes": 5912, "links": 68, "ts": 1776772384.7356198}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/external", "depth": 2, "ts": 1776772385.055317}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/external", "bytes": 5912, "links": 68, "ts": 1776772407.1429687}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/#gibberish-scanner", "depth": 2, "ts": 1776772407.464988}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/#gibberish-scanner", "bytes": 9585, "links": 75, "ts": 1776772430.0738637}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/#attack-scenario", "depth": 2, "ts": 1776772430.385181}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/#attack-scenario", "bytes": 9585, "links": 75, "ts": 1776772431.6464982}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/#how-it-works", "depth": 2, "ts": 1776772431.9622443}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/#how-it-works", "bytes": 9585, "links": 75, "ts": 1776772433.088365}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/#usage", "depth": 2, "ts": 1776772433.4043503}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/#usage", "bytes": 9585, "links": 75, "ts": 1776772434.5295608}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/#optimization-strategies", "depth": 2, "ts": 1776772434.83941}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/#optimization-strategies", "bytes": 9585, "links": 75, "ts": 1776772456.9996462}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/#benchmarks", "depth": 2, "ts": 1776772457.3214378}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/gibberish/#benchmarks", "bytes": 9585, "links": 75, "ts": 1776772458.6529694}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/internal", "depth": 2, "ts": 1776772458.9780362}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/internal", "bytes": 5912, "links": 68, "ts": 1776772460.2807539}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/external", "depth": 2, "ts": 1776772460.6159182}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/external", "bytes": 5912, "links": 68, "ts": 1776772482.670776}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/#invisible-text-scanner", "depth": 2, "ts": 1776772482.9809093}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/#invisible-text-scanner", "bytes": 9353, "links": 75, "ts": 1776772484.2660992}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/#attack-scenario", "depth": 2, "ts": 1776772484.5869179}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/#attack-scenario", "bytes": 9353, "links": 75, "ts": 1776772485.7347121}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/#how-it-works", "depth": 2, "ts": 1776772486.0525331}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/#how-it-works", "bytes": 9353, "links": 75, "ts": 1776772487.1348338}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/#usage", "depth": 2, "ts": 1776772487.4637167}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/#usage", "bytes": 9353, "links": 75, "ts": 1776772488.6618342}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/#benchmarks", "depth": 2, "ts": 1776772488.9813695}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/invisible_text/#benchmarks", "bytes": 9353, "links": 75, "ts": 1776772511.4448428}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/language/internal", "depth": 2, "ts": 1776772511.7743342}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/language/internal", "bytes": 5912, "links": 68, "ts": 1776772513.2415414}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/language/external", "depth": 2, "ts": 1776772513.55824}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/language/external", "bytes": 5912, "links": 68, "ts": 1776772514.759131}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/language/#language-scanner", "depth": 2, "ts": 1776772515.07679}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/language/#language-scanner", "bytes": 10160, "links": 76, "ts": 1776772516.6912625}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/language/#attack-scenario", "depth": 2, "ts": 1776772517.0103607}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/language/#attack-scenario", "bytes": 10160, "links": 76, "ts": 1776772539.9871733}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/language/#how-it-works", "depth": 2, "ts": 1776772540.322376}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/language/#how-it-works", "bytes": 10160, "links": 76, "ts": 1776772541.8212898}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/language/#usage", "depth": 2, "ts": 1776772542.148434}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/language/#usage", "bytes": 10160, "links": 76, "ts": 1776772544.1765006}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/language/#optimization-strategies", "depth": 2, "ts": 1776772544.5112503}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/language/#optimization-strategies", "bytes": 10160, "links": 76, "ts": 1776772552.9173563}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/language/#benchmarks", "depth": 2, "ts": 1776772553.2441084}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/language/#benchmarks", "bytes": 10160, "links": 76, "ts": 1776772554.9998543}
+{"event": "fetch_start", "url": "https://protectai.github.io/llm-guard/input_scanners/prompt_injection/internal", "depth": 2, "ts": 1776772555.3924298}
+{"event": "fetch_ok", "url": "https://protectai.github.io/llm-guard/input_scanners/prompt_injection/internal", "bytes": 5912, "links": 68, "ts": 1776772578.4736354}

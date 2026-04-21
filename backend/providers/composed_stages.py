@@ -54,12 +54,9 @@ async def run_llm_guard_stage(
 
     ctx = stage_context_from_profile(cfg)
     if needs_shared_vault(cfg.llm_guard):
-        try:
-            from llm_guard.vault import Vault
+        from llm_guard.vault import Vault
 
-            ctx.extra["llm_guard_vault"] = Vault()
-        except ImportError:
-            pass
+        ctx.extra["llm_guard_vault"] = Vault()
     lg = LlmGuardProvider(client)
     if stage_label == "output":
         return await lg.check_text(

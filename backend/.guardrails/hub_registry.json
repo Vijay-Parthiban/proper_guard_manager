@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "validators": {
+    "guardrails/competitor_check": {
+      "import_path": "guardrails_grhub_competitor_check",
+      "exports": [
+        "CompetitorCheck"
+      ],
+      "installed_at": "2026-04-21T20:50:02.679220+00:00",
+      "package_name": "guardrails-grhub-competitor-check"
+    },
+    "guardrails/detect_pii": {
+      "import_path": "guardrails_grhub_detect_pii",
+      "exports": [
+        "DetectPII"
+      ],
+      "installed_at": "2026-04-21T20:49:36.917519+00:00",
+      "package_name": "guardrails-grhub-detect-pii"
+    },
+    "guardrails/toxic_language": {
+      "import_path": "guardrails_grhub_toxic_language",
+      "exports": [
+        "ToxicLanguage"
+      ],
+      "installed_at": "2026-04-21T20:50:58.115899+00:00",
+      "package_name": "guardrails-grhub-toxic-language"
+    },
+    "guardrails/ban_list": {
+      "import_path": "guardrails_grhub_ban_list",
+      "exports": [
+        "BanList"
+      ],
+      "installed_at": "2026-04-21T20:52:14.301707+00:00",
+      "package_name": "guardrails-grhub-ban-list"
+    }
+  }
+}

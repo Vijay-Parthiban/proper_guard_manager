@@ -224,10 +224,6 @@ export const EndpointDashboard = () => {
               />
             ))}
           </div>
-
-          <Link to={`/profiles/${id}/eval`} className="inline-flex pg-btn-ghost text-sm">
-            Open evaluation runner →
-          </Link>
         </div>
       )}
     </div>

@@ -38,10 +38,8 @@ def _shared_stage_context_for_llm_guard_vault(cfg: ProfileConfig) -> StageContex
     """When Anonymize + Deanonymize share a vault, reuse one StageContext across input and output in validate_full."""
     if not needs_shared_vault(cfg.llm_guard):
         return None
-    try:
-        from llm_guard.vault import Vault
-    except ImportError:
-        return None
+    from llm_guard.vault import Vault
+
     ctx = _ctx_from_profile(cfg)
     ctx.extra["llm_guard_vault"] = Vault()
     return ctx
@@ -107,6 +105,8 @@ class ValidationPipeline:
             violations.extend(lr.violations)
             scores = merge_scores(scores, lr.scores.model_dump(exclude_none=True))
             combined_trace.extend(lr.execution_trace or [])
+            if lr.sanitized_text is not None:
+                sanitized = lr.sanitized_text
             if not lr.allowed and cfg.short_circuit:
                 return build_validation_response(
                     allowed=False,
@@ -264,6 +264,8 @@ class ValidationPipeline:
             violations.extend(lr.violations)
             scores = merge_scores(scores, lr.scores.model_dump(exclude_none=True))
             combined_trace.extend(lr.execution_trace or [])
+            if lr.sanitized_text is not None:
+                sanitized = lr.sanitized_text
             if not lr.allowed and cfg.short_circuit:
                 return build_validation_response(
                     allowed=False,
@@ -331,6 +333,8 @@ class ValidationPipeline:
             violations.extend(lr.violations)
             scores = merge_scores(scores, lr.scores.model_dump(exclude_none=True))
             combined_trace.extend(lr.execution_trace or [])
+            if lr.sanitized_text is not None:
+                sanitized = lr.sanitized_text
             if not lr.allowed and cfg.short_circuit:
                 return build_validation_response(
                     allowed=False,

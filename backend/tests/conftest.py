@@ -15,7 +15,6 @@ os.environ.setdefault("LITELLM_MASTER_KEY", "test-key")
 
 @pytest.fixture(scope="session", autouse=True)
 def _ensure_sqlite_schema() -> None:
-    import models.evaluation  # noqa: F401
     import models.profile  # noqa: F401
     from database import Base, engine
 

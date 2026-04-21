@@ -1,0 +1,5 @@
+services:
+  litellm:
+    # Override command without editing the upstream docker-services files.
+    command: ["--config", "/app/config.yaml", "--port", "4000", "--host", "0.0.0.0"]
+

@@ -11,7 +11,6 @@ const ProfileRail = ({ profileId, onNavigate }: { profileId: string; onNavigate?
     { to: `/profiles/${profileId}/edit`, label: "Configure" },
     { to: `/profiles/${profileId}/endpoints`, label: "Endpoints" },
     { to: `/profiles/${profileId}/test`, label: "Test API" },
-    { to: `/profiles/${profileId}/eval`, label: "Evaluate" },
   ] as const
   return (
     <div className="mt-6 border-t border-line/80 pt-5">

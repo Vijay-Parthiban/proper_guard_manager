@@ -16,7 +16,14 @@ from services.litellm_service import LiteLLMClient
 
 
 class LlmGuardProvider:
-    """Runs configured scanners; models may load on first use (HF cache)."""
+    """Runs configured scanners; models may load on first use (HF cache).
+
+    Matches upstream ``llm_guard.evaluate.scan_prompt`` / ``scan_output``:
+
+    - ``fail_fast`` is passed through unchanged (library default is ``False``).
+    - Scanner **construction** and **scan** errors are **not** swallowed: they propagate
+      to the caller (typically FastAPI → HTTP 500), same as using the library directly.
+    """
 
     def __init__(self, client: LiteLLMClient) -> None:
         self._client = client
@@ -47,13 +54,21 @@ class LlmGuardProvider:
         results_score: dict[str, float],
         allowed: bool,
     ) -> ValidationScores:
-        max_risk = max(results_score.values(), default=0.0)
+        # Several llm-guard scanners return -1.0 on "clear" (e.g. Toxicity empty prompt, BanCompetitors no hit).
+        # scan_prompt docs say 0 = no risk, 1 = high risk — treat non-positive scores as 0 for aggregation.
+        max_risk = max((max(0.0, float(v)) for v in results_score.values()), default=0.0)
+        raw_safe = (1.0 - max_risk) if allowed else 0.0
+        llm_guard_safe = min(1.0, max(0.0, raw_safe))
         return ValidationScores(
-            llm_guard_safe=1.0 - max_risk if allowed else 0.0,
+            llm_guard_safe=llm_guard_safe,
             injection=results_score.get("PromptInjection"),
             toxicity=results_score.get("Toxicity"),
             relevance=results_score.get("Relevance"),
         )
+
+    @staticmethod
+    def _max_nonnegative_risk(results_score: dict[str, float]) -> float:
+        return max((max(0.0, float(v)) for v in results_score.values()), default=0.0)
 
     async def check_text(
         self,
@@ -77,53 +92,20 @@ class LlmGuardProvider:
             )
             return StageResult(True, "pass", None, [], ValidationScores(), execution_trace=trace)
 
-        try:
-            from llm_guard import scan_output, scan_prompt
-        except ImportError:
-            trace.append(
-                ExecutionCheck(
-                    layer="llm_guard",
-                    step=stage_label,
-                    outcome="skipped",
-                    detail="llm-guard package not installed (pip install llm-guard)",
-                )
-            )
-            return StageResult(True, "pass", None, [], ValidationScores(), execution_trace=trace)
+        from llm_guard import scan_output, scan_prompt
 
         vault = self._vault_for_ctx(ctx)
 
         if stage_label == "input":
-            try:
-                scanners = build_input_scanner_list(cfg, vault)
-            except Exception as exc:  # noqa: BLE001
-                trace.append(
-                    ExecutionCheck(
-                        layer="llm_guard",
-                        step="input",
-                        outcome="skipped",
-                        detail=f"scanner build error: {exc!s}",
-                    )
-                )
-                return StageResult(True, "pass", None, [], ValidationScores(), execution_trace=trace)
+            scanners = build_input_scanner_list(cfg, vault)
 
             def _run_in() -> tuple[str, dict[str, bool], dict[str, float]]:
                 return scan_prompt(scanners, text, fail_fast=cfg.fail_fast)
 
-            try:
-                sanitized, results_valid, results_score = await asyncio.to_thread(_run_in)
-            except Exception as exc:  # noqa: BLE001
-                trace.append(
-                    ExecutionCheck(
-                        layer="llm_guard",
-                        step="input",
-                        outcome="skipped",
-                        detail=f"scan error: {exc!s}",
-                    )
-                )
-                return StageResult(True, "pass", None, [], ValidationScores(), execution_trace=trace)
+            sanitized, results_valid, results_score = await asyncio.to_thread(_run_in)
 
             allowed = all(results_valid.values()) if results_valid else True
-            max_risk = max(results_score.values(), default=0.0)
+            max_risk = self._max_nonnegative_risk(results_score)
             scores = self._scores_from_results(results_score, allowed)
             violations: list[ViolationItem] = []
             if not allowed:
@@ -149,7 +131,7 @@ class LlmGuardProvider:
             return StageResult(
                 allowed=allowed,
                 action="pass" if allowed else "block",
-                sanitized_text=sanitized if sanitized != text else None,
+                sanitized_text=None if sanitized == text else sanitized,
                 violations=violations,
                 scores=scores,
                 short_circuit=ctx.profile_config.short_circuit,
@@ -157,39 +139,16 @@ class LlmGuardProvider:
             )
 
         if stage_label == "output":
-            try:
-                scanners = build_output_scanner_list(cfg, vault)
-            except Exception as exc:  # noqa: BLE001
-                trace.append(
-                    ExecutionCheck(
-                        layer="llm_guard",
-                        step="output",
-                        outcome="skipped",
-                        detail=f"scanner build error: {exc!s}",
-                    )
-                )
-                return StageResult(True, "pass", None, [], ValidationScores(), execution_trace=trace)
-
+            scanners = build_output_scanner_list(cfg, vault)
             prompt_for_scan = self._output_scan_prompt(cfg, output_prompt, retrieved_context)
 
             def _run_out() -> tuple[str, dict[str, bool], dict[str, float]]:
                 return scan_output(scanners, prompt_for_scan, text, fail_fast=cfg.fail_fast)
 
-            try:
-                sanitized, results_valid, results_score = await asyncio.to_thread(_run_out)
-            except Exception as exc:  # noqa: BLE001
-                trace.append(
-                    ExecutionCheck(
-                        layer="llm_guard",
-                        step="output",
-                        outcome="skipped",
-                        detail=f"scan error: {exc!s}",
-                    )
-                )
-                return StageResult(True, "pass", None, [], ValidationScores(), execution_trace=trace)
+            sanitized, results_valid, results_score = await asyncio.to_thread(_run_out)
 
             allowed = all(results_valid.values()) if results_valid else True
-            max_risk = max(results_score.values(), default=0.0)
+            max_risk = self._max_nonnegative_risk(results_score)
             scores = self._scores_from_results(results_score, allowed)
             violations_o: list[ViolationItem] = []
             if not allowed:
@@ -215,7 +174,7 @@ class LlmGuardProvider:
             return StageResult(
                 allowed=allowed,
                 action="pass" if allowed else "block",
-                sanitized_text=sanitized if sanitized != text else None,
+                sanitized_text=None if sanitized == text else sanitized,
                 violations=violations_o,
                 scores=scores,
                 short_circuit=ctx.profile_config.short_circuit,

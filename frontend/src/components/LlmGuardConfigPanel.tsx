@@ -3,9 +3,11 @@ import {
   LLM_GUARD_INPUT_SCANNERS,
   LLM_GUARD_OUTPUT_SCANNERS,
   type LlmField,
+  llmGuardScannerDocUrl,
   makeScannerItem,
 } from "../llm-guard-registry"
 import type { LlmGuardConfig, LlmGuardScannerItem } from "../types"
+import { NumberChipInput } from "./NumberChipInput"
 import { StringChipInput } from "./StringChipInput"
 
 type Props = {
@@ -49,6 +51,8 @@ const PseudoSwitch = ({
   </button>
 )
 
+const fieldHelpText = (f: LlmField): string | undefined => ("help" in f ? f.help : undefined)
+
 const ScannerFields = ({
   item,
   stage,
@@ -61,7 +65,9 @@ const ScannerFields = ({
   const meta = metaFor(item.name, stage)
   if (!meta?.fields?.length) {
     return meta?.noParams ? (
-      <p className="text-xs text-ink-muted">No configurable parameters (library defaults).</p>
+      <p className="text-xs text-ink-muted">
+        No configurable constructor parameters — behavior matches the stock class defaults in the official docs.
+      </p>
     ) : null
   }
 
@@ -125,17 +131,21 @@ const ScannerFields = ({
             onChange={(e) => setKey(f.key, Number(e.target.value))}
             className="w-full rounded-lg border border-line bg-surface-0 px-3 py-2 font-mono text-sm outline-none focus:border-brand focus:ring-1 focus:ring-brand/30"
           />
+          {fieldHelpText(f) ? <p className="text-[11px] leading-relaxed text-ink-muted">{fieldHelpText(f)}</p> : null}
         </div>
       )
     }
     if (f.kind === "boolean") {
       const v = Boolean(params[f.key])
       return (
-        <div className="flex items-center justify-between gap-3 rounded-lg border border-line/80 bg-surface-1/50 px-3 py-2">
-          <span className="text-xs text-ink-muted">{f.label}</span>
-          <PseudoSwitch checked={v} onChange={(nv) => setKey(f.key, nv)}>
-            {v ? "On" : "Off"}
-          </PseudoSwitch>
+        <div className="space-y-1.5 rounded-lg border border-line/80 bg-surface-1/50 px-3 py-2">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs text-ink-muted">{f.label}</span>
+            <PseudoSwitch checked={v} onChange={(nv) => setKey(f.key, nv)}>
+              {v ? "On" : "Off"}
+            </PseudoSwitch>
+          </div>
+          {fieldHelpText(f) ? <p className="text-[11px] leading-relaxed text-ink-muted">{fieldHelpText(f)}</p> : null}
         </div>
       )
     }
@@ -151,6 +161,7 @@ const ScannerFields = ({
             onChange={(e) => setKey(f.key, e.target.value)}
             className="w-full rounded-lg border border-line bg-surface-0 px-3 py-2 font-mono text-sm outline-none focus:border-brand focus:ring-1 focus:ring-brand/30"
           />
+          {fieldHelpText(f) ? <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">{fieldHelpText(f)}</p> : null}
         </label>
       )
     }
@@ -158,14 +169,46 @@ const ScannerFields = ({
       const arr = Array.isArray(params[f.key]) ? (params[f.key] as unknown[]).map((x) => String(x)) : []
       const allowDup = f.key === "patterns"
       return (
-        <StringChipInput
-          label={f.label}
-          hint={f.hint}
-          values={arr}
-          onChange={(next) => setKey(f.key, next)}
-          placeholder="Type value, press Enter"
-          allowDuplicates={allowDup}
-        />
+        <div className="space-y-1">
+          <StringChipInput
+            label={f.label}
+            hint={f.hint}
+            values={arr}
+            onChange={(next) => setKey(f.key, next)}
+            placeholder="Type value, press Enter"
+            allowDuplicates={allowDup}
+          />
+          {fieldHelpText(f) ? <p className="text-[11px] leading-relaxed text-ink-muted">{fieldHelpText(f)}</p> : null}
+        </div>
+      )
+    }
+    if (f.kind === "integers") {
+      const arr = Array.isArray(params[f.key])
+        ? (params[f.key] as unknown[])
+            .map((x) => (typeof x === "number" ? x : Number.parseInt(String(x), 10)))
+            .filter((n) => Number.isFinite(n))
+        : []
+      return (
+        <div className="space-y-1">
+          <NumberChipInput
+            label={f.label}
+            hint={f.hint}
+            help={fieldHelpText(f)}
+            values={arr}
+            onChange={(next) => {
+              const nextParams = { ...params }
+              if (next.length === 0) {
+                delete nextParams[f.key]
+              } else {
+                nextParams[f.key] = next
+              }
+              onParamsChange(nextParams)
+            }}
+            placeholder="e.g. 200 — Enter"
+            min={1}
+            max={999}
+          />
+        </div>
       )
     }
     if (f.kind === "select") {
@@ -180,6 +223,7 @@ const ScannerFields = ({
               </option>
             ))}
           </select>
+          {fieldHelpText(f) ? <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">{fieldHelpText(f)}</p> : null}
         </label>
       )
     }
@@ -189,7 +233,10 @@ const ScannerFields = ({
   return (
     <div className="mt-3 grid gap-3 sm:grid-cols-2">
       {meta.fields.map((f) => (
-        <div key={f.key} className={f.kind === "strings" ? "sm:col-span-2" : undefined}>
+        <div
+          key={f.key}
+          className={f.kind === "strings" || f.kind === "integers" ? "sm:col-span-2" : undefined}
+        >
           {renderField(f)}
         </div>
       ))}
@@ -300,11 +347,16 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
       <div className="rounded-2xl border border-line bg-gradient-to-br from-surface-0 via-surface-1 to-brand/10 p-5 shadow-lg shadow-black/20">
         <h2 className="text-lg font-semibold text-ink">LLM Guard</h2>
         <p className="mt-1 text-xs text-ink-muted">
-          Local scanners (Hugging Face / rules). Order matters. Docs:{" "}
+          Local scanners use the stock <span className="font-mono text-ink-muted">llm-guard</span> package (same classes as the official docs). Order matches{" "}
+          <span className="font-mono text-ink-muted">scan_prompt</span> / <span className="font-mono text-ink-muted">scan_output</span>. Docs:{" "}
           <a className="text-aegean hover:underline" href="https://protectai.github.io/llm-guard/" target="_blank" rel="noreferrer">
             protectai.github.io/llm-guard
           </a>
-          . Anonymize + Deanonymize share a vault only in <span className="font-mono text-ink-muted">/validate/full</span>.
+          . Anonymize + Deanonymize share a vault only in <span className="font-mono text-ink-muted">/validate/full</span>.{" "}
+          <span className="font-mono text-ink-muted">Fail fast</span> maps to{" "}
+          <span className="font-mono text-ink-muted">scan_prompt(..., fail_fast=...)</span> /{" "}
+          <span className="font-mono text-ink-muted">scan_output</span> (library default is off: run all scanners and collect every{" "}
+          <span className="font-mono text-ink-muted">is_valid</span> flag). Scanner build/scan errors surface as HTTP errors, same as using LLM Guard directly.
         </p>
       </div>
 
@@ -330,11 +382,15 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
           </div>
           <div className="rounded-xl border border-line bg-surface-1/40 p-4">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-sm text-ink">Fail fast (stop at first failure)</span>
+              <span className="text-sm text-ink">Fail fast (library: stop after first failing scanner)</span>
               <PseudoSwitch checked={llmGuard.fail_fast} onChange={(v) => patch({ fail_fast: v })}>
                 {llmGuard.fail_fast ? "On" : "Off"}
               </PseudoSwitch>
             </div>
+            <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">
+              Off = default <span className="font-mono">fail_fast=False</span> in LLM Guard (evaluate every scanner). On = same as{" "}
+              <span className="font-mono">fail_fast=True</span> in the docs.
+            </p>
           </div>
           <div className="rounded-xl border border-line bg-surface-1/40 p-4">
             <div className="flex items-center justify-between gap-3">
@@ -546,9 +602,20 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
           </label>
         </div>
 
+        {llmGuard.input_scanners.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-line bg-surface-0/40 px-4 py-8 text-center">
+            <p className="text-sm text-ink-muted">No input scanners yet.</p>
+            <p className="mt-2 text-xs text-ink-muted">
+              Add scanners with <span className="font-mono text-ink">Add scanner</span> — order is{" "}
+              <span className="font-mono text-ink">scan_prompt</span> order (top runs first). Validation responses include
+              per-scanner results when LLM Guard runs.
+            </p>
+          </div>
+        ) : null}
         <div className="space-y-3">
           {llmGuard.input_scanners.map((item, i) => {
             const meta = metaFor(item.name, "input")
+            const docUrl = meta?.docSlug ? llmGuardScannerDocUrl("input", meta.docSlug) : null
             return (
               <article
                 key={`in-${i}`}
@@ -557,20 +624,45 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
                 }`}
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <h4 className="text-sm font-semibold text-ink">
-                      {meta?.title ?? item.name}{" "}
+                      <span className="font-mono text-xs font-normal text-aegean/90">{item.name}</span>{" "}
+                      <span className="text-ink">{meta?.title ?? item.name}</span>{" "}
                       <span className="font-mono text-xs font-normal text-ink-muted">#{i + 1}</span>
                     </h4>
-                    <p className="mt-1 max-w-2xl text-xs text-ink-muted">{meta?.description}</p>
+                    {meta?.description ? (
+                      <details className="mt-2 max-w-2xl">
+                        <summary className="cursor-pointer text-xs text-aegean hover:underline">About this scanner</summary>
+                        <p className="mt-2 text-xs leading-relaxed text-ink-muted">{meta.description}</p>
+                      </details>
+                    ) : null}
+                    {docUrl ? (
+                      <a
+                        href={docUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-2 inline-flex text-xs font-medium text-aegean hover:underline"
+                      >
+                        Official LLM Guard reference →
+                      </a>
+                    ) : null}
                   </div>
-                  <ScannerToolbar
-                    enabled={item.enabled}
-                    onEnabled={(v) => updateInputScanner(i, { ...item, enabled: v })}
-                    onUp={() => moveInput(i, -1)}
-                    onDown={() => moveInput(i, 1)}
-                    onRemove={() => removeInput(i)}
-                  />
+                  <div className="flex flex-col items-stretch gap-2 sm:items-end">
+                    <ScannerToolbar
+                      enabled={item.enabled}
+                      onEnabled={(v) => updateInputScanner(i, { ...item, enabled: v })}
+                      onUp={() => moveInput(i, -1)}
+                      onDown={() => moveInput(i, 1)}
+                      onRemove={() => removeInput(i)}
+                    />
+                    <button
+                      type="button"
+                      className="rounded-lg border border-line bg-surface-1 px-3 py-1.5 text-xs text-ink-muted hover:border-line-bright hover:text-ink"
+                      onClick={() => updateInputScanner(i, makeScannerItem(item.name, "input"))}
+                    >
+                      Reset params to defaults
+                    </button>
+                  </div>
                 </div>
                 <ScannerFields
                   item={item}
@@ -612,9 +704,20 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
           </label>
         </div>
 
+        {llmGuard.output_scanners.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-line bg-surface-0/40 px-4 py-8 text-center">
+            <p className="text-sm text-ink-muted">No output scanners yet.</p>
+            <p className="mt-2 text-xs text-ink-muted">
+              Add scanners with <span className="font-mono text-ink">Add scanner</span> — order is{" "}
+              <span className="font-mono text-ink">scan_output</span> order. Pair <span className="font-mono">Deanonymize</span>{" "}
+              with input <span className="font-mono">Anonymize</span> in full validation when using placeholders.
+            </p>
+          </div>
+        ) : null}
         <div className="space-y-3">
           {llmGuard.output_scanners.map((item, i) => {
             const meta = metaFor(item.name, "output")
+            const docUrl = meta?.docSlug ? llmGuardScannerDocUrl("output", meta.docSlug) : null
             return (
               <article
                 key={`out-${i}`}
@@ -623,20 +726,45 @@ export const LlmGuardConfigPanel = ({ llmGuard, onChange }: Props) => {
                 }`}
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <h4 className="text-sm font-semibold text-ink">
-                      {meta?.title ?? item.name}{" "}
+                      <span className="font-mono text-xs font-normal text-aegean/90">{item.name}</span>{" "}
+                      <span className="text-ink">{meta?.title ?? item.name}</span>{" "}
                       <span className="font-mono text-xs font-normal text-ink-muted">#{i + 1}</span>
                     </h4>
-                    <p className="mt-1 max-w-2xl text-xs text-ink-muted">{meta?.description}</p>
+                    {meta?.description ? (
+                      <details className="mt-2 max-w-2xl">
+                        <summary className="cursor-pointer text-xs text-aegean hover:underline">About this scanner</summary>
+                        <p className="mt-2 text-xs leading-relaxed text-ink-muted">{meta.description}</p>
+                      </details>
+                    ) : null}
+                    {docUrl ? (
+                      <a
+                        href={docUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-2 inline-flex text-xs font-medium text-aegean hover:underline"
+                      >
+                        Official LLM Guard reference →
+                      </a>
+                    ) : null}
                   </div>
-                  <ScannerToolbar
-                    enabled={item.enabled}
-                    onEnabled={(v) => updateOutputScanner(i, { ...item, enabled: v })}
-                    onUp={() => moveOutput(i, -1)}
-                    onDown={() => moveOutput(i, 1)}
-                    onRemove={() => removeOutput(i)}
-                  />
+                  <div className="flex flex-col items-stretch gap-2 sm:items-end">
+                    <ScannerToolbar
+                      enabled={item.enabled}
+                      onEnabled={(v) => updateOutputScanner(i, { ...item, enabled: v })}
+                      onUp={() => moveOutput(i, -1)}
+                      onDown={() => moveOutput(i, 1)}
+                      onRemove={() => removeOutput(i)}
+                    />
+                    <button
+                      type="button"
+                      className="rounded-lg border border-line bg-surface-1 px-3 py-1.5 text-xs text-ink-muted hover:border-line-bright hover:text-ink"
+                      onClick={() => updateOutputScanner(i, makeScannerItem(item.name, "output"))}
+                    >
+                      Reset params to defaults
+                    </button>
+                  </div>
                 </div>
                 <ScannerFields
                   item={item}

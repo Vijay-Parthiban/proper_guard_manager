@@ -5,7 +5,6 @@ from __future__ import annotations
 import inspect
 from typing import TYPE_CHECKING, Any
 
-from providers.llm_guard_compat import BanCompetitorsInput, BanCompetitorsOutput, CompatSecretsScanner
 from schemas.profile import LlmGuardConfig, LlmGuardScannerItem
 
 if TYPE_CHECKING:
@@ -40,10 +39,6 @@ def instantiate_input_scanner(
         raise ValueError(f"Unknown input scanner: {item.name}")
 
     cls = getattr(ins, item.name)
-    if item.name == "BanCompetitors":
-        cls = BanCompetitorsInput
-    if item.name == "Secrets":
-        cls = CompatSecretsScanner
     if not isinstance(cls, type):
         raise ValueError(f"Not a scanner class: {item.name}")
     params = dict(item.params)
@@ -74,8 +69,6 @@ def instantiate_output_scanner(
         raise ValueError(f"Unknown output scanner: {item.name}")
 
     cls = getattr(outs, item.name)
-    if item.name == "BanCompetitors":
-        cls = BanCompetitorsOutput
     if not isinstance(cls, type):
         raise ValueError(f"Not a scanner class: {item.name}")
     params = dict(item.params)
@@ -83,6 +76,8 @@ def instantiate_output_scanner(
         from llm_guard.vault import Vault
 
         params["vault"] = vault or Vault()
+    if item.name == "URLReachability" and not params.get("success_status_codes"):
+        params.pop("success_status_codes", None)
     kwargs = _filter_init_kwargs(cls, params)
     try:
         return cls(**kwargs)

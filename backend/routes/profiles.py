@@ -6,7 +6,6 @@ from fastapi import APIRouter, HTTPException, Response, status
 from sqlalchemy import delete, select
 
 from deps import SessionDep, get_profile_by_id
-from models.evaluation import EvaluationJob, EvaluationReport
 from models.profile import Profile, ProfileVersion
 from schemas.profile import (
     ProfileConfig,
@@ -78,8 +77,6 @@ async def _delete_profile_row(profile_id: UUID, session: SessionDep) -> None:
     Explicit deletes avoid relying on DB-level CASCADE alone (older DBs from create_all
     may not have matching ON DELETE rules). Idempotent: missing profile is fine.
     """
-    await session.execute(delete(EvaluationReport).where(EvaluationReport.profile_id == profile_id))
-    await session.execute(delete(EvaluationJob).where(EvaluationJob.profile_id == profile_id))
     await session.execute(delete(ProfileVersion).where(ProfileVersion.profile_id == profile_id))
     await session.execute(delete(Profile).where(Profile.id == profile_id))
 

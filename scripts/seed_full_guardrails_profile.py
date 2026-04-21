@@ -85,7 +85,7 @@ def _full_config(judge_model: str) -> dict[str, Any]:
             "enabled": True,
             "run_on_input": True,
             "run_on_output": True,
-            "fail_fast": True,
+            "fail_fast": False,
             "token_limit": 4096,
             "injection_threshold": 0.92,
             "toxicity_input_threshold": 0.5,

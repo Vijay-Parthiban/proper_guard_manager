@@ -5,9 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from config import get_settings
 from database import Base, engine
-import models.evaluation  # noqa: F401
 import models.profile  # noqa: F401
-from routes import evaluate, health, profiles, validate
+from routes import health, profiles, validate
 
 
 @asynccontextmanager
@@ -30,7 +29,6 @@ def create_app() -> FastAPI:
     )
     app.include_router(profiles.router)
     app.include_router(validate.router)
-    app.include_router(evaluate.router)
     app.include_router(health.router)
     return app
 

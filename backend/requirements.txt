@@ -8,14 +8,12 @@ httpx>=0.28.0
 python-multipart>=0.0.9
 # After install, add hub validators with: guardrails hub install hub://<org>/<validator>
 # so `import guardrails.hub` exposes e.g. ToxicLanguage, DetectPII (see https://hub.guardrailsai.com/).
-guardrails-ai>=0.5.0
+guardrails-ai
 openai>=1.40.0
 # LLM Guard scanners: HF/tiktoken locally; ONNX path needs optimum + onnxruntime (extra).
 # Install: pip install -r requirements.txt  (includes llm-guard[onnxruntime])
 llm-guard[onnxruntime]>=0.3.14
 litellm>=1.55.0
-datasets>=3.0.0
-numpy>=2.0.0
 pytest>=8.0.0
 pytest-asyncio>=0.24.0
 aiosqlite>=0.20.0
